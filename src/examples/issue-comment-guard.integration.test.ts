@@ -58,6 +58,17 @@ describe("deciding", () => {
     expect(answer).toContain("ISSUE_COMMENT_OK=1");
   });
 
+  it("refuses the API form too", () => {
+    expect(JSON.stringify(guard(call("gh api repos/o/r/issues/4/comments -f body=x"), () => facts()))).toContain("deny");
+  });
+
+  it("allows discussion, someone else's issue, a pull request and the escape", () => {
+    for (const found of [facts({ commenters: [{ login: "them", type: "User" }] }), facts({ author: "them" }), facts({ pullRequest: true })]) {
+      expect(guard(call("gh issue comment 4 -b x"), () => found)).toBeUndefined();
+    }
+    expect(guard(call("ISSUE_COMMENT_OK=1 gh issue comment 4 -b x"), () => facts())).toBeUndefined();
+  });
+
   it("allows what it cannot look up, and unrelated commands", () => {
     expect(guard(call("gh issue comment 4 -b x"), () => undefined)).toBeUndefined();
     expect(guard(call("gh issue view 4 --comments"), () => facts())).toBeUndefined();

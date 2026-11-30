@@ -1,4 +1,53 @@
 {
+  "test_blocked_fetch_nudge": {
+    "MainTests.test_emits_additional_context_and_exits_zero": {
+      "as": "adds context after the call",
+      "in": "src/examples/nudges.unit.test.ts"
+    },
+    "MainTests.test_silent_when_nothing_blocked": {
+      "as": "is silent when nothing was blocked",
+      "in": "src/examples/nudges.unit.test.ts"
+    },
+    "MainTests.test_tolerates_malformed_input": {
+      "superseded": "Input that is not JSON now fails the example with a message instead of being ignored."
+    },
+    "ShouldNudgeTests.test_agent_prose_mentioning_403_does_not_nudge": {
+      "as": "ShouldNudgeTests.test_agent_prose_mentioning_403_does_not_nudge",
+      "in": "test/conformance/examples.json"
+    },
+    "ShouldNudgeTests.test_cloudflare_interstitial_nudges_anywhere": {
+      "as": "ShouldNudgeTests.test_cloudflare_interstitial_nudges_anywhere",
+      "in": "test/conformance/examples.json"
+    },
+    "ShouldNudgeTests.test_curl_403_nudges": {
+      "as": "ShouldNudgeTests.test_curl_403_nudges",
+      "in": "test/conformance/examples.json"
+    },
+    "ShouldNudgeTests.test_domain_refusal_from_webfetch_nudges": {
+      "as": "ShouldNudgeTests.test_domain_refusal_from_webfetch_nudges",
+      "in": "test/conformance/examples.json"
+    },
+    "ShouldNudgeTests.test_domain_refusal_in_agent_report_nudges": {
+      "as": "ShouldNudgeTests.test_domain_refusal_in_agent_report_nudges",
+      "in": "test/conformance/examples.json"
+    },
+    "ShouldNudgeTests.test_non_fetch_bash_mentioning_a_block_does_not_nudge": {
+      "as": "ShouldNudgeTests.test_non_fetch_bash_mentioning_a_block_does_not_nudge",
+      "in": "test/conformance/examples.json"
+    },
+    "ShouldNudgeTests.test_playwright_tool_never_nudges": {
+      "as": "ShouldNudgeTests.test_playwright_tool_never_nudges",
+      "in": "test/conformance/examples.json"
+    },
+    "ShouldNudgeTests.test_successful_fetch_does_not_nudge": {
+      "as": "ShouldNudgeTests.test_successful_fetch_does_not_nudge",
+      "in": "test/conformance/examples.json"
+    },
+    "ShouldNudgeTests.test_webfetch_403_nudges": {
+      "as": "ShouldNudgeTests.test_webfetch_403_nudges",
+      "in": "test/conformance/examples.json"
+    }
+  },
   "test_configured_hook": {
     "test_a_hooks_directory_linking_to_the_guards_is_left_to_git": {
       "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
@@ -19,6 +68,816 @@
       "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
     }
   },
+  "test_dash_check": {
+    "CodeTests.test_block_comment_continuation_lines_are_found": {
+      "as": "CodeTests.test_block_comment_continuation_lines_are_found",
+      "in": "test/conformance/examples.json"
+    },
+    "CodeTests.test_comment_markers_inside_strings_are_not_comments": {
+      "as": "CodeTests.test_comment_markers_inside_strings_are_not_comments",
+      "in": "test/conformance/examples.json"
+    },
+    "CodeTests.test_em_dash_is_found_anywhere_in_code": {
+      "as": "CodeTests.test_em_dash_is_found_anywhere_in_code",
+      "in": "test/conformance/examples.json"
+    },
+    "CodeTests.test_hyphen_in_code_and_strings_is_allowed": {
+      "as": "CodeTests.test_hyphen_in_code_and_strings_is_allowed",
+      "in": "test/conformance/examples.json"
+    },
+    "CodeTests.test_hyphen_in_comments_is_found": {
+      "as": "CodeTests.test_hyphen_in_comments_is_found",
+      "in": "test/conformance/examples.json"
+    },
+    "CodeTests.test_inline_code_in_comments_is_ignored": {
+      "as": "CodeTests.test_inline_code_in_comments_is_ignored",
+      "in": "test/conformance/examples.json"
+    },
+    "CodeTests.test_rust_lifetimes_do_not_start_strings": {
+      "as": "CodeTests.test_rust_lifetimes_do_not_start_strings",
+      "in": "test/conformance/examples.json"
+    },
+    "CodeTests.test_shebang_decides_for_files_without_an_extension": {
+      "as": "CodeTests.test_shebang_decides_for_files_without_an_extension",
+      "in": "test/conformance/examples.json"
+    },
+    "CodeTests.test_shell_hash_needs_a_word_boundary": {
+      "as": "CodeTests.test_shell_hash_needs_a_word_boundary",
+      "in": "test/conformance/examples.json"
+    },
+    "CodeTests.test_sql_and_lua_comments": {
+      "as": "CodeTests.test_sql_and_lua_comments",
+      "in": "test/conformance/examples.json"
+    },
+    "CodeTests.test_template_suffix_uses_the_inner_language": {
+      "as": "CodeTests.test_template_suffix_uses_the_inner_language",
+      "in": "test/conformance/examples.json"
+    },
+    "CodeTests.test_unknown_file_types_are_checked_for_em_dashes_only": {
+      "as": "CodeTests.test_unknown_file_types_are_checked_for_em_dashes_only",
+      "in": "test/conformance/examples.json"
+    },
+    "CommandTextTests.test_a_heredoc_piped_into_a_publishing_command_is_published_text": {
+      "as": "CommandTextTests.test_a_heredoc_piped_into_a_publishing_command_is_published_text",
+      "in": "test/conformance/examples.json"
+    },
+    "CommandTextTests.test_a_heredoc_written_to_a_file_a_publishing_command_names_is_published_text": {
+      "as": "CommandTextTests.test_a_heredoc_written_to_a_file_a_publishing_command_names_is_published_text",
+      "in": "test/conformance/examples.json"
+    },
+    "CommandTextTests.test_a_script_heredoc_is_not_published_text_even_beside_a_gh_command": {
+      "as": "CommandTextTests.test_a_script_heredoc_is_not_published_text_even_beside_a_gh_command",
+      "in": "test/conformance/examples.json"
+    },
+    "CommandTextTests.test_commit_message_options": {
+      "as": "CommandTextTests.test_commit_message_options",
+      "in": "test/conformance/examples.json"
+    },
+    "CommandTextTests.test_gh_api_fields": {
+      "as": "CommandTextTests.test_gh_api_fields",
+      "in": "test/conformance/examples.json"
+    },
+    "CommandTextTests.test_gh_bodies_titles_and_files": {
+      "as": "CommandTextTests.test_gh_bodies_titles_and_files",
+      "in": "test/conformance/examples.json"
+    },
+    "CommandTextTests.test_heredoc_message_is_checked": {
+      "as": "CommandTextTests.test_heredoc_message_is_checked",
+      "in": "test/conformance/examples.json"
+    },
+    "CommandTextTests.test_heredocs_are_ignored_without_a_publishing_command": {
+      "as": "CommandTextTests.test_heredocs_are_ignored_without_a_publishing_command",
+      "in": "test/conformance/examples.json"
+    },
+    "CommandTextTests.test_other_commands_on_other_lines_are_separate": {
+      "as": "CommandTextTests.test_other_commands_on_other_lines_are_separate",
+      "in": "test/conformance/examples.json"
+    },
+    "CommandTextTests.test_pathspec_separator_is_not_a_message": {
+      "as": "CommandTextTests.test_pathspec_separator_is_not_a_message",
+      "in": "test/conformance/examples.json"
+    },
+    "CommandTextTests.test_unparseable_commands_yield_nothing": {
+      "as": "CommandTextTests.test_unparseable_commands_yield_nothing",
+      "in": "test/conformance/examples.json"
+    },
+    "CommitMessageTests.test_comments_and_verbose_diff_are_stripped": {
+      "omitted": "It covers Git's commit-msg hook, which is not an agent lifecycle hook."
+    },
+    "CommitMessageTests.test_generated_subjects_and_unchanged_amends_are_allowed": {
+      "omitted": "It covers Git's commit-msg hook, which is not an agent lifecycle hook."
+    },
+    "CommitMessageTests.test_new_messages_are_checked": {
+      "omitted": "It covers Git's commit-msg hook, which is not an agent lifecycle hook."
+    },
+    "CommitMsgHookTests.test_hook_rejects_and_accepts_in_a_real_repository": {
+      "omitted": "It covers Git's commit-msg hook, which is not an agent lifecycle hook."
+    },
+    "HookTests.test_bash_commit_message_is_denied_and_pathspec_is_allowed": {
+      "as": "refuses a commit message and allows a pathspec separator",
+      "in": "src/examples/dash-guard.integration.test.ts"
+    },
+    "HookTests.test_edit_is_judged_in_the_context_of_the_whole_file": {
+      "as": "judges an edit in the context of the whole file",
+      "in": "src/examples/dash-guard.integration.test.ts"
+    },
+    "HookTests.test_edit_that_adds_is_denied_and_edit_that_keeps_or_removes_is_allowed": {
+      "as": "refuses an edit that adds one and allows keeping or removing one",
+      "in": "src/examples/dash-guard.integration.test.ts"
+    },
+    "HookTests.test_notebook_edit_compares_against_the_cell": {
+      "as": "compares a notebook edit with its cell",
+      "in": "src/examples/dash-guard.integration.test.ts"
+    },
+    "HookTests.test_write_compares_against_the_existing_file": {
+      "as": "compares a write with the existing file",
+      "in": "src/examples/dash-guard.integration.test.ts"
+    },
+    "MarkupTests.test_text_and_comments_are_checked_but_not_code_or_attributes": {
+      "as": "MarkupTests.test_text_and_comments_are_checked_but_not_code_or_attributes",
+      "in": "test/conformance/examples.json"
+    },
+    "ProseTests.test_both_patterns_are_found": {
+      "as": "ProseTests.test_both_patterns_are_found",
+      "in": "test/conformance/examples.json"
+    },
+    "ProseTests.test_inline_code_and_fences_are_ignored": {
+      "as": "ProseTests.test_inline_code_and_fences_are_ignored",
+      "in": "test/conformance/examples.json"
+    },
+    "ProseTests.test_line_numbers_and_original_text_are_reported": {
+      "as": "ProseTests.test_line_numbers_and_original_text_are_reported",
+      "in": "test/conformance/examples.json"
+    },
+    "ProseTests.test_rules_table_separators_and_joined_hyphens_are_ignored": {
+      "as": "ProseTests.test_rules_table_separators_and_joined_hyphens_are_ignored",
+      "in": "test/conformance/examples.json"
+    },
+    "PythonTests.test_docstring_lines_after_the_first_are_found": {
+      "as": "PythonTests.test_docstring_lines_after_the_first_are_found",
+      "in": "test/conformance/examples.json"
+    },
+    "PythonTests.test_string_arguments_are_not_docstrings": {
+      "as": "PythonTests.test_string_arguments_are_not_docstrings",
+      "in": "test/conformance/examples.json"
+    },
+    "PythonTests.test_untokenisable_text_falls_back_to_the_lexer": {
+      "as": "PythonTests.test_untokenisable_text_falls_back_to_the_lexer",
+      "in": "test/conformance/examples.json"
+    }
+  },
+  "test_default_branch_health": {
+    "Pressure.test_a_faster_repository_escalates_sooner": {
+      "as": "raises pressure with age, sooner for a faster repository",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "Pressure.test_green_branch_gives_none": {
+      "as": "is green when the newest run succeeded",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "Pressure.test_note_escalates_with_pressure_and_names_the_failure": {
+      "as": "escalates the wording and names the failure",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "Pressure.test_one_commit_falls_back_to_the_red_duration": {
+      "as": "reads one failing commit as half pressure",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "Pressure.test_pressure_is_half_after_one_typical_gap_and_rises_toward_one": {
+      "as": "raises pressure with age, sooner for a faster repository",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "Pressure.test_red_branch_counts_commits_landed_since_the_streak_began": {
+      "as": "counts the commits landed since the streak began",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "Pressure.test_typical_gap_is_the_median_between_commits": {
+      "as": "measures pressure against the median gap between commits",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "RedWorkflows.test_a_green_newest_run_is_green": {
+      "as": "is green when the newest run succeeded",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "RedWorkflows.test_a_streak_with_no_success_in_range_is_a_lower_bound": {
+      "as": "calls a streak with no success in range a lower bound",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "RedWorkflows.test_cancelled_runs_neither_end_nor_mask_a_streak": {
+      "as": "neither ends nor hides a streak at a cancelled run",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "RedWorkflows.test_streak_starts_at_the_oldest_failure_after_the_last_success": {
+      "as": "starts the streak at the oldest failure after the last success",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "RedWorkflows.test_workflows_are_judged_separately": {
+      "as": "judges workflows apart",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "Repetition.test_the_same_red_run_is_told_once_per_floor_and_a_new_failing_run_at_once": {
+      "as": "tells the same red run once an hour at most, and a new failing run as soon as the pressure allows",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "Sessions.test_a_failed_query_is_reported_and_not_retried_within_the_interval": {
+      "as": "reports a failed query and does not retry it within the interval",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "Sessions.test_github_is_queried_once_per_interval_across_sessions": {
+      "as": "asks GitHub once per interval however many sessions there are",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "Sessions.test_github_repo_parses_ssh_and_https_remotes": {
+      "as": "reading an origin address",
+      "in": "src/examples/private-reference-guard.integration.test.ts"
+    }
+  },
+  "test_dewrap": {
+    "BlockCommentFenceTests.test_does_not_collapse_a_blockquote_inside_a_jsdoc_block": {
+      "as": "BlockCommentFenceTests.test_does_not_collapse_a_blockquote_inside_a_jsdoc_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_does_not_collapse_a_blockquote_inside_a_line_comment_block": {
+      "as": "BlockCommentFenceTests.test_does_not_collapse_a_blockquote_inside_a_line_comment_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_does_not_collapse_a_fenced_example_inside_a_jsdoc_block": {
+      "as": "BlockCommentFenceTests.test_does_not_collapse_a_fenced_example_inside_a_jsdoc_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_does_not_collapse_a_fenced_example_inside_a_line_comment_block": {
+      "as": "BlockCommentFenceTests.test_does_not_collapse_a_fenced_example_inside_a_line_comment_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_does_not_collapse_a_speaker_label_transcript_in_a_jsdoc_block": {
+      "as": "BlockCommentFenceTests.test_does_not_collapse_a_speaker_label_transcript_in_a_jsdoc_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_does_not_collapse_a_speaker_label_transcript_in_a_line_comment_block": {
+      "as": "BlockCommentFenceTests.test_does_not_collapse_a_speaker_label_transcript_in_a_line_comment_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_does_not_collapse_a_table_inside_a_jsdoc_block": {
+      "as": "BlockCommentFenceTests.test_does_not_collapse_a_table_inside_a_jsdoc_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_does_not_collapse_a_table_inside_a_line_comment_block": {
+      "as": "BlockCommentFenceTests.test_does_not_collapse_a_table_inside_a_line_comment_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_does_not_collapse_footnote_definitions_in_a_jsdoc_block": {
+      "as": "BlockCommentFenceTests.test_does_not_collapse_footnote_definitions_in_a_jsdoc_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_does_not_collapse_footnote_definitions_in_a_line_comment_block": {
+      "as": "BlockCommentFenceTests.test_does_not_collapse_footnote_definitions_in_a_line_comment_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_still_rejoins_a_single_footnotes_own_wrapped_continuation_in_a_jsdoc_block": {
+      "as": "BlockCommentFenceTests.test_still_rejoins_a_single_footnotes_own_wrapped_continuation_in_a_jsdoc_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_still_rejoins_a_single_footnotes_own_wrapped_continuation_in_a_line_comment_block": {
+      "as": "BlockCommentFenceTests.test_still_rejoins_a_single_footnotes_own_wrapped_continuation_in_a_line_comment_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_still_rejoins_a_single_speaker_turns_own_wrapped_continuation_in_a_jsdoc_block": {
+      "as": "BlockCommentFenceTests.test_still_rejoins_a_single_speaker_turns_own_wrapped_continuation_in_a_jsdoc_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_still_rejoins_a_single_speaker_turns_own_wrapped_continuation_in_a_line_comment_block": {
+      "as": "BlockCommentFenceTests.test_still_rejoins_a_single_speaker_turns_own_wrapped_continuation_in_a_line_comment_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_still_rejoins_genuine_hard_wrapped_prose_in_a_jsdoc_block": {
+      "as": "BlockCommentFenceTests.test_still_rejoins_genuine_hard_wrapped_prose_in_a_jsdoc_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "BlockCommentFenceTests.test_still_rejoins_genuine_hard_wrapped_prose_in_a_line_comment_block": {
+      "as": "BlockCommentFenceTests.test_still_rejoins_genuine_hard_wrapped_prose_in_a_line_comment_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "CommentedOutCodeTests.test_a_commented_out_continued_shell_command_is_not_joined": {
+      "as": "CommentedOutCodeTests.test_a_commented_out_continued_shell_command_is_not_joined",
+      "in": "test/conformance/dewrap.json"
+    },
+    "CommentedOutCodeTests.test_a_commented_out_test_title_is_not_joined": {
+      "as": "CommentedOutCodeTests.test_a_commented_out_test_title_is_not_joined",
+      "in": "test/conformance/dewrap.json"
+    },
+    "CommentedOutCodeTests.test_a_jsdoc_example_block_is_not_joined": {
+      "as": "CommentedOutCodeTests.test_a_jsdoc_example_block_is_not_joined",
+      "in": "test/conformance/dewrap.json"
+    },
+    "CommentedOutCodeTests.test_commented_out_assignments_and_calls_are_not_joined": {
+      "as": "CommentedOutCodeTests.test_commented_out_assignments_and_calls_are_not_joined",
+      "in": "test/conformance/dewrap.json"
+    },
+    "CommentedOutCodeTests.test_prose_before_commented_out_code_is_joined_but_the_code_is_not": {
+      "as": "CommentedOutCodeTests.test_prose_before_commented_out_code_is_joined_but_the_code_is_not",
+      "in": "test/conformance/dewrap.json"
+    },
+    "CommentedOutCodeTests.test_prose_directly_above_code_is_joined_without_swallowing_the_code": {
+      "as": "CommentedOutCodeTests.test_prose_directly_above_code_is_joined_without_swallowing_the_code",
+      "in": "test/conformance/dewrap.json"
+    },
+    "CommitMessageFileTests.test_a_conventional_commit_message_is_left_alone_under_any_markdown_extension": {
+      "as": "CommitMessageFileTests.test_a_conventional_commit_message_is_left_alone_under_any_markdown_extension",
+      "in": "test/conformance/dewrap.json"
+    },
+    "CommitMessageFileTests.test_a_document_named_for_commit_conventions_is_still_dewrapped": {
+      "as": "CommitMessageFileTests.test_a_document_named_for_commit_conventions_is_still_dewrapped",
+      "in": "test/conformance/dewrap.json"
+    },
+    "CommitMessageFileTests.test_a_scoped_breaking_conventional_subject_is_recognised": {
+      "as": "CommitMessageFileTests.test_a_scoped_breaking_conventional_subject_is_recognised",
+      "in": "test/conformance/dewrap.json"
+    },
+    "CommitMessageFileTests.test_a_well_known_commit_message_name_is_left_alone_even_without_a_conventional_subject": {
+      "as": "CommitMessageFileTests.test_a_well_known_commit_message_name_is_left_alone_even_without_a_conventional_subject",
+      "in": "test/conformance/dewrap.json"
+    },
+    "CommitMessageFileTests.test_ordinary_prose_with_a_conventional_looking_later_line_is_still_dewrapped": {
+      "as": "CommitMessageFileTests.test_ordinary_prose_with_a_conventional_looking_later_line_is_still_dewrapped",
+      "in": "test/conformance/dewrap.json"
+    },
+    "ContentWordsLeaderStrippingTests.test_still_strips_a_genuine_space_delimited_sql_style_comment_leader": {
+      "as": "ContentWordsLeaderStrippingTests.test_still_strips_a_genuine_space_delimited_sql_style_comment_leader",
+      "in": "test/conformance/dewrap.json"
+    },
+    "ContentWordsLeaderStrippingTests.test_treats_a_wrapped_cli_flag_word_consistently_with_its_merged_form": {
+      "as": "ContentWordsLeaderStrippingTests.test_treats_a_wrapped_cli_flag_word_consistently_with_its_merged_form",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DewrapFragmentDispatchTests.test_an_unrecognised_extension_is_left_completely_untouched": {
+      "as": "DewrapFragmentDispatchTests.test_an_unrecognised_extension_is_left_completely_untouched",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DewrapFragmentDispatchTests.test_py_extension_dewraps_both_a_docstring_and_a_hash_comment_in_one_pass": {
+      "as": "DewrapFragmentDispatchTests.test_py_extension_dewraps_both_a_docstring_and_a_hash_comment_in_one_pass",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DewrapFragmentDispatchTests.test_ts_extension_dewraps_both_a_jsdoc_block_and_a_line_comment_in_one_pass": {
+      "as": "DewrapFragmentDispatchTests.test_ts_extension_dewraps_both_a_jsdoc_block_and_a_line_comment_in_one_pass",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringOpenerCloserTextTests.test_both_opener_and_closer_lines_carry_text": {
+      "as": "DocstringOpenerCloserTextTests.test_both_opener_and_closer_lines_carry_text",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringOpenerCloserTextTests.test_closer_line_carries_the_last_word": {
+      "as": "DocstringOpenerCloserTextTests.test_closer_line_carries_the_last_word",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringOpenerCloserTextTests.test_neither_opener_nor_closer_line_carries_text": {
+      "as": "DocstringOpenerCloserTextTests.test_neither_opener_nor_closer_line_carries_text",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringOpenerCloserTextTests.test_opener_line_carries_the_first_sentence": {
+      "as": "DocstringOpenerCloserTextTests.test_opener_line_carries_the_first_sentence",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringPositionTests.test_a_mid_body_string_literal_is_left_untouched": {
+      "as": "DocstringPositionTests.test_a_mid_body_string_literal_is_left_untouched",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringPositionTests.test_an_f_string_triple_quote_is_left_untouched": {
+      "as": "DocstringPositionTests.test_an_f_string_triple_quote_is_left_untouched",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringPositionTests.test_module_level_opener_with_no_previous_line_is_a_docstring": {
+      "as": "DocstringPositionTests.test_module_level_opener_with_no_previous_line_is_a_docstring",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringPositionTests.test_opener_after_a_class_header_is_a_docstring": {
+      "as": "DocstringPositionTests.test_opener_after_a_class_header_is_a_docstring",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringPositionTests.test_opener_after_a_comment_line_is_a_docstring": {
+      "as": "DocstringPositionTests.test_opener_after_a_comment_line_is_a_docstring",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringPositionTests.test_opener_after_a_def_header_is_a_docstring": {
+      "as": "DocstringPositionTests.test_opener_after_a_def_header_is_a_docstring",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringPositionTests.test_opener_after_an_ordinary_statement_is_not_a_docstring": {
+      "as": "DocstringPositionTests.test_opener_after_an_ordinary_statement_is_not_a_docstring",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringStructuralTests.test_does_not_collapse_a_blockquote_inside_a_docstring": {
+      "as": "DocstringStructuralTests.test_does_not_collapse_a_blockquote_inside_a_docstring",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringStructuralTests.test_does_not_collapse_a_fenced_example_inside_a_docstring": {
+      "as": "DocstringStructuralTests.test_does_not_collapse_a_fenced_example_inside_a_docstring",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringStructuralTests.test_does_not_collapse_a_speaker_label_transcript_in_a_docstring": {
+      "as": "DocstringStructuralTests.test_does_not_collapse_a_speaker_label_transcript_in_a_docstring",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringStructuralTests.test_does_not_collapse_a_table_inside_a_docstring": {
+      "as": "DocstringStructuralTests.test_does_not_collapse_a_table_inside_a_docstring",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringStructuralTests.test_does_not_collapse_footnote_definitions_in_a_docstring": {
+      "as": "DocstringStructuralTests.test_does_not_collapse_footnote_definitions_in_a_docstring",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DocstringStructuralTests.test_still_rejoins_genuine_hard_wrapped_prose_in_a_docstring": {
+      "as": "DocstringStructuralTests.test_still_rejoins_genuine_hard_wrapped_prose_in_a_docstring",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DoubledPrefixDocTagTests.test_does_not_merge_erlang_edoc_percent_percent_tags": {
+      "as": "DoubledPrefixDocTagTests.test_does_not_merge_erlang_edoc_percent_percent_tags",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DoubledPrefixDocTagTests.test_does_not_merge_triple_slash_doc_tags": {
+      "as": "DoubledPrefixDocTagTests.test_does_not_merge_triple_slash_doc_tags",
+      "in": "test/conformance/dewrap.json"
+    },
+    "DoubledPrefixDocTagTests.test_still_merges_a_genuine_doubled_prefix_comment_paragraph": {
+      "as": "DoubledPrefixDocTagTests.test_still_merges_a_genuine_doubled_prefix_comment_paragraph",
+      "in": "test/conformance/dewrap.json"
+    },
+    "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_fence_false_for_an_unfenced_fragment": {
+      "as": "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_fence_false_for_an_unfenced_fragment",
+      "in": "test/conformance/dewrap.json"
+    },
+    "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_fence_true_for_a_fenced_fragment": {
+      "as": "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_fence_true_for_a_fenced_fragment",
+      "in": "test/conformance/dewrap.json"
+    },
+    "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_frontmatter_false_for_a_body_fragment": {
+      "as": "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_frontmatter_false_for_a_body_fragment",
+      "in": "test/conformance/dewrap.json"
+    },
+    "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_frontmatter_true_for_a_frontmatter_only_fragment": {
+      "as": "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_frontmatter_true_for_a_frontmatter_only_fragment",
+      "in": "test/conformance/dewrap.json"
+    },
+    "FrontmatterAndFenceGuardTests.test_dewrap_markdown_leaves_a_wrapped_frontmatter_value_untouched": {
+      "as": "FrontmatterAndFenceGuardTests.test_dewrap_markdown_leaves_a_wrapped_frontmatter_value_untouched",
+      "in": "test/conformance/dewrap.json"
+    },
+    "FrontmatterAndFenceGuardTests.test_dewrap_markdown_still_dewraps_the_body_after_frontmatter": {
+      "as": "FrontmatterAndFenceGuardTests.test_dewrap_markdown_still_dewraps_the_body_after_frontmatter",
+      "in": "test/conformance/dewrap.json"
+    },
+    "FrontmatterAndFenceGuardTests.test_edit_fragment_path_skips_a_fragment_that_sits_inside_frontmatter": {
+      "as": "FrontmatterAndFenceGuardTests.test_edit_fragment_path_skips_a_fragment_that_sits_inside_frontmatter",
+      "in": "test/conformance/dewrap.json"
+    },
+    "FrontmatterAndFenceGuardTests.test_frontmatter_end_offset_finds_the_closing_delimiter": {
+      "as": "FrontmatterAndFenceGuardTests.test_frontmatter_end_offset_finds_the_closing_delimiter",
+      "in": "test/conformance/dewrap.json"
+    },
+    "FrontmatterAndFenceGuardTests.test_frontmatter_end_offset_is_none_when_never_closed": {
+      "as": "FrontmatterAndFenceGuardTests.test_frontmatter_end_offset_is_none_when_never_closed",
+      "in": "test/conformance/dewrap.json"
+    },
+    "FrontmatterAndFenceGuardTests.test_frontmatter_end_offset_is_none_without_a_leading_delimiter": {
+      "as": "FrontmatterAndFenceGuardTests.test_frontmatter_end_offset_is_none_without_a_leading_delimiter",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HardLineBreakTests.test_a_single_trailing_space_is_not_a_hard_break": {
+      "as": "HardLineBreakTests.test_a_single_trailing_space_is_not_a_hard_break",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HardLineBreakTests.test_preserves_trailing_backslash_hard_breaks": {
+      "as": "HardLineBreakTests.test_preserves_trailing_backslash_hard_breaks",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HardLineBreakTests.test_preserves_trailing_two_space_hard_breaks_in_a_poem": {
+      "as": "HardLineBreakTests.test_preserves_trailing_two_space_hard_breaks_in_a_poem",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HardLineBreakTests.test_still_fully_merges_ordinary_hard_wrapped_prose": {
+      "as": "HardLineBreakTests.test_still_fully_merges_ordinary_hard_wrapped_prose",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HashCommentSpecialConstructTests.test_does_not_merge_distinct_scheduler_directive_lines": {
+      "as": "HashCommentSpecialConstructTests.test_does_not_merge_distinct_scheduler_directive_lines",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HashCommentSpecialConstructTests.test_does_not_merge_the_cloud_config_header_into_the_next_comment_line": {
+      "as": "HashCommentSpecialConstructTests.test_does_not_merge_the_cloud_config_header_into_the_next_comment_line",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HashCommentSpecialConstructTests.test_does_not_touch_a_shebang_line": {
+      "as": "HashCommentSpecialConstructTests.test_does_not_touch_a_shebang_line",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HashCommentSpecialConstructTests.test_does_not_touch_pep723_inline_script_metadata": {
+      "as": "HashCommentSpecialConstructTests.test_does_not_touch_pep723_inline_script_metadata",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HashCommentSpecialConstructTests.test_scheduler_directives_are_not_treated_as_a_directive_for_slash_slash_comments": {
+      "as": "HashCommentSpecialConstructTests.test_scheduler_directives_are_not_treated_as_a_directive_for_slash_slash_comments",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HookIntegrationTests.test_a_pure_deletion_edit_leaves_the_rest_of_the_file_untouched": {
+      "as": "HookIntegrationTests.test_a_pure_deletion_edit_leaves_the_rest_of_the_file_untouched",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HookIntegrationTests.test_edit_scopes_dewrapping_to_the_new_string_region": {
+      "as": "HookIntegrationTests.test_edit_scopes_dewrapping_to_the_new_string_region",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HookIntegrationTests.test_edit_without_replace_all_only_rejoins_the_first_occurrence": {
+      "as": "HookIntegrationTests.test_edit_without_replace_all_only_rejoins_the_first_occurrence",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HookIntegrationTests.test_multiedit_dewraps_each_edited_region": {
+      "as": "HookIntegrationTests.test_multiedit_dewraps_each_edited_region",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HookIntegrationTests.test_no_op_for_a_file_with_no_hard_wrapped_content": {
+      "as": "HookIntegrationTests.test_no_op_for_a_file_with_no_hard_wrapped_content",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HookIntegrationTests.test_replace_all_rejoins_every_occurrence": {
+      "as": "HookIntegrationTests.test_replace_all_rejoins_every_occurrence",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HookIntegrationTests.test_reports_skipped_when_the_content_safety_check_fails": {
+      "as": "HookIntegrationTests.test_reports_skipped_when_the_content_safety_check_fails",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HookIntegrationTests.test_resolves_the_real_language_through_a_template_engine_suffix": {
+      "as": "HookIntegrationTests.test_resolves_the_real_language_through_a_template_engine_suffix",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HookIntegrationTests.test_skips_files_inside_a_skip_dir": {
+      "as": "HookIntegrationTests.test_skips_files_inside_a_skip_dir",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HookIntegrationTests.test_skips_snippet_files": {
+      "as": "HookIntegrationTests.test_skips_snippet_files",
+      "in": "test/conformance/dewrap.json"
+    },
+    "HookIntegrationTests.test_write_dewraps_the_whole_file": {
+      "as": "HookIntegrationTests.test_write_dewraps_the_whole_file",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeBlockTests.test_jsdoc_keeps_an_indented_code_block_separate_and_keeps_its_indentation": {
+      "as": "IndentedCodeBlockTests.test_jsdoc_keeps_an_indented_code_block_separate_and_keeps_its_indentation",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeBlockTests.test_jsdoc_still_merges_a_list_items_second_paragraph": {
+      "as": "IndentedCodeBlockTests.test_jsdoc_still_merges_a_list_items_second_paragraph",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeBlockTests.test_markdown_keeps_a_code_block_that_follows_a_heading_separate": {
+      "as": "IndentedCodeBlockTests.test_markdown_keeps_a_code_block_that_follows_a_heading_separate",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeBlockTests.test_markdown_keeps_a_tab_indented_code_block_separate": {
+      "as": "IndentedCodeBlockTests.test_markdown_keeps_a_tab_indented_code_block_separate",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeBlockTests.test_markdown_keeps_code_inside_a_list_item_separate_at_content_column_plus_four": {
+      "as": "IndentedCodeBlockTests.test_markdown_keeps_code_inside_a_list_item_separate_at_content_column_plus_four",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeBlockTests.test_markdown_keeps_each_line_of_an_indented_code_block_separate": {
+      "as": "IndentedCodeBlockTests.test_markdown_keeps_each_line_of_an_indented_code_block_separate",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeBlockTests.test_markdown_still_merges_a_lazy_continuation_indented_without_a_blank_line": {
+      "as": "IndentedCodeBlockTests.test_markdown_still_merges_a_lazy_continuation_indented_without_a_blank_line",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeBlockTests.test_markdown_still_merges_a_list_items_second_paragraph_indented_four_columns": {
+      "as": "IndentedCodeBlockTests.test_markdown_still_merges_a_list_items_second_paragraph_indented_four_columns",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeBlockTests.test_markdown_still_merges_a_list_items_wrapped_continuation_lines": {
+      "as": "IndentedCodeBlockTests.test_markdown_still_merges_a_list_items_wrapped_continuation_lines",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeBlockTests.test_markdown_treats_indented_text_after_the_list_has_ended_as_code": {
+      "as": "IndentedCodeBlockTests.test_markdown_treats_indented_text_after_the_list_has_ended_as_code",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeBlockTests.test_python_docstring_keeps_an_indented_code_block_separate": {
+      "as": "IndentedCodeBlockTests.test_python_docstring_keeps_an_indented_code_block_separate",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeBlockTests.test_python_docstring_still_merges_a_list_items_second_paragraph": {
+      "as": "IndentedCodeBlockTests.test_python_docstring_still_merges_a_list_items_second_paragraph",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeInCommentsTests.test_keeps_a_tab_indented_code_line_on_its_own_line": {
+      "as": "IndentedCodeInCommentsTests.test_keeps_a_tab_indented_code_line_on_its_own_line",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeInCommentsTests.test_keeps_indented_code_lines_of_a_plain_comment_on_their_own_lines": {
+      "as": "IndentedCodeInCommentsTests.test_keeps_indented_code_lines_of_a_plain_comment_on_their_own_lines",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeInCommentsTests.test_keeps_indented_code_lines_of_an_inner_doc_comment_on_their_own_lines": {
+      "as": "IndentedCodeInCommentsTests.test_keeps_indented_code_lines_of_an_inner_doc_comment_on_their_own_lines",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeInCommentsTests.test_keeps_indented_code_lines_of_an_outer_doc_comment_on_their_own_lines": {
+      "as": "IndentedCodeInCommentsTests.test_keeps_indented_code_lines_of_an_outer_doc_comment_on_their_own_lines",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeInCommentsTests.test_still_merges_a_shallow_continuation_indent_that_is_not_code": {
+      "as": "IndentedCodeInCommentsTests.test_still_merges_a_shallow_continuation_indent_that_is_not_code",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeInCommentsTests.test_still_merges_an_outer_doc_line_with_only_the_conventional_space_and_three_more": {
+      "as": "IndentedCodeInCommentsTests.test_still_merges_an_outer_doc_line_with_only_the_conventional_space_and_three_more",
+      "in": "test/conformance/dewrap.json"
+    },
+    "IndentedCodeInCommentsTests.test_still_merges_the_prose_wrapped_before_an_indented_code_block": {
+      "as": "IndentedCodeInCommentsTests.test_still_merges_the_prose_wrapped_before_an_indented_code_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MarkdownStructuralBreakTests.test_an_info_string_line_does_not_close_an_open_fence": {
+      "as": "MarkdownStructuralBreakTests.test_an_info_string_line_does_not_close_an_open_fence",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MarkdownStructuralBreakTests.test_does_not_collapse_a_multi_line_html_block": {
+      "as": "MarkdownStructuralBreakTests.test_does_not_collapse_a_multi_line_html_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MarkdownStructuralBreakTests.test_does_not_collapse_a_setext_h1_underline_into_its_heading": {
+      "as": "MarkdownStructuralBreakTests.test_does_not_collapse_a_setext_h1_underline_into_its_heading",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MarkdownStructuralBreakTests.test_does_not_collapse_a_speaker_label_transcript": {
+      "as": "MarkdownStructuralBreakTests.test_does_not_collapse_a_speaker_label_transcript",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MarkdownStructuralBreakTests.test_does_not_collapse_footnote_definitions": {
+      "as": "MarkdownStructuralBreakTests.test_does_not_collapse_footnote_definitions",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MarkdownStructuralBreakTests.test_does_not_collapse_reference_style_link_definitions": {
+      "as": "MarkdownStructuralBreakTests.test_does_not_collapse_reference_style_link_definitions",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MarkdownStructuralBreakTests.test_fragment_inside_a_nested_inner_block_counts_as_fenced": {
+      "as": "MarkdownStructuralBreakTests.test_fragment_inside_a_nested_inner_block_counts_as_fenced",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MarkdownStructuralBreakTests.test_keeps_a_shorter_fence_nested_in_a_longer_one_verbatim": {
+      "as": "MarkdownStructuralBreakTests.test_keeps_a_shorter_fence_nested_in_a_longer_one_verbatim",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MarkdownStructuralBreakTests.test_still_rejoins_a_single_footnotes_own_wrapped_continuation": {
+      "as": "MarkdownStructuralBreakTests.test_still_rejoins_a_single_footnotes_own_wrapped_continuation",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MarkdownStructuralBreakTests.test_still_rejoins_a_single_reference_link_defs_own_wrapped_continuation": {
+      "as": "MarkdownStructuralBreakTests.test_still_rejoins_a_single_reference_link_defs_own_wrapped_continuation",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MarkdownStructuralBreakTests.test_still_rejoins_a_single_speaker_turns_own_wrapped_continuation": {
+      "as": "MarkdownStructuralBreakTests.test_still_rejoins_a_single_speaker_turns_own_wrapped_continuation",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MarkdownStructuralBreakTests.test_still_rejoins_prose_after_a_long_fence_closes": {
+      "as": "MarkdownStructuralBreakTests.test_still_rejoins_prose_after_a_long_fence_closes",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MoreMarkdownStructuralBreakTests.test_does_not_collapse_a_latex_align_environment": {
+      "as": "MoreMarkdownStructuralBreakTests.test_does_not_collapse_a_latex_align_environment",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MoreMarkdownStructuralBreakTests.test_does_not_collapse_a_latex_bracket_display_math_block": {
+      "as": "MoreMarkdownStructuralBreakTests.test_does_not_collapse_a_latex_bracket_display_math_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MoreMarkdownStructuralBreakTests.test_does_not_collapse_a_latex_display_math_block": {
+      "as": "MoreMarkdownStructuralBreakTests.test_does_not_collapse_a_latex_display_math_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "MoreMarkdownStructuralBreakTests.test_does_not_swallow_a_multi_line_html_comments_closing_delimiter": {
+      "as": "MoreMarkdownStructuralBreakTests.test_does_not_swallow_a_multi_line_html_comments_closing_delimiter",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RawHtmlBlockInteriorTests.test_a_single_line_pre_tag_does_not_get_stuck_protecting_the_rest_of_the_file": {
+      "as": "RawHtmlBlockInteriorTests.test_a_single_line_pre_tag_does_not_get_stuck_protecting_the_rest_of_the_file",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RawHtmlBlockInteriorTests.test_does_not_collapse_a_pre_blocks_interior_content": {
+      "as": "RawHtmlBlockInteriorTests.test_does_not_collapse_a_pre_blocks_interior_content",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RawHtmlBlockInteriorTests.test_does_not_collapse_a_script_blocks_interior_content": {
+      "as": "RawHtmlBlockInteriorTests.test_does_not_collapse_a_script_blocks_interior_content",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RawHtmlBlockInteriorTests.test_does_not_collapse_a_style_blocks_interior_content": {
+      "as": "RawHtmlBlockInteriorTests.test_does_not_collapse_a_style_blocks_interior_content",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RawHtmlBlockInteriorTests.test_still_dewraps_a_paragraph_following_a_pre_block": {
+      "as": "RawHtmlBlockInteriorTests.test_still_dewraps_a_paragraph_following_a_pre_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RustInnerDocCommentTests.test_a_plain_comment_after_an_inner_doc_block_stays_separate": {
+      "as": "RustInnerDocCommentTests.test_a_plain_comment_after_an_inner_doc_block_stays_separate",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RustInnerDocCommentTests.test_a_space_before_the_bang_is_prose_not_an_inner_doc_marker": {
+      "as": "RustInnerDocCommentTests.test_a_space_before_the_bang_is_prose_not_an_inner_doc_marker",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RustInnerDocCommentTests.test_does_not_merge_inner_doc_lines_with_adjacent_plain_or_outer_doc_lines": {
+      "as": "RustInnerDocCommentTests.test_does_not_merge_inner_doc_lines_with_adjacent_plain_or_outer_doc_lines",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RustInnerDocCommentTests.test_keeps_inner_doc_list_bullets_headings_fences_and_tags_on_their_own_lines": {
+      "as": "RustInnerDocCommentTests.test_keeps_inner_doc_list_bullets_headings_fences_and_tags_on_their_own_lines",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RustInnerDocCommentTests.test_leaves_already_single_line_inner_doc_paragraphs_untouched": {
+      "as": "RustInnerDocCommentTests.test_leaves_already_single_line_inner_doc_paragraphs_untouched",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RustInnerDocCommentTests.test_merges_an_indented_inner_doc_block": {
+      "as": "RustInnerDocCommentTests.test_merges_an_indented_inner_doc_block",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RustInnerDocCommentTests.test_merges_inner_doc_paragraphs_keeping_one_bang_marker_and_the_blank_separator": {
+      "as": "RustInnerDocCommentTests.test_merges_inner_doc_paragraphs_keeping_one_bang_marker_and_the_blank_separator",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RustInnerDocCommentTests.test_never_leaves_a_stranded_bang_mid_line": {
+      "as": "RustInnerDocCommentTests.test_never_leaves_a_stranded_bang_mid_line",
+      "in": "test/conformance/dewrap.json"
+    },
+    "RustInnerDocCommentTests.test_outer_doc_blocks_are_reflowed_the_same_way": {
+      "as": "RustInnerDocCommentTests.test_outer_doc_blocks_are_reflowed_the_same_way",
+      "in": "test/conformance/dewrap.json"
+    },
+    "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_double_hyphen_flag_after_a_lua_comment_prefix": {
+      "as": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_double_hyphen_flag_after_a_lua_comment_prefix",
+      "in": "test/conformance/dewrap.json"
+    },
+    "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_path_slash_on_a_continuation_line": {
+      "as": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_path_slash_on_a_continuation_line",
+      "in": "test/conformance/dewrap.json"
+    },
+    "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_path_slash_on_the_first_line_of_a_comment": {
+      "as": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_path_slash_on_the_first_line_of_a_comment",
+      "in": "test/conformance/dewrap.json"
+    },
+    "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_percent_after_a_spaced_erlang_comment_prefix": {
+      "as": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_percent_after_a_spaced_erlang_comment_prefix",
+      "in": "test/conformance/dewrap.json"
+    },
+    "StringLiteralInteriorTests.test_a_go_raw_string_is_not_joined": {
+      "as": "StringLiteralInteriorTests.test_a_go_raw_string_is_not_joined",
+      "in": "test/conformance/dewrap.json"
+    },
+    "StringLiteralInteriorTests.test_a_multi_line_single_quoted_shell_string_is_not_joined": {
+      "as": "StringLiteralInteriorTests.test_a_multi_line_single_quoted_shell_string_is_not_joined",
+      "in": "test/conformance/dewrap.json"
+    },
+    "StringLiteralInteriorTests.test_a_python_triple_quoted_string_is_not_joined": {
+      "as": "StringLiteralInteriorTests.test_a_python_triple_quoted_string_is_not_joined",
+      "in": "test/conformance/dewrap.json"
+    },
+    "StringLiteralInteriorTests.test_a_shell_comment_after_a_here_document_is_still_joined": {
+      "as": "StringLiteralInteriorTests.test_a_shell_comment_after_a_here_document_is_still_joined",
+      "in": "test/conformance/dewrap.json"
+    },
+    "StringLiteralInteriorTests.test_a_shell_here_document_body_is_not_joined": {
+      "as": "StringLiteralInteriorTests.test_a_shell_here_document_body_is_not_joined",
+      "in": "test/conformance/dewrap.json"
+    },
+    "StringLiteralInteriorTests.test_a_template_literal_interpolation_does_not_end_the_template_early": {
+      "as": "StringLiteralInteriorTests.test_a_template_literal_interpolation_does_not_end_the_template_early",
+      "in": "test/conformance/dewrap.json"
+    },
+    "StringLiteralInteriorTests.test_a_template_literal_opened_inside_an_edit_fragment_context_is_protected": {
+      "as": "StringLiteralInteriorTests.test_a_template_literal_opened_inside_an_edit_fragment_context_is_protected",
+      "in": "test/conformance/dewrap.json"
+    },
+    "StringLiteralInteriorTests.test_a_yaml_block_scalar_is_not_joined": {
+      "as": "StringLiteralInteriorTests.test_a_yaml_block_scalar_is_not_joined",
+      "in": "test/conformance/dewrap.json"
+    },
+    "StringLiteralInteriorTests.test_comment_lookalikes_inside_a_template_literal_are_not_joined": {
+      "as": "StringLiteralInteriorTests.test_comment_lookalikes_inside_a_template_literal_are_not_joined",
+      "in": "test/conformance/dewrap.json"
+    },
+    "StringLiteralInteriorTests.test_comments_after_a_template_literal_are_still_joined": {
+      "as": "StringLiteralInteriorTests.test_comments_after_a_template_literal_are_still_joined",
+      "in": "test/conformance/dewrap.json"
+    },
+    "StringLiteralInteriorTests.test_line_continuations_in_shell_code_are_untouched": {
+      "as": "StringLiteralInteriorTests.test_line_continuations_in_shell_code_are_untouched",
+      "in": "test/conformance/dewrap.json"
+    }
+  },
   "test_fleet_aggregation_context": {
     "test_empty_inventory_and_empty_results_are_rejected": {
       "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
@@ -31,6 +890,48 @@
     },
     "test_unreachable_and_stale_are_independent_host_events": {
       "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
+    }
+  },
+  "test_gh_rate_limit_nudge": {
+    "HookOutputTests.test_graphql_failure_tells_the_agent_to_retry_with_gh_api": {
+      "as": "tells a porcelain failure to retry over REST and a REST failure to wait",
+      "in": "src/examples/nudges.unit.test.ts"
+    },
+    "HookOutputTests.test_rest_failure_tells_the_agent_to_wait_for_the_reset_instead": {
+      "as": "tells a porcelain failure to retry over REST and a REST failure to wait",
+      "in": "src/examples/nudges.unit.test.ts"
+    },
+    "HookOutputTests.test_unrelated_output_prints_nothing": {
+      "as": "answers only a rate limit",
+      "in": "src/examples/nudges.unit.test.ts"
+    },
+    "RateLimitedGhTests.test_a_chained_command_is_judged_by_the_error_text_not_the_first_gh": {
+      "as": "RateLimitedGhTests.test_a_chained_command_is_judged_by_the_error_text_not_the_first_gh",
+      "in": "test/conformance/examples.json"
+    },
+    "RateLimitedGhTests.test_a_rest_call_over_its_budget_is_marked_rest": {
+      "as": "RateLimitedGhTests.test_a_rest_call_over_its_budget_is_marked_rest",
+      "in": "test/conformance/examples.json"
+    },
+    "RateLimitedGhTests.test_gh_after_a_separator_or_assignment_is_found": {
+      "as": "RateLimitedGhTests.test_gh_after_a_separator_or_assignment_is_found",
+      "in": "test/conformance/examples.json"
+    },
+    "RateLimitedGhTests.test_gh_api_graphql_is_not_treated_as_rest": {
+      "as": "RateLimitedGhTests.test_gh_api_graphql_is_not_treated_as_rest",
+      "in": "test/conformance/examples.json"
+    },
+    "RateLimitedGhTests.test_other_gh_failures_and_non_gh_commands_are_ignored": {
+      "as": "RateLimitedGhTests.test_other_gh_failures_and_non_gh_commands_are_ignored",
+      "in": "test/conformance/examples.json"
+    },
+    "RateLimitedGhTests.test_porcelain_command_over_the_graphql_budget_is_flagged": {
+      "as": "RateLimitedGhTests.test_porcelain_command_over_the_graphql_budget_is_flagged",
+      "in": "test/conformance/examples.json"
+    },
+    "RateLimitedGhTests.test_secondary_rate_limit_is_flagged": {
+      "as": "RateLimitedGhTests.test_secondary_rate_limit_is_flagged",
+      "in": "test/conformance/examples.json"
     }
   },
   "test_hook_dispatch_repeat": {
@@ -125,6 +1026,12 @@
     "test_the_window_expires_from_the_last_emission": {
       "as": "runs the window from the last emission",
       "in": "src/dispatch/repeat.integration.test.ts"
+    }
+  },
+  "test_hook_matchers": {
+    "MatcherConformanceTest.test_every_case": {
+      "as": "matcher conformance",
+      "in": "src/matcher.unit.test.ts"
     }
   },
   "test_hook_registry": {
@@ -322,6 +1229,64 @@
       "in": "src/events.unit.test.ts"
     }
   },
+  "test_issue_comment_guard": {
+    "DecisionTests.test_another_humans_comment_means_discussion": {
+      "as": "DecisionTests.test_another_humans_comment_means_discussion",
+      "in": "test/conformance/examples.json"
+    },
+    "DecisionTests.test_own_issue_with_no_discussion_is_denied": {
+      "as": "DecisionTests.test_own_issue_with_no_discussion_is_denied",
+      "in": "test/conformance/examples.json"
+    },
+    "DecisionTests.test_someone_elses_issue_and_pull_requests_are_allowed": {
+      "as": "DecisionTests.test_someone_elses_issue_and_pull_requests_are_allowed",
+      "in": "test/conformance/examples.json"
+    },
+    "HookTests.test_a_comment_on_an_own_issue_with_no_discussion_is_denied_with_the_fix": {
+      "as": "refuses with the way to put the text in the body",
+      "in": "src/examples/issue-comment-guard.integration.test.ts"
+    },
+    "HookTests.test_a_failed_lookup_allows_the_command": {
+      "as": "allows what it cannot look up, and unrelated commands",
+      "in": "src/examples/issue-comment-guard.integration.test.ts"
+    },
+    "HookTests.test_discussion_someone_elses_issue_pull_requests_and_the_escape_are_allowed": {
+      "as": "allows discussion, someone else's issue, a pull request and the escape",
+      "in": "src/examples/issue-comment-guard.integration.test.ts"
+    },
+    "HookTests.test_the_api_form_is_denied_too": {
+      "as": "refuses the API form too",
+      "in": "src/examples/issue-comment-guard.integration.test.ts"
+    },
+    "HookTests.test_unrelated_commands_are_untouched": {
+      "as": "allows what it cannot look up, and unrelated commands",
+      "in": "src/examples/issue-comment-guard.integration.test.ts"
+    },
+    "TargetParsingTests.test_api_post_to_the_comments_endpoint_is_found": {
+      "as": "TargetParsingTests.test_api_post_to_the_comments_endpoint_is_found",
+      "in": "test/conformance/examples.json"
+    },
+    "TargetParsingTests.test_commands_after_keywords_assignments_and_separators_are_found": {
+      "as": "TargetParsingTests.test_commands_after_keywords_assignments_and_separators_are_found",
+      "in": "test/conformance/examples.json"
+    },
+    "TargetParsingTests.test_editing_the_last_comment_and_the_escape_are_allowed": {
+      "as": "TargetParsingTests.test_editing_the_last_comment_and_the_escape_are_allowed",
+      "in": "test/conformance/examples.json"
+    },
+    "TargetParsingTests.test_issue_comment_forms_are_found": {
+      "as": "TargetParsingTests.test_issue_comment_forms_are_found",
+      "in": "test/conformance/examples.json"
+    },
+    "TargetParsingTests.test_quoted_text_and_heredoc_bodies_are_ignored": {
+      "as": "TargetParsingTests.test_quoted_text_and_heredoc_bodies_are_ignored",
+      "in": "test/conformance/examples.json"
+    },
+    "TargetParsingTests.test_reads_and_other_endpoints_are_ignored": {
+      "as": "TargetParsingTests.test_reads_and_other_endpoints_are_ignored",
+      "in": "test/conformance/examples.json"
+    }
+  },
   "test_patch_dewrap_contract": {
     "test_added_fenced_content_is_not_dewrapped": {
       "as": "PatchDewrapTests.test_added_fenced_content_is_not_dewrapped",
@@ -366,6 +1331,185 @@
       "in": "src/examples/dash-guard.integration.test.ts"
     }
   },
+  "test_playwright_close": {
+    "HarnessRecordTests.test_a_browser_used_again_after_the_reminder_is_flagged": {
+      "as": "flags a browser used again after the reminder",
+      "in": "src/examples/browser-close.integration.test.ts"
+    },
+    "HarnessRecordTests.test_a_harness_record_does_not_start_a_new_turn": {
+      "as": "does not start a new turn at %o",
+      "in": "src/examples/browser-close.integration.test.ts"
+    },
+    "HarnessRecordTests.test_the_reminder_is_not_repeated_on_a_later_turn_the_harness_started": {
+      "as": "does not start a new turn at %o",
+      "in": "src/examples/browser-close.integration.test.ts"
+    },
+    "HarnessRecordTests.test_the_users_text_beside_a_harness_block_starts_a_new_turn": {
+      "as": "starts a new turn at the user's text beside a harness block",
+      "in": "src/examples/browser-close.integration.test.ts"
+    },
+    "HookTests.test_a_close_earlier_in_the_turn_passes": {
+      "as": "passes a close earlier in the turn, and use in an earlier turn",
+      "in": "src/examples/browser-close.integration.test.ts"
+    },
+    "HookTests.test_blocks_once_when_the_turn_left_the_browser_open": {
+      "as": "blocks when the turn left the browser open",
+      "in": "src/examples/browser-close.integration.test.ts"
+    },
+    "HookTests.test_does_not_block_again_when_the_stop_hook_is_already_active": {
+      "as": "does not block again while a stop hook is already continuing",
+      "in": "src/examples/browser-close.integration.test.ts"
+    },
+    "HookTests.test_use_in_an_earlier_turn_is_not_counted": {
+      "as": "passes a close earlier in the turn, and use in an earlier turn",
+      "in": "src/examples/browser-close.integration.test.ts"
+    },
+    "LeftBrowserOpenTests.test_browser_used_and_never_closed_is_open": {
+      "as": "LeftBrowserOpenTests.test_browser_used_and_never_closed_is_open",
+      "in": "test/conformance/examples.json"
+    },
+    "LeftBrowserOpenTests.test_closed_after_the_last_use_is_not_open": {
+      "as": "LeftBrowserOpenTests.test_closed_after_the_last_use_is_not_open",
+      "in": "test/conformance/examples.json"
+    },
+    "LeftBrowserOpenTests.test_no_browser_tool_is_not_open": {
+      "as": "LeftBrowserOpenTests.test_no_browser_tool_is_not_open",
+      "in": "test/conformance/examples.json"
+    },
+    "LeftBrowserOpenTests.test_used_again_after_a_close_is_open": {
+      "as": "LeftBrowserOpenTests.test_used_again_after_a_close_is_open",
+      "in": "test/conformance/examples.json"
+    },
+    "ReverseScanTests.test_lines_are_read_across_block_boundaries": {
+      "as": "reads lines whole across block boundaries",
+      "in": "src/examples/browser-close.integration.test.ts"
+    },
+    "ReverseScanTests.test_the_scan_stops_at_the_last_user_message_and_ignores_older_history": {
+      "as": "stops reading at the user's last request",
+      "in": "src/examples/browser-close.integration.test.ts"
+    }
+  },
+  "test_private_ref_guard": {
+    "AddedReferenceTests.test_a_private_repository_named_in_a_public_one_is_found": {
+      "as": "AddedReferenceTests.test_a_private_repository_named_in_a_public_one_is_found",
+      "in": "test/conformance/examples.json"
+    },
+    "AddedReferenceTests.test_a_public_or_unknown_reference_is_never_found": {
+      "as": "AddedReferenceTests.test_a_public_or_unknown_reference_is_never_found",
+      "in": "test/conformance/examples.json"
+    },
+    "AddedReferenceTests.test_a_reference_the_text_already_had_is_not_held_against_an_edit": {
+      "as": "AddedReferenceTests.test_a_reference_the_text_already_had_is_not_held_against_an_edit",
+      "in": "test/conformance/examples.json"
+    },
+    "AddedReferenceTests.test_a_repository_naming_itself_is_not_a_leak": {
+      "as": "AddedReferenceTests.test_a_repository_naming_itself_is_not_a_leak",
+      "in": "test/conformance/examples.json"
+    },
+    "AddedReferenceTests.test_nothing_is_found_when_the_target_is_private_or_unknown": {
+      "as": "AddedReferenceTests.test_nothing_is_found_when_the_target_is_private_or_unknown",
+      "in": "test/conformance/examples.json"
+    },
+    "CommandTests.test_a_commit_belongs_to_the_directory_it_is_made_in_or_that_c_names": {
+      "as": "places a commit in its directory or the one -C names",
+      "in": "src/examples/private-reference-guard.integration.test.ts"
+    },
+    "CommandTests.test_gh_writes_name_the_repository_by_flag_by_endpoint_or_by_directory": {
+      "as": "names a write's repository by flag, endpoint or directory",
+      "in": "src/examples/private-reference-guard.integration.test.ts"
+    },
+    "CommandTests.test_reads_and_unrelated_commands_are_not_writes": {
+      "as": "does not count %j",
+      "in": "src/examples/private-reference-guard.integration.test.ts"
+    },
+    "CommandTests.test_the_body_a_command_reads_from_a_file_is_scanned_too": {
+      "as": "reads the body a command takes from a file",
+      "in": "src/examples/private-reference-guard.integration.test.ts"
+    },
+    "CommandTests.test_the_escape_lets_one_command_through": {
+      "as": "lets the escape through",
+      "in": "src/examples/private-reference-guard.integration.test.ts"
+    },
+    "CommitMsgTests.test_a_message_naming_a_private_repository_is_rejected_in_a_public_one_only": {
+      "as": "CommitMsgTests.test_a_message_naming_a_private_repository_is_rejected_in_a_public_one_only",
+      "in": "test/conformance/examples.json"
+    },
+    "CommitMsgTests.test_the_escape_allows_it": {
+      "omitted": "It covers Git's commit-msg hook, which is not an agent lifecycle hook."
+    },
+    "HookTests.test_a_commit_in_a_public_repository_naming_a_private_one_is_denied": {
+      "as": "HookTests.test_a_commit_in_a_public_repository_naming_a_private_one_is_denied",
+      "in": "test/conformance/examples.json"
+    },
+    "HookTests.test_a_file_outside_any_repository_or_in_a_private_one_is_allowed": {
+      "as": "HookTests.test_a_file_outside_any_repository_or_in_a_private_one_is_allowed",
+      "in": "test/conformance/examples.json"
+    },
+    "HookTests.test_a_heredoc_body_is_scanned": {
+      "as": "HookTests.test_a_heredoc_body_is_scanned",
+      "in": "test/conformance/examples.json"
+    },
+    "HookTests.test_a_new_file_in_a_directory_that_does_not_exist_yet_is_judged_by_its_repository": {
+      "as": "HookTests.test_a_new_file_in_a_directory_that_does_not_exist_yet_is_judged_by_its_repository",
+      "in": "test/conformance/examples.json"
+    },
+    "HookTests.test_a_write_that_adds_a_reference_to_a_public_repositorys_file_is_denied": {
+      "as": "HookTests.test_a_write_that_adds_a_reference_to_a_public_repositorys_file_is_denied",
+      "in": "test/conformance/examples.json"
+    },
+    "HookTests.test_an_edit_that_keeps_an_existing_reference_is_allowed": {
+      "as": "HookTests.test_an_edit_that_keeps_an_existing_reference_is_allowed",
+      "in": "test/conformance/examples.json"
+    },
+    "HookTests.test_an_issue_for_a_public_repository_that_names_a_private_one_is_denied": {
+      "as": "HookTests.test_an_issue_for_a_public_repository_that_names_a_private_one_is_denied",
+      "in": "test/conformance/examples.json"
+    },
+    "HookTests.test_the_escape_allows_a_deliberate_reference": {
+      "as": "allows a reference the command opts out for",
+      "in": "src/examples/private-reference-guard.integration.test.ts"
+    },
+    "HookTests.test_the_same_text_for_a_private_repository_is_allowed": {
+      "as": "HookTests.test_the_same_text_for_a_private_repository_is_allowed",
+      "in": "test/conformance/examples.json"
+    },
+    "LookupTests.test_a_cached_answer_expires": {
+      "as": "asks once and remembers until the answer expires",
+      "in": "src/examples/private-reference-guard.integration.test.ts"
+    },
+    "LookupTests.test_a_repository_gh_cannot_see_is_unknown_and_not_cached": {
+      "as": "does not remember a repository it cannot see",
+      "in": "src/examples/private-reference-guard.integration.test.ts"
+    },
+    "LookupTests.test_no_login_means_no_owners_and_nothing_cached": {
+      "as": "names the login and organisations in lower case, or nobody",
+      "in": "src/examples/private-reference-guard.integration.test.ts"
+    },
+    "LookupTests.test_the_owners_are_the_login_and_the_organisations_lower_cased": {
+      "as": "names the login and organisations in lower case, or nobody",
+      "in": "src/examples/private-reference-guard.integration.test.ts"
+    },
+    "LookupTests.test_visibility_is_read_through_the_rest_api_and_cached": {
+      "as": "asks once and remembers until the answer expires",
+      "in": "src/examples/private-reference-guard.integration.test.ts"
+    },
+    "ReferenceTests.test_a_bare_slug_counts_only_for_the_users_own_owners": {
+      "as": "ReferenceTests.test_a_bare_slug_counts_only_for_the_users_own_owners",
+      "in": "test/conformance/examples.json"
+    },
+    "ReferenceTests.test_a_git_suffix_is_dropped_and_each_repository_is_listed_once": {
+      "as": "ReferenceTests.test_a_git_suffix_is_dropped_and_each_repository_is_listed_once",
+      "in": "test/conformance/examples.json"
+    },
+    "ReferenceTests.test_paths_and_trailing_punctuation_are_not_references": {
+      "as": "ReferenceTests.test_paths_and_trailing_punctuation_are_not_references",
+      "in": "test/conformance/examples.json"
+    },
+    "ReferenceTests.test_urls_ssh_addresses_and_hash_forms_are_found": {
+      "as": "ReferenceTests.test_urls_ssh_addresses_and_hash_forms_are_found",
+      "in": "test/conformance/examples.json"
+    }
+  },
   "test_registry_gates": {
     "test_a_command_that_only_reads_or_searches_files_never_runs_the_nudge": {
       "as": "starts no fetch nudge for %j",
@@ -384,6 +1528,44 @@
     "test_web_fetches_and_agents_always_run_the_nudge": {
       "as": "%s %j on %j is %s",
       "in": "src/examples/nudges.unit.test.ts"
+    }
+  },
+  "test_repo_metadata_nudge": {
+    "HookOutputTests.test_the_hook_injects_the_exact_commands": {
+      "as": "gives the exact commands",
+      "in": "src/examples/nudges.unit.test.ts"
+    },
+    "HookOutputTests.test_the_hook_is_silent_for_an_unrelated_command": {
+      "as": "is silent for an unrelated command",
+      "in": "src/examples/nudges.unit.test.ts"
+    },
+    "RepositoryChangedTests.test_a_failed_command_is_not_reported": {
+      "as": "RepositoryChangedTests.test_a_failed_command_is_not_reported",
+      "in": "test/conformance/examples.json"
+    },
+    "RepositoryChangedTests.test_a_leading_assignment_and_a_path_to_gh_are_read": {
+      "as": "RepositoryChangedTests.test_a_leading_assignment_and_a_path_to_gh_are_read",
+      "in": "test/conformance/examples.json"
+    },
+    "RepositoryChangedTests.test_a_rest_transfer_names_the_repository_it_moved_to": {
+      "as": "RepositoryChangedTests.test_a_rest_transfer_names_the_repository_it_moved_to",
+      "in": "test/conformance/examples.json"
+    },
+    "RepositoryChangedTests.test_create_reads_the_slug_from_the_printed_url": {
+      "as": "RepositoryChangedTests.test_create_reads_the_slug_from_the_printed_url",
+      "in": "test/conformance/examples.json"
+    },
+    "RepositoryChangedTests.test_fork_and_rename_are_recognised": {
+      "as": "RepositoryChangedTests.test_fork_and_rename_are_recognised",
+      "in": "test/conformance/examples.json"
+    },
+    "RepositoryChangedTests.test_other_gh_commands_are_ignored": {
+      "as": "RepositoryChangedTests.test_other_gh_commands_are_ignored",
+      "in": "test/conformance/examples.json"
+    },
+    "RepositoryChangedTests.test_text_that_only_mentions_the_command_is_ignored": {
+      "as": "RepositoryChangedTests.test_text_that_only_mentions_the_command_is_ignored",
+      "in": "test/conformance/examples.json"
     }
   },
   "test_shared_hooks": {
