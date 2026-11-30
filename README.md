@@ -2,7 +2,7 @@
 
 One hook registry for Claude Code and Codex.
 
-Both harnesses install hookloom as a plugin. The plugin registers a single dispatcher on their lifecycle events, and the dispatcher runs whatever your registry lists for the event, so a hook is written once and applies to both.
+It is for people who keep their own hooks and use either harness, or both, on one machine or several. Both harnesses install hookloom as a plugin. The plugin registers a single dispatcher on their lifecycle events, and the dispatcher runs whatever your registry lists for the event, so a hook is written once and applies to both.
 
 ## Requirements
 
@@ -19,7 +19,7 @@ npx hookloom setup
 - In Claude Code, restart open sessions or run `/reload-plugins`.
 - In Codex, start `codex`, enter `/hooks` and trust the hookloom entries. Codex skips them until you do.
 
-Each machine needs its own `setup`.
+Each machine needs its own `setup`. `--harness claude` or `--harness codex` limits a command to one harness, and `--source` installs from another marketplace, such as a local checkout or a fork.
 
 To install by hand instead:
 
@@ -115,6 +115,10 @@ pnpm test:e2e
 ```
 
 `pnpm test:e2e` installs the built package into Claude Code and Codex in throwaway home directories, so it needs a build first, and npm 11.10 or later for its release-age cases.
+
+## Help
+
+`npx hookloom --help` lists the commands. Report a problem or ask a question in the [issue tracker](https://github.com/Mearman/hookloom/issues), with the output of `npx hookloom status`.
 
 ## Licence
 

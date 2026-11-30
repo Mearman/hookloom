@@ -9,6 +9,11 @@ import { version } from "./version.ts";
 
 const USAGE = `hookloom ${version}: one hook registry for Claude Code and Codex
 
+Examples:
+  hookloom setup                    install into every harness found
+  hookloom import                   report what would move, changing nothing
+  hookloom status --harness codex   check one harness
+
 Usage:
   hookloom setup [--harness claude|codex]... [--source <marketplace>]
       Install the plugin, create the registry and record where Node is.
@@ -42,7 +47,7 @@ async function main(argv: readonly string[], io: Io): Promise<number> {
       apply: { type: "boolean", default: false },
       "acknowledge-restart": { type: "boolean", default: false },
       "acknowledge-codex-review": { type: "boolean", default: false },
-      help: { type: "boolean", default: false },
+      help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", default: false },
     },
   });
@@ -63,9 +68,8 @@ async function main(argv: readonly string[], io: Io): Promise<number> {
   if (command === "validate") return validate(io, argument);
   if (command === "import") return importHooks(io, { harnesses: requested, apply: values.apply, acknowledgeRestart: values["acknowledge-restart"], acknowledgeCodexReview: values["acknowledge-codex-review"] });
   if (command === "rollback") return rollbackImport(io, argument);
-  io.say(USAGE);
 
-  return 1;
+  throw new Error(`unknown command ${command}; hookloom --help lists the commands`);
 }
 
 const io: Io = {
