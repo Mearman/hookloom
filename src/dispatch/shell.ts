@@ -5,6 +5,8 @@
 export interface SplitCommand {
   /** The text of every simple command, including those nested in subshells and substitutions, without leading assignments, control keywords or wrapper programs. */
   readonly commands: readonly string[];
+  /** The same commands as the words a program receives, with quotes and escapes removed. */
+  readonly words: readonly (readonly string[])[];
   /** Whether the line expands a variable or substitutes a command's output, so its text does not show everything that runs. */
   readonly expands: boolean;
 }
@@ -47,6 +49,8 @@ interface Word {
 
 class Scanner {
   readonly commands: string[] = [];
+
+  readonly words: string[][] = [];
 
   expands = false;
 
@@ -211,8 +215,15 @@ class Scanner {
     }
     const first = words[index];
     const last = words.at(-1);
-    if (first !== undefined && last !== undefined) this.commands.push(this.source.slice(first.start, last.end));
+    if (first === undefined || last === undefined) return;
+    this.commands.push(this.source.slice(first.start, last.end));
+    this.words.push(texts.slice(index).map(unquoted));
   }
+}
+
+/* A word as the program receives it: quotes removed and escapes applied. Expansions are left as written. */
+function unquoted(word: string): string {
+  return word.replaceAll(/'([^']*)'|"((?:\\.|[^"\\])*)"|\\(.)/gsu, (_match, single: string | undefined, double: string | undefined, escaped: string | undefined) => single ?? double?.replaceAll(/\\([$`"\\\n])/gu, "$1") ?? escaped ?? "");
 }
 
 /** The simple commands of a command line, or `undefined` when it cannot be split. */
@@ -225,5 +236,5 @@ export function splitCommand(command: string): SplitCommand | undefined {
     throw error;
   }
 
-  return { commands: scanner.commands, expands: scanner.expands };
+  return { commands: scanner.commands, words: scanner.words, expands: scanner.expands };
 }
