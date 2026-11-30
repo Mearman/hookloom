@@ -32,7 +32,7 @@ codex plugin add hookloom@hookloom
 
 ## The registry
 
-The registry is `hookloom/registry.json` in your configuration directory (`~/.config` unless `XDG_CONFIG_HOME` is set, `%APPDATA%` on Windows). `HOOKLOOM_REGISTRY` names another file.
+The registry is `hookloom/registry.json` in your configuration directory (`~/.config` unless `XDG_CONFIG_HOME` is set, `%APPDATA%` on Windows). `HOOKLOOM_REGISTRY` names another file; a leading `~/` there means your home directory, so a settings file shared between machines can set it.
 
 ```json
 {
