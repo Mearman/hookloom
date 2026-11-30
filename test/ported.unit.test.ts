@@ -1,9 +1,9 @@
-/* The record of what became of every test in the implementation this package was ported from: carried over (with the test that now holds the behaviour), superseded by this design, or omitted with its behaviour. This holds each carried-over entry to a test that exists. */
+/* What became of each test, in the implementation this package was ported from, of behaviour the package has: carried over (with the test that now holds it) or superseded by this design. This holds each carried-over entry to a test that exists. */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-const entry = z.union([z.strictObject({ in: z.string(), as: z.string() }), z.strictObject({ superseded: z.string().min(1) }), z.strictObject({ omitted: z.string().min(1) })]);
+const entry = z.union([z.strictObject({ in: z.string(), as: z.string() }), z.strictObject({ superseded: z.string().min(1) })]);
 const record = z.record(z.string(), z.record(z.string(), entry)).parse(JSON.parse(readFileSync(new URL("ported.json", import.meta.url), "utf8")));
 const carried = Object.entries(record).flatMap(([suite, tests]) => Object.entries(tests).flatMap(([name, kept]) => ("in" in kept ? [{ suite, name, file: kept.in, title: kept.as }] : [])));
 
