@@ -99,7 +99,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: npm --version
-      - run: pnpm test:e2e
+      # Every case is named in the log, so which shells and platforms a run proved can be read from it.
+      - run: pnpm test:e2e --reporter=verbose
       # Claude Code runs hook commands through PowerShell when Git Bash is absent, so the same installation is proven again without it. The runner is discarded after the job.
       - name: Test Claude Code on Windows without Git Bash
         if: runner.os == 'Windows'
@@ -107,7 +108,7 @@ jobs:
         run: |
           Rename-Item -Path 'C:\Program Files\Git' -NewName 'Git.hidden'
           if (Test-Path 'C:\Program Files\Git\bin\bash.exe') { throw 'Git Bash is still present' }
-          pnpm test:e2e test/e2e/claude
+          pnpm test:e2e test/e2e/claude --reporter=verbose
 
   actionlint:
     name: Actionlint
