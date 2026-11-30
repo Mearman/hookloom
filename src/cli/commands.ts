@@ -4,6 +4,8 @@
 import { accessSync, constants, existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { type Harness, harnesses } from "../events.ts";
+import { examples } from "../examples/catalogue.ts";
+import { addExample, removeExample } from "../examples/install.ts";
 import { atomicWrite } from "../files.ts";
 import { apply, emptyRegistry, plan, rollback } from "../migrate/apply.ts";
 import { type Environment, configurationDirectory, registryPath } from "../paths.ts";
@@ -219,6 +221,31 @@ export async function importHooks(io: Io, options: ImportOptions): Promise<numbe
   }
   const name = apply(locations(io.env), selected, io.now());
   io.say(name === undefined ? "There was nothing to move." : `Migrated. Undo with: hookloom rollback ${name}`);
+
+  return 0;
+}
+
+/** Lists the example hooks, or adds or removes the named ones. */
+export function manageExamples(io: Io, action: string | undefined, names: readonly string[]): number {
+  if (action === undefined || action === "list") {
+    for (const example of examples) io.say(`${example.name}: ${example.summary}${example.needs.length === 0 ? "" : ` Needs ${example.needs.join(" and ")}.`}`);
+
+    return 0;
+  }
+  if (action !== "add" && action !== "remove") throw new Error(`unknown examples action ${action}; use list, add or remove`);
+  if (names.length === 0) throw new Error(`name the examples to ${action}; hookloom examples lists them`);
+  const chosenExamples = names.map((name) => {
+    const example = examples.find((candidate) => candidate.name === name);
+    if (example === undefined) throw new Error(`there is no example called ${name}; hookloom examples lists them`);
+
+    return example;
+  });
+  const registry = registryPath(io.env);
+  for (const example of chosenExamples) {
+    if (action === "add") addExample(registry, example, process.platform === "win32");
+    else removeExample(registry, example.name);
+    io.say(`${action === "add" ? "added" : "removed"} ${example.name} ${action === "add" ? "to" : "from"} ${registry}`);
+  }
 
   return 0;
 }

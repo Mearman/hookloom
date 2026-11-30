@@ -8,7 +8,7 @@ import { digest, readRecord, writeRecord } from "../dispatch/state.ts";
 import { type Payload, stringField } from "../dispatch/payload.ts";
 import { LockedError, withLock } from "../lock.ts";
 import { cacheDirectory } from "../paths.ts";
-import { type Answer, type Hook, context, main } from "./hook.ts";
+import { type Answer, type Hook, context } from "./hook.ts";
 import { agePressure, due, elapsed } from "./pressure.ts";
 import { originRepository } from "./private-references.ts";
 
@@ -170,5 +170,3 @@ export const hook: Hook = (input) => {
     throw error;
   }
 };
-
-if (import.meta.main) await main(hook);

@@ -84,6 +84,18 @@ These stay native:
 - `asyncRewake` hooks, and model switch hooks with a matcher;
 - project, local and managed settings, and hooks written inline in Codex's `config.toml`.
 
+## Examples
+
+Some hooks ship with hookloom. None runs until you add it:
+
+```sh
+npx hookloom examples
+npx hookloom examples add private-reference-guard default-branch-health
+npx hookloom examples remove default-branch-health
+```
+
+`add` writes ordinary registry entries, which you can edit. They name the installed package as `${HOOKLOOM_ROOT}` and the Node running the dispatcher as `${HOOKLOOM_NODE}`, which hookloom fills in when it runs a command, so they survive updates; your own hooks may use both names too.
+
 ## Checking an installation
 
 ```sh

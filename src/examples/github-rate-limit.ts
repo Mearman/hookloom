@@ -1,7 +1,7 @@
 /**
  * After a `gh` command is refused for a rate limit, points the agent at the REST route. `gh`'s own subcommands spend the GraphQL budget, which can be empty while the REST budget still has room.
  */
-import { type Hook, commandWords, context, main, shellCommand, toolOutput } from "./hook.ts";
+import { type Hook, commandWords, context, shellCommand, toolOutput } from "./hook.ts";
 
 const RATE_LIMIT = /API rate limit (?:already )?exceeded|secondary rate limit|rate limit exceeded/iu;
 /* gh prints "GraphQL:" before a GraphQL refusal, so the budget spent is read from the error rather than guessed from the first command of a chain. */
@@ -31,5 +31,3 @@ export const hook: Hook = (input) => {
 
   return found === undefined ? undefined : context("PostToolUse", advice(found.subcommand, found.rest));
 };
-
-if (import.meta.main) await main(hook);

@@ -3,7 +3,7 @@
  */
 import { existsSync } from "node:fs";
 import { isRecord, stringField } from "../dispatch/payload.ts";
-import { type Hook, main } from "./hook.ts";
+import type { Hook } from "./hook.ts";
 import { blocks, linesFromEnd, stopHookFeedback, userRequest } from "./transcript.ts";
 
 /* A Playwright MCP tool, however the server was added. */
@@ -48,5 +48,3 @@ export const hook: Hook = (input) => {
 
   return leftOpen(toolsThisTurn(transcript)) ? { decision: "block", reason: REASON } : undefined;
 };
-
-if (import.meta.main) await main(hook);

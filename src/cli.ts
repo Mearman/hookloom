@@ -3,7 +3,7 @@
  * The `hookloom` command.
  */
 import { parseArgs } from "node:util";
-import { type Io, importHooks, rollbackImport, setup, status, validate } from "./cli/commands.ts";
+import { type Io, importHooks, manageExamples, rollbackImport, setup, status, validate } from "./cli/commands.ts";
 import { type Harness, harnesses } from "./events.ts";
 import { version } from "./version.ts";
 
@@ -25,6 +25,8 @@ Usage:
       Move your own hooks into the registry. Without --apply, only report.
   hookloom rollback [<migration>]
       Undo a migration, by default the latest.
+  hookloom examples [list | add <name>... | remove <name>...]
+      Add or remove the example hooks that ship with hookloom. None runs until added.
 
 The registry is read from HOOKLOOM_REGISTRY, or hookloom/registry.json in your configuration directory.`;
 
@@ -68,6 +70,7 @@ async function main(argv: readonly string[], io: Io): Promise<number> {
   if (command === "validate") return validate(io, argument);
   if (command === "import") return importHooks(io, { harnesses: requested, apply: values.apply, acknowledgeRestart: values["acknowledge-restart"], acknowledgeCodexReview: values["acknowledge-codex-review"] });
   if (command === "rollback") return rollbackImport(io, argument);
+  if (command === "examples") return manageExamples(io, argument, positionals.slice(["examples", "add"].length));
 
   throw new Error(`unknown command ${command}; hookloom --help lists the commands`);
 }
