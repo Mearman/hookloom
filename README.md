@@ -15,7 +15,7 @@ pnpm build
 pnpm test:e2e
 ```
 
-`pnpm test:e2e` installs the built package into Claude Code and Codex in throwaway home directories, so it needs a build first.
+`pnpm test:e2e` installs the built package into Claude Code and Codex in throwaway home directories, so it needs a build first, and npm 11.10 or later for its release-age cases.
 
 ## Licence
 
