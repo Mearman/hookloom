@@ -1,0 +1,119 @@
+/**
+ * What each harness does with each lifecycle event, as published at https://code.claude.com/docs/en/hooks and https://learn.chatgpt.com/docs/hooks.
+ */
+
+export const harnesses = ["claude", "codex"] as const;
+
+export type Harness = (typeof harnesses)[number];
+
+export interface EventContract {
+  /** The payload field a matcher is compared with. Absent when the harness ignores matchers on the event. */
+  readonly matchField?: string;
+  /** Whether the harness evaluates a handler's `if` permission rule on the event. */
+  readonly evaluatesIf: boolean;
+  /** Seconds a handler gets when it configures no timeout. */
+  readonly defaultTimeoutSeconds: number;
+  /** The longest budget a handler can obtain when it runs inside a plugin hook entry. */
+  readonly maxTimeoutSeconds: number;
+  /** Whether the plugin registers a hook entry for the event. */
+  readonly registeredByPlugin: boolean;
+}
+
+/** The budget both harnesses give a command handler on most events, and the budget the plugin's entries ask for. */
+export const GENERAL_TIMEOUT_SECONDS = 600;
+
+const general: EventContract = {
+  evaluatesIf: false,
+  defaultTimeoutSeconds: GENERAL_TIMEOUT_SECONDS,
+  maxTimeoutSeconds: GENERAL_TIMEOUT_SECONDS,
+  registeredByPlugin: true,
+};
+
+function matching(matchField: string): EventContract {
+  return { ...general, matchField };
+}
+
+function toolEvent(matchField: string): EventContract {
+  return { ...matching(matchField), evaluatesIf: true };
+}
+
+/* Claude Code gives SessionEnd hooks a shared budget which a timeout on a plugin hook does not raise. */
+const CLAUDE_SESSION_END_SECONDS = 1.5;
+const CLAUDE_PROMPT_SECONDS = 30;
+const CLAUDE_DISPLAY_SECONDS = 10;
+/* Codex limits both shutdown events however long a handler asks for. */
+const CODEX_SHUTDOWN_DEFAULT_SECONDS = 1;
+const CODEX_SHUTDOWN_MAX_SECONDS = 3;
+
+const claude = {
+  SessionStart: matching("source"),
+  Setup: matching("trigger"),
+  UserPromptSubmit: { ...general, defaultTimeoutSeconds: CLAUDE_PROMPT_SECONDS },
+  UserPromptExpansion: matching("command_name"),
+  PreSkillShellCommand: toolEvent("tool_name"),
+  PreToolUse: toolEvent("tool_name"),
+  PermissionRequest: toolEvent("tool_name"),
+  PermissionDenied: toolEvent("tool_name"),
+  PostToolUse: toolEvent("tool_name"),
+  PostToolUseFailure: toolEvent("tool_name"),
+  PostToolBatch: general,
+  Notification: matching("notification_type"),
+  MessageDisplay: { ...general, defaultTimeoutSeconds: CLAUDE_DISPLAY_SECONDS },
+  SubagentStart: matching("agent_type"),
+  SubagentStop: matching("agent_type"),
+  TaskCreated: general,
+  TaskCompleted: general,
+  Stop: general,
+  StopFailure: matching("error"),
+  TeammateIdle: general,
+  InstructionsLoaded: matching("load_reason"),
+  ConfigChange: matching("source"),
+  CwdChanged: general,
+  DirectoryAdded: matching("source"),
+  /* A static plugin entry cannot name the files to watch, and registering a worktree event replaces Claude Code's own worktree behaviour. */
+  FileChanged: { ...matching("file_path"), registeredByPlugin: false },
+  WorktreeCreate: { ...general, registeredByPlugin: false },
+  WorktreeRemove: { ...general, registeredByPlugin: false },
+  PreCompact: matching("trigger"),
+  PostCompact: matching("trigger"),
+  PreModelSwitch: { ...matching("to_model"), defaultTimeoutSeconds: CLAUDE_PROMPT_SECONDS },
+  PostModelSwitch: { ...matching("to_model"), defaultTimeoutSeconds: CLAUDE_PROMPT_SECONDS },
+  Elicitation: matching("mcp_server_name"),
+  ElicitationResult: matching("mcp_server_name"),
+  SessionEnd: { ...matching("reason"), defaultTimeoutSeconds: CLAUDE_SESSION_END_SECONDS, maxTimeoutSeconds: CLAUDE_SESSION_END_SECONDS },
+} satisfies Record<string, EventContract>;
+
+const codexShutdown: EventContract = {
+  ...general,
+  defaultTimeoutSeconds: CODEX_SHUTDOWN_DEFAULT_SECONDS,
+  maxTimeoutSeconds: CODEX_SHUTDOWN_MAX_SECONDS,
+};
+
+const codex = {
+  SessionStart: matching("source"),
+  UserPromptSubmit: general,
+  PreToolUse: matching("tool_name"),
+  PermissionRequest: matching("tool_name"),
+  PostToolUse: matching("tool_name"),
+  PreModelRequest: general,
+  PostModelRequest: general,
+  PreCompact: matching("trigger"),
+  PostCompact: matching("trigger"),
+  SubagentStart: matching("agent_type"),
+  SubagentStop: matching("agent_type"),
+  Stop: general,
+  Interrupt: codexShutdown,
+  SessionEnd: { ...codexShutdown, matchField: "reason" },
+} satisfies Record<string, EventContract>;
+
+const contracts: Record<Harness, Readonly<Record<string, EventContract>>> = { claude, codex };
+
+/** Every event the harness documents, in the order of its contract table. */
+export function eventNames(harness: Harness): readonly string[] {
+  return Object.keys(contracts[harness]);
+}
+
+/** The contract of an event, or `undefined` when the harness has no such event. */
+export function eventContract(harness: Harness, event: string): EventContract | undefined {
+  return Object.hasOwn(contracts[harness], event) ? contracts[harness][event] : undefined;
+}

@@ -1,0 +1,305 @@
+[
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "claude",
+    "matcher": "",
+    "values": [
+      "Bash"
+    ],
+    "why": "an empty matcher matches everything"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "claude",
+    "matcher": "*",
+    "values": [
+      "Read"
+    ],
+    "why": "an asterisk matches everything"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "claude",
+    "matcher": "Bash",
+    "values": [
+      "Bash"
+    ],
+    "why": "a plain name matches itself"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": false,
+    "harness": "claude",
+    "matcher": "Bash",
+    "values": [
+      "BashOutput"
+    ],
+    "why": "a plain name is an exact string"
+  },
+  {
+    "event": "PostToolUse",
+    "expected": true,
+    "harness": "claude",
+    "matcher": "Edit|Write",
+    "values": [
+      "Write"
+    ],
+    "why": "a pipe separates exact alternatives"
+  },
+  {
+    "event": "PostToolUse",
+    "expected": false,
+    "harness": "claude",
+    "matcher": "Edit|Write",
+    "values": [
+      "NotebookEdit"
+    ],
+    "why": "alternatives are exact strings"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": false,
+    "harness": "claude",
+    "matcher": "mcp__memory",
+    "values": [
+      "mcp__memory__read"
+    ],
+    "why": "a server prefix alone is an exact string"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "claude",
+    "matcher": "mcp__memory__.*",
+    "values": [
+      "mcp__memory__read"
+    ],
+    "why": "any other character makes a regular expression"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "claude",
+    "matcher": "^Notebook",
+    "values": [
+      "NotebookEdit"
+    ],
+    "why": "regular expressions are unanchored unless anchored"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "claude",
+    "matcher": "Edit.*",
+    "values": [
+      "NotebookEdit"
+    ],
+    "why": "a regular expression matches anywhere in the value"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "codex",
+    "matcher": "",
+    "values": [
+      "Bash"
+    ],
+    "why": "an empty matcher matches everything"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "codex",
+    "matcher": "*",
+    "values": [
+      "Read"
+    ],
+    "why": "an asterisk matches everything"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "codex",
+    "matcher": "Bash",
+    "values": [
+      "Bash"
+    ],
+    "why": "a plain name matches itself"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": false,
+    "harness": "codex",
+    "matcher": "Bash",
+    "values": [
+      "BashOutput"
+    ],
+    "why": "a plain name is an exact string"
+  },
+  {
+    "event": "PostToolUse",
+    "expected": true,
+    "harness": "codex",
+    "matcher": "Edit|Write",
+    "values": [
+      "Write"
+    ],
+    "why": "a pipe separates exact alternatives"
+  },
+  {
+    "event": "PostToolUse",
+    "expected": false,
+    "harness": "codex",
+    "matcher": "Edit|Write",
+    "values": [
+      "NotebookEdit"
+    ],
+    "why": "alternatives are exact strings"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": false,
+    "harness": "codex",
+    "matcher": "mcp__memory",
+    "values": [
+      "mcp__memory__read"
+    ],
+    "why": "a server prefix alone is an exact string"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "codex",
+    "matcher": "mcp__memory__.*",
+    "values": [
+      "mcp__memory__read"
+    ],
+    "why": "any other character makes a regular expression"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "codex",
+    "matcher": "^Notebook",
+    "values": [
+      "NotebookEdit"
+    ],
+    "why": "regular expressions are unanchored unless anchored"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "codex",
+    "matcher": "Edit.*",
+    "values": [
+      "NotebookEdit"
+    ],
+    "why": "a regular expression matches anywhere in the value"
+  },
+  {
+    "event": "PostToolUse",
+    "expected": true,
+    "harness": "claude",
+    "matcher": "Edit, Write",
+    "values": [
+      "Edit"
+    ],
+    "why": "commas and surrounding spaces separate alternatives"
+  },
+  {
+    "event": "SubagentStop",
+    "expected": true,
+    "harness": "claude",
+    "matcher": "code-reviewer",
+    "values": [
+      "code-reviewer"
+    ],
+    "why": "a hyphenated name is exact"
+  },
+  {
+    "event": "SubagentStop",
+    "expected": false,
+    "harness": "claude",
+    "matcher": "code-reviewer",
+    "values": [
+      "senior-code-reviewer"
+    ],
+    "why": "a hyphenated name is exact"
+  },
+  {
+    "event": "SubagentStop",
+    "expected": false,
+    "harness": "claude",
+    "matcher": "code-reviewer",
+    "values": [
+      ""
+    ],
+    "why": "a named agent matcher skips an empty agent type"
+  },
+  {
+    "event": "StopFailure",
+    "expected": true,
+    "harness": "claude",
+    "matcher": "rate_limit|server_error",
+    "values": [
+      "server_error"
+    ],
+    "why": "StopFailure accepts pipe alternatives"
+  },
+  {
+    "event": "StopFailure",
+    "expected": true,
+    "harness": "claude",
+    "matcher": "rate-limit",
+    "values": [
+      "a rate-limit here"
+    ],
+    "why": "a hyphen makes a StopFailure matcher a regular expression"
+  },
+  {
+    "event": "FileChanged",
+    "expected": true,
+    "harness": "claude",
+    "matcher": ".envrc|.env",
+    "values": [
+      ".env"
+    ],
+    "why": "a dot makes a FileChanged matcher a regular expression"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "codex",
+    "matcher": "Edit|Write",
+    "values": [
+      "apply_patch",
+      "Write",
+      "Edit"
+    ],
+    "why": "Edit and Write alias apply_patch"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "codex",
+    "matcher": "Agent",
+    "values": [
+      "spawn_agent",
+      "Agent"
+    ],
+    "why": "Agent aliases spawn_agent"
+  },
+  {
+    "event": "SubagentStop",
+    "expected": true,
+    "harness": "codex",
+    "matcher": "code-reviewer",
+    "values": [
+      "senior-code-reviewer"
+    ],
+    "why": "a hyphen is outside Codex's exact set, so this is a regular expression"
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "name": "hookloom",
+  "description": "One hook registry for Claude Code and Codex: a plugin that dispatches every lifecycle event to your hooks, with a CLI to set up, migrate and roll back",
+  "version": "0.0.0-development",
+  "author": "Joseph Mearman <joseph@mearman.co.uk>",
+  "devDependencies": {
+    "@commitlint/cli": "21.2.4",
+    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/types": "21.2.3",
+    "@eslint/js": "10.0.1",
+    "@eslint/json": "2.1.1",
+    "@eslint/markdown": "8.0.3",
+    "@exadev/eslint-config": "4.0.0",
+    "@types/node": "22.20.5",
+    "eslint": "10.15.0",
+    "husky": "9.1.7",
+    "jiti": "2.7.0",
+    "lint-staged": "17.6.2",
+    "tsdown": "0.23.7",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0",
+    "vitest": "5.1.1",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "claude-code",
+    "codex",
+    "hooks",
+    "plugin"
+  ],
+  "license": "MIT",
+  "packageManager": "pnpm@12.4.1",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mearman/hookloom.git"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "eslint . --fix --cache --max-warnings 0",
+    "lint:check": "eslint . --cache --max-warnings 0",
+    "prepare": "husky",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "type": "module"
+}

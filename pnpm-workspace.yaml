@@ -1,0 +1,18 @@
+# This is a single-package repository: the file exists to carry pnpm settings.
+packages: []
+
+# Every dependency add or update writes an exact version, so a routine install never resolves to a version nobody has reviewed.
+saveExact: true
+
+# Continuous integration never reads a developer's global pnpm configuration, so the release-age gate is stated here. ExaDev's own packages are exempt: the gate guards against a compromised third-party maintainer.
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - "@exadev/eslint-config"
+
+# pnpm fails an install while a dependency's install script is neither allowed nor refused. esbuild fetches its platform binary in its script.
+allowBuilds:
+  esbuild: true
+
+# eslint-plugin-tsdoc pins an older @typescript-eslint/utils whose peer range excludes this TypeScript; hold it to the version the rest of the lint stack uses.
+overrides:
+  "eslint-plugin-tsdoc>@typescript-eslint/utils": 8.73.0
