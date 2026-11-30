@@ -16,3 +16,5 @@ allowBuilds:
 # eslint-plugin-tsdoc pins an older @typescript-eslint/utils whose peer range excludes this TypeScript; hold it to the version the rest of the lint stack uses.
 overrides:
   "eslint-plugin-tsdoc>@typescript-eslint/utils": 8.73.0
+  # micromark-extension-math asks for a KaTeX release with a published prototype-pollution advisory; the patched line parses the same input.
+  "micromark-extension-math>katex": 0.18.11
