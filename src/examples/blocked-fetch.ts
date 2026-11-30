@@ -2,7 +2,7 @@
  * After a page fetch is refused or blocked, reminds the agent to try a browser before reporting the page unreadable. Never blocks.
  */
 import { stringField } from "../dispatch/payload.ts";
-import { type Hook, context, main, shellCommand, toolOutput } from "./hook.ts";
+import { type Hook, context, shellCommand, toolOutput } from "./hook.ts";
 
 /* Unambiguous refusals, trusted from any tool's output. */
 const STRONG = /Unable to verify if domain .{0,200}? is safe to fetch|is not safe to fetch|Just a moment\.\.\.|Attention Required! \| Cloudflare|Enable JavaScript and cookies to continue|Checking your browser before accessing|cf-chl-bypass/isu;
@@ -27,5 +27,3 @@ export const hook: Hook = (input) => {
 
   return tool !== undefined && blocked(tool, shellCommand(input), toolOutput(input)) ? context("PostToolUse", ADVICE) : undefined;
 };
-
-if (import.meta.main) await main(hook);

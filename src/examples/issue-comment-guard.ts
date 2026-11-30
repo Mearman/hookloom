@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { z } from "zod";
 import { type Payload, stringField } from "../dispatch/payload.ts";
 import { splitCommand } from "../dispatch/shell.ts";
-import { type Answer, type Hook, deny, main, shellCommand } from "./hook.ts";
+import { type Answer, type Hook, deny, shellCommand } from "./hook.ts";
 
 const ESCAPE = "ISSUE_COMMENT_OK";
 const LOOKUP_TIMEOUT_MILLISECONDS = 20_000;
@@ -148,5 +148,3 @@ export function guard(input: Payload, look: Lookup): Answer {
 }
 
 export const hook: Hook = (input) => guard(input, lookUp);
-
-if (import.meta.main) await main(hook);

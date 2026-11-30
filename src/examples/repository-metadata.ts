@@ -1,7 +1,7 @@
 /**
  * After a repository is created, forked, renamed or transferred, reminds the agent to set its description and topics, with the exact commands.
  */
-import { type Hook, commandWords, context, main, shellCommand, toolOutput } from "./hook.ts";
+import { type Hook, commandWords, context, shellCommand, toolOutput } from "./hook.ts";
 
 const TRANSFER_ROUTE = /^\/?repos\/([\w.-]+\/[\w.-]+)\/transfer$/u;
 const REPOSITORY_URL = /https:\/\/github\.com\/([\w.-]+\/[\w.-]+)/u;
@@ -48,5 +48,3 @@ export const hook: Hook = (input) => {
 
   return change === undefined ? undefined : context("PostToolUse", advice(change));
 };
-
-if (import.meta.main) await main(hook);

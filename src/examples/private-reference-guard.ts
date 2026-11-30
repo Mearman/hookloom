@@ -5,7 +5,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { type Payload, stringField, toolInput } from "../dispatch/payload.ts";
 import { cacheDirectory } from "../paths.ts";
-import { type Answer, type Hook, deny, main, shellCommand } from "./hook.ts";
+import { type Answer, type Hook, deny, shellCommand } from "./hook.ts";
 import { ESCAPE, Lookups, addedPrivateReferences, existingDirectory, gh, originRepository, repositoryWrites } from "./private-references.ts";
 
 interface Change {
@@ -62,5 +62,3 @@ export function guard(input: Payload, lookups: Lookups): Answer {
 }
 
 export const hook: Hook = (input) => guard(input, new Lookups(gh, join(cacheDirectory(process.env), "examples", "repository-visibility.json")));
-
-if (import.meta.main) await main(hook);

@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import { defineConfig } from "tsdown";
+import { examples } from "./src/examples/catalogue.ts";
 
 const manifest: unknown = JSON.parse(readFileSync(new URL("package.json", import.meta.url), "utf8"));
 const version = typeof manifest === "object" && manifest !== null && "version" in manifest ? manifest.version : undefined;
 
 export default defineConfig({
-  entry: ["src/dispatcher.ts", "src/cli.ts"],
+  entry: { dispatcher: "src/dispatcher.ts", cli: "src/cli.ts", ...Object.fromEntries(examples.map(({ name }) => [`examples/${name}`, `src/examples/bin/${name}.ts`])) },
   format: ["esm"],
   platform: "node",
   target: "node22",
