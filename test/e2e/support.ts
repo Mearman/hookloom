@@ -29,12 +29,14 @@ export interface RunOptions {
   readonly env: NodeJS.ProcessEnv;
   readonly cwd: string;
   readonly input?: string;
+  /** Windows only: pass the arguments to the process exactly as written. */
+  readonly verbatim?: boolean;
 }
 
 /** Runs a program to completion, returning its status and combined output whether or not it succeeded. */
 export async function run(program: string, args: readonly string[], options: RunOptions): Promise<Finished> {
   return new Promise((resolve) => {
-    const child = execFile(program, [...args], { env: options.env, cwd: options.cwd, timeout: COMMAND_TIMEOUT_MILLISECONDS, shell: windows && program.endsWith(".cmd") }, (error, stdout, stderr) => {
+    const child = execFile(program, [...args], { env: options.env, cwd: options.cwd, timeout: COMMAND_TIMEOUT_MILLISECONDS, shell: windows && program.endsWith(".cmd"), windowsVerbatimArguments: options.verbatim === true }, (error, stdout, stderr) => {
       const code = error === null ? 0 : typeof error.code === "number" ? error.code : 1;
       resolve({ code, output: `${stdout}${stderr}` });
     });
@@ -191,7 +193,9 @@ export function user(root: string, name: string, registry: string, extra: NodeJS
   writeFileSync(script, `import { writeFileSync } from "node:fs";\nwriteFileSync(${JSON.stringify(marker)}, "ran");\nprocess.stderr.write("blocked by the test hook\\n");\nprocess.exit(2);\n`);
   /* The registry hook is itself run by a shell that may have no Node on its PATH, as any native hook would be, so it names Node outright where a path needs no quoting rules of its own. */
   const program = windows ? "node" : JSON.stringify(process.execPath);
-  writeFileSync(join(configuration, "registry.json"), JSON.stringify({ UserPromptSubmit: [{ harnesses: ["claude", "codex"], command: `${program} ${JSON.stringify(script.replaceAll("\\", "/"))}` }] }));
+  /* Codex runs a hook through PowerShell on Windows, which reports any failure as 1 unless the command passes the status on; the other shells read the suffix as a plain exit. */
+  const suffix = windows ? " ; exit $LASTEXITCODE" : "";
+  writeFileSync(join(configuration, "registry.json"), JSON.stringify({ UserPromptSubmit: [{ harnesses: ["claude", "codex"], command: `${program} ${JSON.stringify(script.replaceAll("\\", "/"))}${suffix}` }] }));
   const inherited = Object.fromEntries(Object.entries(process.env).filter(([key]) => !INHERITED.test(key)));
 
   return {
