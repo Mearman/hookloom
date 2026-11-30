@@ -9,6 +9,8 @@ export type Harness = (typeof harnesses)[number];
 export interface EventContract {
   /** The payload field a matcher is compared with. Absent when the harness ignores matchers on the event. */
   readonly matchField?: string;
+  /** Whether a handler's output can change what the harness does next, by blocking, denying or answering for the user. */
+  readonly decides: boolean;
   /** Whether the harness evaluates a handler's `if` permission rule on the event. */
   readonly evaluatesIf: boolean;
   /** Seconds a handler gets when it configures no timeout. */
@@ -23,6 +25,7 @@ export interface EventContract {
 export const GENERAL_TIMEOUT_SECONDS = 600;
 
 const general: EventContract = {
+  decides: false,
   evaluatesIf: false,
   defaultTimeoutSeconds: GENERAL_TIMEOUT_SECONDS,
   maxTimeoutSeconds: GENERAL_TIMEOUT_SECONDS,
@@ -37,6 +40,10 @@ function toolEvent(matchField: string): EventContract {
   return { ...matching(matchField), evaluatesIf: true };
 }
 
+function deciding(contract: EventContract): EventContract {
+  return { ...contract, decides: true };
+}
+
 /* Claude Code gives SessionEnd hooks a shared budget which a timeout on a plugin hook does not raise. */
 const CLAUDE_SESSION_END_SECONDS = 1.5;
 const CLAUDE_PROMPT_SECONDS = 30;
@@ -48,38 +55,38 @@ const CODEX_SHUTDOWN_MAX_SECONDS = 3;
 const claude = {
   SessionStart: matching("source"),
   Setup: matching("trigger"),
-  UserPromptSubmit: { ...general, defaultTimeoutSeconds: CLAUDE_PROMPT_SECONDS },
-  UserPromptExpansion: matching("command_name"),
-  PreSkillShellCommand: toolEvent("tool_name"),
-  PreToolUse: toolEvent("tool_name"),
-  PermissionRequest: toolEvent("tool_name"),
-  PermissionDenied: toolEvent("tool_name"),
+  UserPromptSubmit: deciding({ ...general, defaultTimeoutSeconds: CLAUDE_PROMPT_SECONDS }),
+  UserPromptExpansion: deciding(matching("command_name")),
+  PreSkillShellCommand: deciding(toolEvent("tool_name")),
+  PreToolUse: deciding(toolEvent("tool_name")),
+  PermissionRequest: deciding(toolEvent("tool_name")),
+  PermissionDenied: deciding(toolEvent("tool_name")),
   PostToolUse: toolEvent("tool_name"),
   PostToolUseFailure: toolEvent("tool_name"),
-  PostToolBatch: general,
+  PostToolBatch: deciding(general),
   Notification: matching("notification_type"),
   MessageDisplay: { ...general, defaultTimeoutSeconds: CLAUDE_DISPLAY_SECONDS },
   SubagentStart: matching("agent_type"),
-  SubagentStop: matching("agent_type"),
-  TaskCreated: general,
-  TaskCompleted: general,
-  Stop: general,
+  SubagentStop: deciding(matching("agent_type")),
+  TaskCreated: deciding(general),
+  TaskCompleted: deciding(general),
+  Stop: deciding(general),
   StopFailure: matching("error"),
-  TeammateIdle: general,
+  TeammateIdle: deciding(general),
   InstructionsLoaded: matching("load_reason"),
-  ConfigChange: matching("source"),
+  ConfigChange: deciding(matching("source")),
   CwdChanged: general,
   DirectoryAdded: matching("source"),
   /* A static plugin entry cannot name the files to watch, and registering a worktree event replaces Claude Code's own worktree behaviour. */
   FileChanged: { ...matching("file_path"), registeredByPlugin: false },
-  WorktreeCreate: { ...general, registeredByPlugin: false },
-  WorktreeRemove: { ...general, registeredByPlugin: false },
-  PreCompact: matching("trigger"),
+  WorktreeCreate: deciding({ ...general, registeredByPlugin: false }),
+  WorktreeRemove: deciding({ ...general, registeredByPlugin: false }),
+  PreCompact: deciding(matching("trigger")),
   PostCompact: matching("trigger"),
-  PreModelSwitch: { ...matching("to_model"), defaultTimeoutSeconds: CLAUDE_PROMPT_SECONDS },
+  PreModelSwitch: deciding({ ...matching("to_model"), defaultTimeoutSeconds: CLAUDE_PROMPT_SECONDS }),
   PostModelSwitch: { ...matching("to_model"), defaultTimeoutSeconds: CLAUDE_PROMPT_SECONDS },
-  Elicitation: matching("mcp_server_name"),
-  ElicitationResult: matching("mcp_server_name"),
+  Elicitation: deciding(matching("mcp_server_name")),
+  ElicitationResult: deciding(matching("mcp_server_name")),
   SessionEnd: { ...matching("reason"), defaultTimeoutSeconds: CLAUDE_SESSION_END_SECONDS, maxTimeoutSeconds: CLAUDE_SESSION_END_SECONDS },
 } satisfies Record<string, EventContract>;
 
@@ -91,17 +98,17 @@ const codexShutdown: EventContract = {
 
 const codex = {
   SessionStart: matching("source"),
-  UserPromptSubmit: general,
-  PreToolUse: matching("tool_name"),
-  PermissionRequest: matching("tool_name"),
+  UserPromptSubmit: deciding(general),
+  PreToolUse: deciding(matching("tool_name")),
+  PermissionRequest: deciding(matching("tool_name")),
   PostToolUse: matching("tool_name"),
-  PreModelRequest: general,
+  PreModelRequest: deciding(general),
   PostModelRequest: general,
-  PreCompact: matching("trigger"),
+  PreCompact: deciding(matching("trigger")),
   PostCompact: matching("trigger"),
   SubagentStart: matching("agent_type"),
-  SubagentStop: matching("agent_type"),
-  Stop: general,
+  SubagentStop: deciding(matching("agent_type")),
+  Stop: deciding(general),
   Interrupt: codexShutdown,
   SessionEnd: { ...codexShutdown, matchField: "reason" },
 } satisfies Record<string, EventContract>;
