@@ -12,7 +12,10 @@ pnpm typecheck
 pnpm lint:check
 pnpm test
 pnpm build
+pnpm test:e2e
 ```
+
+`pnpm test:e2e` installs the built package into Claude Code and Codex in throwaway home directories, so it needs a build first.
 
 ## Licence
 

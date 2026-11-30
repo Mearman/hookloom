@@ -77,6 +77,36 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
 
+  # The packed package installed into the real harnesses from a stand-in registry: what a user gets, not the source tree.
+  end-to-end:
+    name: End to end (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test:e2e
+      # Claude Code runs hook commands through PowerShell when Git Bash is absent, so the same installation is proven again without it. The runner is discarded after the job.
+      - name: Test Claude Code on Windows without Git Bash
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Rename-Item -Path 'C:\Program Files\Git' -NewName 'Git.hidden'
+          if (Test-Path 'C:\Program Files\Git\bin\bash.exe') { throw 'Git Bash is still present' }
+          pnpm test:e2e test/e2e/claude
+
   actionlint:
     name: Actionlint
     runs-on: ubuntu-latest
@@ -118,7 +148,7 @@ jobs:
 
   required-checks:
     name: Required Checks
-    needs: [commitlint, lint, test, actionlint, zizmor]
+    needs: [commitlint, lint, test, end-to-end, actionlint, zizmor]
     # Runs whatever happened before it, so a failure is reported here and never leaves the check absent.
     if: always()
     runs-on: ubuntu-latest
