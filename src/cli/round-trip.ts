@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { once } from "node:events";
 import { z } from "zod";
-import { invocation } from "../dispatch/command-line.ts";
+import { type Platform, claudeUsesPowerShell, invocation } from "../dispatch/command-line.ts";
 import type { Harness } from "../events.ts";
 import type { Environment } from "../paths.ts";
 import type { InstalledPlugin } from "./harnesses.ts";
@@ -16,6 +16,13 @@ const HOOK_FILES: Record<Harness, string> = { claude: "hooks.json", codex: "code
 const PROBE_EVENT = "UserPromptSubmit";
 
 const entries = z.object({ hooks: z.record(z.string(), z.array(z.object({ hooks: z.array(z.object({ command: z.string(), commandWindows: z.string().optional() })) }))) });
+
+/* Codex substitutes the plugin root into a command itself; Claude Code turns its placeholders into environment references when the shell is PowerShell. */
+function asHandedToTheShell(harness: Harness, command: string, root: string, platform: Platform): string {
+  if (harness === "codex") return command.replaceAll("${PLUGIN_ROOT}", root.replaceAll("\\", "/"));
+
+  return claudeUsesPowerShell(platform) ? command.replaceAll("${CLAUDE_PLUGIN_ROOT}", "${env:CLAUDE_PLUGIN_ROOT}") : command;
+}
 
 /** Resolves when the installed entry ran the probe hook; rejects with what it printed otherwise. */
 export async function roundTrip(harness: Harness, plugin: InstalledPlugin, env: Environment): Promise<void> {
@@ -31,10 +38,10 @@ export async function roundTrip(harness: Harness, plugin: InstalledPlugin, env: 
     if (handler === undefined) throw new Error("the installed plugin has no prompt hook entry");
     const childEnv = { ...env, HOOKLOOM_REGISTRY: registry, HOOKLOOM_CACHE_DIR: join(directory, "cache"), CLAUDE_PLUGIN_ROOT: plugin.directory, PLUGIN_ROOT: plugin.directory };
     const windows = process.platform === "win32";
-    /* Claude Code turns its placeholders into environment references for PowerShell. */
-    const run = invocation(harness, handler, { windows, env: childEnv });
-    const args = windows && /powershell|pwsh/iu.test(run.program) ? run.args.map((argument) => argument.replaceAll("${CLAUDE_PLUGIN_ROOT}", "${env:CLAUDE_PLUGIN_ROOT}")) : run.args;
-    const child = spawn(run.program, [...args], { env: childEnv, stdio: "pipe", windowsVerbatimArguments: run.verbatim === true });
+    const platform = { windows, env: childEnv };
+    const configured = windows ? (handler.commandWindows ?? handler.command) : handler.command;
+    const run = invocation(harness, { command: asHandedToTheShell(harness, configured, plugin.directory, platform) }, platform);
+    const child = spawn(run.program, [...run.args], { env: childEnv, stdio: "pipe" });
     const errors: Buffer[] = [];
     child.stderr.on("data", (chunk: Buffer) => {
       errors.push(chunk);
