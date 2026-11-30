@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { sandbox } from "../../test/support/sandbox.ts";
 import { type Api, type Health, QUERY_INTERVAL_MILLISECONDS, type Run, assess, notice, warning } from "./default-branch-health.ts";
@@ -17,6 +18,8 @@ const HALF = 0.5;
 /* Each query reads the repository and then its runs. */
 const TWO_QUERIES = 4;
 const NOW = Date.parse("2000-06-01T12:00:00Z");
+/* Bytes that are not UTF-8 text. */
+const NOT_TEXT = Buffer.from("fffe", "hex");
 const ROUTINE = 1_800_000;
 const LONG_AFTER = 9_000_000;
 
@@ -101,6 +104,7 @@ describe("telling a session", () => {
     return {
       calls,
       at,
+      directory,
       fail: (id: number) => {
         failing = id;
       },
@@ -126,6 +130,15 @@ describe("telling a session", () => {
     expect(() => at(NOW, { read: broken })).toThrow("boom");
     expect(() => at(NOW + 1, { read: broken })).toThrow("boom");
     expect(attempts).toBe(1);
+  });
+
+  it("tells again when its record of what was told cannot be read", () => {
+    const { at, directory } = world();
+    at(NOW);
+    for (const name of readdirSync(directory)) {
+      if (readFileSync(join(directory, name), "utf8").includes("fingerprint")) writeFileSync(join(directory, name), NOT_TEXT);
+    }
+    expect(at(NOW + 1)).toContain("is red");
   });
 
   it("tells the same red run once an hour at most, and a new failing run as soon as the pressure allows", () => {
