@@ -1,6 +1,7 @@
 /* Writes each harness's plugin manifest from its template, carrying the package version, which is how both harnesses notice an update. */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
 
@@ -16,6 +17,6 @@ if (!("version" in manifest) || typeof manifest.version !== "string") throw new 
 
 for (const harness of ["claude", "codex"]) {
   const target = new URL(`.${harness}-plugin/plugin.json`, root);
-  mkdirSync(dirname(target.pathname), { recursive: true });
+  mkdirSync(dirname(fileURLToPath(target)), { recursive: true });
   writeFileSync(target, `${JSON.stringify({ ...read(`plugin/${harness}.json`), version: manifest.version }, null, 2)}\n`);
 }

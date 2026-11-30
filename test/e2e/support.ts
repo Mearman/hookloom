@@ -38,6 +38,8 @@ export async function run(program: string, args: readonly string[], options: Run
       const code = error === null ? 0 : typeof error.code === "number" ? error.code : 1;
       resolve({ code, output: `${stdout}${stderr}` });
     });
+    /* A program that exits without reading its input closes the pipe, which its status already reports. */
+    child.stdin?.once("error", () => undefined);
     child.stdin?.end(options.input ?? "");
   });
 }

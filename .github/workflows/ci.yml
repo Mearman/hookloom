@@ -97,6 +97,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      # Both harnesses fetch an npm plugin with the npm on the PATH, and the release-age tests need one that knows the setting (npm 11.10 or later). An exact version, chosen and raised deliberately.
+      - run: npm install -g npm@11.20.0 # zizmor: ignore[adhoc-packages]
       - run: pnpm test:e2e
       # Claude Code runs hook commands through PowerShell when Git Bash is absent, so the same installation is proven again without it. The runner is discarded after the job.
       - name: Test Claude Code on Windows without Git Bash
