@@ -64,6 +64,15 @@ export const examples: readonly Example[] = [
     ],
   },
   {
+    name: "dewrap",
+    summary: "After an edit, join hard-wrapped Markdown paragraphs and comments into single lines. Changes your files.",
+    needs: [],
+    registrations: [
+      { event: "PostToolUse", harnesses: ["claude"], matcher: "Edit|Write", timeout: LOCAL_SECONDS },
+      { event: "PostToolUse", harnesses: ["codex"], matcher: "apply_patch", timeout: LOCAL_SECONDS },
+    ],
+  },
+  {
     name: "private-reference-guard",
     summary: "Refuse to name a private GitHub repository in a public one.",
     needs: ["git", "gh"],

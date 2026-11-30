@@ -1,0 +1,2217 @@
+{
+ "_any_occurrence_inside_fence": [
+  {
+   "from": "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_fence_false_for_an_unfenced_fragment",
+   "needle": "More prose here.",
+   "result": false,
+   "text": "Some prose.\n\n```\ncode line one\n```\n\nMore prose here.\n"
+  },
+  {
+   "from": "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_fence_true_for_a_fenced_fragment",
+   "needle": "code line one\ncode line two",
+   "result": true,
+   "text": "Some prose.\n\n```\ncode line one\ncode line two\n```\n\nMore prose.\n"
+  },
+  {
+   "from": "MarkdownStructuralBreakTests.test_fragment_inside_a_nested_inner_block_counts_as_fenced",
+   "needle": "beta line\ngamma line",
+   "result": true,
+   "text": "````\n```\nalpha\n```\nbeta line\ngamma line\n````\n"
+  }
+ ],
+ "_any_occurrence_inside_frontmatter": [
+  {
+   "from": "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_frontmatter_false_for_a_body_fragment",
+   "needle": "Body text here.",
+   "result": false,
+   "text": "---\ncreated: 2026-01-01\n---\nBody text here.\n"
+  },
+  {
+   "from": "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_frontmatter_true_for_a_frontmatter_only_fragment",
+   "needle": "updated: 2026-01-02",
+   "result": true,
+   "text": "---\ncreated: 2026-01-01\nupdated: 2026-01-02\n---\nBody.\n"
+  },
+  {
+   "from": "FrontmatterAndFenceGuardTests.test_edit_fragment_path_skips_a_fragment_that_sits_inside_frontmatter",
+   "needle": "created: 2026-01-01\nupdated: 2026-01-02",
+   "result": true,
+   "text": "---\ncreated: 2026-01-01\nupdated: 2026-01-02\n---\nBody.\n"
+  }
+ ],
+ "_dewrap_fragment": [
+  {
+   "changed": 0,
+   "extension": ".json",
+   "from": "DewrapFragmentDispatchTests.test_an_unrecognised_extension_is_left_completely_untouched",
+   "result": "{\n  \"description\": \"A long hard-wrapped\\nvalue\"\n}\n",
+   "text": "{\n  \"description\": \"A long hard-wrapped\\nvalue\"\n}\n"
+  },
+  {
+   "changed": 2,
+   "extension": ".py",
+   "from": "DewrapFragmentDispatchTests.test_py_extension_dewraps_both_a_docstring_and_a_hash_comment_in_one_pass",
+   "result": "def foo():\n    \"\"\"This docstring sentence is hard-wrapped across two lines.\n    \"\"\"\n    # This comment is also hard-wrapped across two lines.\n",
+   "text": "def foo():\n    \"\"\"This docstring sentence is\n    hard-wrapped across two lines.\n    \"\"\"\n    # This comment is also\n    # hard-wrapped across two lines.\n"
+  },
+  {
+   "changed": 2,
+   "extension": ".ts",
+   "from": "DewrapFragmentDispatchTests.test_ts_extension_dewraps_both_a_jsdoc_block_and_a_line_comment_in_one_pass",
+   "result": "/**\n * This JSDoc sentence is hard-wrapped across two lines.\n */\n// This line comment is also hard-wrapped across two lines.\n",
+   "text": "/**\n * This JSDoc sentence is\n * hard-wrapped across two lines.\n */\n// This line comment is also\n// hard-wrapped across two lines.\n"
+  },
+  {
+   "changed": 1,
+   "extension": ".md",
+   "from": "FrontmatterAndFenceGuardTests.test_edit_fragment_path_skips_a_fragment_that_sits_inside_frontmatter",
+   "result": "created: 2026-01-01 updated: 2026-01-02",
+   "text": "created: 2026-01-01\nupdated: 2026-01-02"
+  },
+  {
+   "changed": 1,
+   "extension": ".py",
+   "from": "HookIntegrationTests.test_reports_skipped_when_the_content_safety_check_fails",
+   "result": "# This comment is hard-wrapped across lines.\n",
+   "text": "# This comment is\n# hard-wrapped across lines.\n"
+  }
+ ],
+ "_frontmatter_end_offset": [
+  {
+   "from": "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_frontmatter_false_for_a_body_fragment",
+   "result": 28,
+   "text": "---\ncreated: 2026-01-01\n---\nBody text here.\n"
+  },
+  {
+   "from": "FrontmatterAndFenceGuardTests.test_any_occurrence_inside_frontmatter_true_for_a_frontmatter_only_fragment",
+   "result": 48,
+   "text": "---\ncreated: 2026-01-01\nupdated: 2026-01-02\n---\nBody.\n"
+  },
+  {
+   "from": "FrontmatterAndFenceGuardTests.test_frontmatter_end_offset_finds_the_closing_delimiter",
+   "result": 39,
+   "text": "---\ntitle: Foo\ncreated: 2026-01-01\n---\nBody text.\n"
+  },
+  {
+   "from": "FrontmatterAndFenceGuardTests.test_frontmatter_end_offset_is_none_when_never_closed",
+   "result": null,
+   "text": "---\ntitle: Foo\nBody text with no closing delimiter.\n"
+  },
+  {
+   "from": "FrontmatterAndFenceGuardTests.test_frontmatter_end_offset_is_none_without_a_leading_delimiter",
+   "result": null,
+   "text": "Body text.\n---\nnot frontmatter\n---\n"
+  }
+ ],
+ "_is_docstring_position": [
+  {
+   "from": "DewrapFragmentDispatchTests.test_py_extension_dewraps_both_a_docstring_and_a_hash_comment_in_one_pass",
+   "result": true,
+   "text": "def foo():"
+  },
+  {
+   "from": "DocstringPositionTests.test_a_mid_body_string_literal_is_left_untouched",
+   "result": false,
+   "text": "    been hard-wrapped across two lines on purpose."
+  },
+  {
+   "from": "DocstringPositionTests.test_module_level_opener_with_no_previous_line_is_a_docstring",
+   "result": true,
+   "text": null
+  },
+  {
+   "from": "DocstringPositionTests.test_opener_after_a_class_header_is_a_docstring",
+   "result": true,
+   "text": "class Foo:"
+  },
+  {
+   "from": "DocstringPositionTests.test_opener_after_a_comment_line_is_a_docstring",
+   "result": true,
+   "text": "# a leading comment"
+  },
+  {
+   "from": "DocstringPositionTests.test_opener_after_an_ordinary_statement_is_not_a_docstring",
+   "result": false,
+   "text": "x = 1"
+  },
+  {
+   "from": "IndentedCodeBlockTests.test_python_docstring_keeps_an_indented_code_block_separate",
+   "result": true,
+   "text": "def f():"
+  }
+ ],
+ "content_words": [
+  {
+   "from": "ContentWordsLeaderStrippingTests.test_still_strips_a_genuine_space_delimited_sql_style_comment_leader",
+   "result": [
+    "first",
+    "line",
+    "of",
+    "the",
+    "comment",
+    "second",
+    "line",
+    "of",
+    "the",
+    "comment"
+   ],
+   "text": "-- first line of the comment\n-- second line of the comment\n"
+  },
+  {
+   "from": "ContentWordsLeaderStrippingTests.test_still_strips_a_genuine_space_delimited_sql_style_comment_leader",
+   "result": [
+    "first",
+    "line",
+    "of",
+    "the",
+    "comment",
+    "second",
+    "line",
+    "of",
+    "the",
+    "comment"
+   ],
+   "text": "-- first line of the comment second line of the comment\n"
+  },
+  {
+   "from": "ContentWordsLeaderStrippingTests.test_treats_a_wrapped_cli_flag_word_consistently_with_its_merged_form",
+   "result": [
+    "prose",
+    "continues",
+    "onto",
+    "--study",
+    "the",
+    "next",
+    "line"
+   ],
+   "text": "prose continues onto\n--study the next line\n"
+  },
+  {
+   "from": "ContentWordsLeaderStrippingTests.test_treats_a_wrapped_cli_flag_word_consistently_with_its_merged_form",
+   "result": [
+    "prose",
+    "continues",
+    "onto",
+    "--study",
+    "the",
+    "next",
+    "line"
+   ],
+   "text": "prose continues onto --study the next line\n"
+  }
+ ],
+ "dewrap_block_comments": [
+  {
+   "changed": 0,
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_blockquote_inside_a_jsdoc_block",
+   "result": "/**\n * > Quoted line one\n * > Quoted line two\n */\n",
+   "text": "/**\n * > Quoted line one\n * > Quoted line two\n */\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_fenced_example_inside_a_jsdoc_block",
+   "result": "/**\n * Example:\n * ```ts\n * const x = 1;\n * ```\n */\n",
+   "text": "/**\n * Example:\n * ```ts\n * const x = 1;\n * ```\n */\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_speaker_label_transcript_in_a_jsdoc_block",
+   "result": "/**\n * **Alice:** said something.\n * **Bob:** replied to it.\n */\n",
+   "text": "/**\n * **Alice:** said something.\n * **Bob:** replied to it.\n */\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_table_inside_a_jsdoc_block",
+   "result": "/**\n * | Col A | Col B |\n * |-------|-------|\n * | 1     | 2     |\n */\n",
+   "text": "/**\n * | Col A | Col B |\n * |-------|-------|\n * | 1     | 2     |\n */\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "BlockCommentFenceTests.test_does_not_collapse_footnote_definitions_in_a_jsdoc_block",
+   "result": "/**\n * See the note.[^1]\n * [^1]: This is the first footnote.\n * [^2]: This is the second footnote.\n */\n",
+   "text": "/**\n * See the note.[^1]\n * [^1]: This is the first footnote.\n * [^2]: This is the second footnote.\n */\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "BlockCommentFenceTests.test_still_rejoins_a_single_footnotes_own_wrapped_continuation_in_a_jsdoc_block",
+   "result": "/**\n * [^1]: This is a footnote that has been hard-wrapped onto a second line.\n */\n",
+   "text": "/**\n * [^1]: This is a footnote that has\n * been hard-wrapped onto a second line.\n */\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "BlockCommentFenceTests.test_still_rejoins_a_single_speaker_turns_own_wrapped_continuation_in_a_jsdoc_block",
+   "result": "/**\n * **Alice:** said something that has been hard-wrapped onto a second line.\n */\n",
+   "text": "/**\n * **Alice:** said something that has\n * been hard-wrapped onto a second line.\n */\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "BlockCommentFenceTests.test_still_rejoins_genuine_hard_wrapped_prose_in_a_jsdoc_block",
+   "result": "/**\n * This sentence is hard-wrapped across lines.\n */\n",
+   "text": "/**\n * This sentence is\n * hard-wrapped across lines.\n */\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "DewrapFragmentDispatchTests.test_ts_extension_dewraps_both_a_jsdoc_block_and_a_line_comment_in_one_pass",
+   "result": "/**\n * This JSDoc sentence is hard-wrapped across two lines.\n */\n// This line comment is also\n// hard-wrapped across two lines.\n",
+   "text": "/**\n * This JSDoc sentence is\n * hard-wrapped across two lines.\n */\n// This line comment is also\n// hard-wrapped across two lines.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 2,
+   "from": "IndentedCodeBlockTests.test_jsdoc_keeps_an_indented_code_block_separate_and_keeps_its_indentation",
+   "result": "/**\n * Prose that wraps here.\n *\n *     code one\n *     code two\n *\n * After prose wrapped.\n */\nfoo()\n",
+   "text": "/**\n * Prose that wraps\n * here.\n *\n *     code one\n *     code two\n *\n * After prose\n * wrapped.\n */\nfoo()\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "IndentedCodeBlockTests.test_jsdoc_still_merges_a_list_items_second_paragraph",
+   "result": "/**\n * - item one\n *\n * second paragraph wrapped.\n */\nfoo()\n",
+   "text": "/**\n * - item one\n *\n *     second paragraph\n *     wrapped.\n */\nfoo()\n",
+   "verbatim": []
+  }
+ ],
+ "dewrap_comments": [
+  {
+   "changed": 0,
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_blockquote_inside_a_line_comment_block",
+   "prefix": "//",
+   "result": "// > Quoted line one\n// > Quoted line two\n",
+   "text": "// > Quoted line one\n// > Quoted line two\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_fenced_example_inside_a_line_comment_block",
+   "prefix": "//",
+   "result": "// Example:\n// ```ts\n// const x = 1;\n// ```\n",
+   "text": "// Example:\n// ```ts\n// const x = 1;\n// ```\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_speaker_label_transcript_in_a_line_comment_block",
+   "prefix": "//",
+   "result": "// **Alice:** said something.\n// **Bob:** replied to it.\n",
+   "text": "// **Alice:** said something.\n// **Bob:** replied to it.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_table_inside_a_line_comment_block",
+   "prefix": "//",
+   "result": "// | Col A | Col B |\n// |-------|-------|\n// | 1     | 2     |\n",
+   "text": "// | Col A | Col B |\n// |-------|-------|\n// | 1     | 2     |\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "BlockCommentFenceTests.test_does_not_collapse_footnote_definitions_in_a_line_comment_block",
+   "prefix": "//",
+   "result": "// See the note.[^1]\n// [^1]: This is the first footnote.\n// [^2]: This is the second footnote.\n",
+   "text": "// See the note.[^1]\n// [^1]: This is the first footnote.\n// [^2]: This is the second footnote.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "BlockCommentFenceTests.test_still_rejoins_a_single_footnotes_own_wrapped_continuation_in_a_line_comment_block",
+   "prefix": "//",
+   "result": "// [^1]: This is a footnote that has been hard-wrapped onto a second line.\n",
+   "text": "// [^1]: This is a footnote that has\n// been hard-wrapped onto a second line.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "BlockCommentFenceTests.test_still_rejoins_a_single_speaker_turns_own_wrapped_continuation_in_a_line_comment_block",
+   "prefix": "//",
+   "result": "// **Alice:** said something that has been hard-wrapped onto a second line.\n",
+   "text": "// **Alice:** said something that has\n// been hard-wrapped onto a second line.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "BlockCommentFenceTests.test_still_rejoins_genuine_hard_wrapped_prose_in_a_line_comment_block",
+   "prefix": "//",
+   "result": "// This sentence is hard-wrapped across lines.\n",
+   "text": "// This sentence is\n// hard-wrapped across lines.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "DewrapFragmentDispatchTests.test_py_extension_dewraps_both_a_docstring_and_a_hash_comment_in_one_pass",
+   "prefix": "#",
+   "result": "def foo():\n    \"\"\"This docstring sentence is hard-wrapped across two lines.\n    \"\"\"\n    # This comment is also hard-wrapped across two lines.\n",
+   "text": "def foo():\n    \"\"\"This docstring sentence is hard-wrapped across two lines.\n    \"\"\"\n    # This comment is also\n    # hard-wrapped across two lines.\n",
+   "verbatim": [
+    2
+   ]
+  },
+  {
+   "changed": 1,
+   "from": "DewrapFragmentDispatchTests.test_ts_extension_dewraps_both_a_jsdoc_block_and_a_line_comment_in_one_pass",
+   "prefix": "//",
+   "result": "/**\n * This JSDoc sentence is hard-wrapped across two lines.\n */\n// This line comment is also hard-wrapped across two lines.\n",
+   "text": "/**\n * This JSDoc sentence is hard-wrapped across two lines.\n */\n// This line comment is also\n// hard-wrapped across two lines.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "DoubledPrefixDocTagTests.test_does_not_merge_erlang_edoc_percent_percent_tags",
+   "prefix": "%",
+   "result": "%% @doc Calculates the sum.\n%% @param A The first number.\n%% @param B The second number.\n%% @end\n",
+   "text": "%% @doc Calculates the sum.\n%% @param A The first number.\n%% @param B The second number.\n%% @end\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "DoubledPrefixDocTagTests.test_does_not_merge_triple_slash_doc_tags",
+   "prefix": "//",
+   "result": "/// @param a the first\n/// @param b the second\n",
+   "text": "/// @param a the first\n/// @param b the second\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "DoubledPrefixDocTagTests.test_still_merges_a_genuine_doubled_prefix_comment_paragraph",
+   "prefix": "%",
+   "result": "%% This sentence is hard-wrapped across lines.\n",
+   "text": "%% This sentence is\n%% hard-wrapped across lines.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "HashCommentSpecialConstructTests.test_does_not_merge_distinct_scheduler_directive_lines",
+   "prefix": "#",
+   "result": "#SBATCH --job-name=foo\n#SBATCH --time=01:00:00\n#SBATCH --mem=4G\n",
+   "text": "#SBATCH --job-name=foo\n#SBATCH --time=01:00:00\n#SBATCH --mem=4G\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "HashCommentSpecialConstructTests.test_does_not_merge_the_cloud_config_header_into_the_next_comment_line",
+   "prefix": "#",
+   "result": "#cloud-config\n# a hard-wrapped comment that continues on the next line\n",
+   "text": "#cloud-config\n# a hard-wrapped comment that\n# continues on the next line\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "HashCommentSpecialConstructTests.test_does_not_touch_a_shebang_line",
+   "prefix": "#",
+   "result": "#!/usr/bin/env python3\n# a hard-wrapped comment that continues on the next line\n",
+   "text": "#!/usr/bin/env python3\n# a hard-wrapped comment that\n# continues on the next line\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "HashCommentSpecialConstructTests.test_does_not_touch_pep723_inline_script_metadata",
+   "prefix": "#",
+   "result": "# /// script\n# requires-python = \">=3.11\"\n# dependencies = [\n#   \"requests\",\n# ]\n# ///\n",
+   "text": "# /// script\n# requires-python = \">=3.11\"\n# dependencies = [\n#   \"requests\",\n# ]\n# ///\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "HashCommentSpecialConstructTests.test_scheduler_directives_are_not_treated_as_a_directive_for_slash_slash_comments",
+   "prefix": "//",
+   "result": "// SBATCH --job-name=foo SBATCH --time=01:00:00\n",
+   "text": "// SBATCH --job-name=foo\n// SBATCH --time=01:00:00\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "HookIntegrationTests.test_reports_skipped_when_the_content_safety_check_fails",
+   "prefix": "#",
+   "result": "# This comment is hard-wrapped across lines.\n",
+   "text": "# This comment is\n# hard-wrapped across lines.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "IndentedCodeInCommentsTests.test_keeps_a_tab_indented_code_line_on_its_own_line",
+   "prefix": "//",
+   "result": "// Example:\n//\tfmt.Println(1)\n// done.\n",
+   "text": "// Example:\n//\tfmt.Println(1)\n// done.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "IndentedCodeInCommentsTests.test_keeps_indented_code_lines_of_a_plain_comment_on_their_own_lines",
+   "prefix": "//",
+   "result": "// Run it like this:\n//     cargo build\n//     cargo test\n// then carry on.\n",
+   "text": "// Run it like this:\n//     cargo build\n//     cargo test\n// then carry on.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "IndentedCodeInCommentsTests.test_keeps_indented_code_lines_of_an_inner_doc_comment_on_their_own_lines",
+   "prefix": "//",
+   "result": "    //! Run it like this:\n    //!     cargo build\n    //!     cargo test\n    //! then carry on.\n",
+   "text": "    //! Run it like this:\n    //!     cargo build\n    //!     cargo test\n    //! then carry on.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "IndentedCodeInCommentsTests.test_keeps_indented_code_lines_of_an_outer_doc_comment_on_their_own_lines",
+   "prefix": "//",
+   "result": "/// Run it like this:\n///     cargo build\n///     cargo test\n/// then carry on.\n",
+   "text": "/// Run it like this:\n///     cargo build\n///     cargo test\n/// then carry on.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "IndentedCodeInCommentsTests.test_still_merges_a_shallow_continuation_indent_that_is_not_code",
+   "prefix": "//",
+   "result": "// First line of the wrapped paragraph.\n",
+   "text": "// First line of the\n//   wrapped paragraph.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "IndentedCodeInCommentsTests.test_still_merges_an_outer_doc_line_with_only_the_conventional_space_and_three_more",
+   "prefix": "//",
+   "result": "/// First line of the wrapped paragraph.\n",
+   "text": "/// First line of the\n///    wrapped paragraph.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "IndentedCodeInCommentsTests.test_still_merges_the_prose_wrapped_before_an_indented_code_block",
+   "prefix": "//",
+   "result": "/// First line of the wrapped paragraph.\n///     code line\n",
+   "text": "/// First line of the\n/// wrapped paragraph.\n///     code line\n",
+   "verbatim": []
+  },
+  {
+   "changed": 2,
+   "from": "RustInnerDocCommentTests.test_a_plain_comment_after_an_inner_doc_block_stays_separate",
+   "prefix": "//",
+   "result": "//! Inner doc first and second.\n// A plain comment wrapped.\n",
+   "text": "//! Inner doc first\n//! and second.\n// A plain comment\n// wrapped.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "RustInnerDocCommentTests.test_a_space_before_the_bang_is_prose_not_an_inner_doc_marker",
+   "prefix": "//",
+   "result": "// first line !important is the word\n",
+   "text": "// first line\n// !important is the word\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "RustInnerDocCommentTests.test_does_not_merge_inner_doc_lines_with_adjacent_plain_or_outer_doc_lines",
+   "prefix": "//",
+   "result": "// plain one\n//! inner one\n/// outer one\n// plain two\n",
+   "text": "// plain one\n//! inner one\n/// outer one\n// plain two\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "RustInnerDocCommentTests.test_keeps_inner_doc_list_bullets_headings_fences_and_tags_on_their_own_lines",
+   "prefix": "//",
+   "result": "//! # Heading\n//!\n//! - first bullet\n//! - second bullet\n//!\n//! ```\n//! let a = 1;\n//! let b = 2;\n//! ```\n//! @param x the value\n",
+   "text": "//! # Heading\n//!\n//! - first bullet\n//! - second bullet\n//!\n//! ```\n//! let a = 1;\n//! let b = 2;\n//! ```\n//! @param x the value\n",
+   "verbatim": []
+  },
+  {
+   "changed": 0,
+   "from": "RustInnerDocCommentTests.test_leaves_already_single_line_inner_doc_paragraphs_untouched",
+   "prefix": "//",
+   "result": "//! Engine-independent control plane for one model across nodes.\n//!\n//! Second paragraph of the module docs.\n",
+   "text": "//! Engine-independent control plane for one model across nodes.\n//!\n//! Second paragraph of the module docs.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "RustInnerDocCommentTests.test_merges_an_indented_inner_doc_block",
+   "prefix": "//",
+   "result": "    //! First line of the wrapped paragraph.\n    //!\n    //! Next paragraph.\n",
+   "text": "    //! First line of the\n    //! wrapped paragraph.\n    //!\n    //! Next paragraph.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 2,
+   "from": "RustInnerDocCommentTests.test_merges_inner_doc_paragraphs_keeping_one_bang_marker_and_the_blank_separator",
+   "prefix": "//",
+   "result": "//! Engine-independent control plane for one model across nodes.\n//!\n//! Second paragraph of the module docs.\n",
+   "text": "//! Engine-independent control plane for\n//! one model across nodes.\n//!\n//! Second paragraph of the\n//! module docs.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 2,
+   "from": "RustInnerDocCommentTests.test_never_leaves_a_stranded_bang_mid_line",
+   "prefix": "//",
+   "result": "//! Alpha beta gamma delta\n//!\n//! Epsilon zeta eta theta\n",
+   "text": "//! Alpha beta\n//! gamma delta\n//!\n//! Epsilon zeta\n//! eta theta\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "RustInnerDocCommentTests.test_outer_doc_blocks_are_reflowed_the_same_way",
+   "prefix": "//",
+   "result": "/// First line of the wrapped paragraph.\n///\n/// Next paragraph.\n",
+   "text": "/// First line of the\n/// wrapped paragraph.\n///\n/// Next paragraph.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_double_hyphen_flag_after_a_lua_comment_prefix",
+   "prefix": "--",
+   "result": "-- Pass the option --verbose to enable it.\n",
+   "text": "-- Pass the option\n-- --verbose to enable it.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_path_slash_on_a_continuation_line",
+   "prefix": "//",
+   "result": "// Install into /usr/local/bin and run.\n",
+   "text": "// Install into\n// /usr/local/bin and run.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_path_slash_on_the_first_line_of_a_comment",
+   "prefix": "//",
+   "result": "// /usr/bin is where it lives.\n",
+   "text": "// /usr/bin is where\n// it lives.\n",
+   "verbatim": []
+  },
+  {
+   "changed": 1,
+   "from": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_percent_after_a_spaced_erlang_comment_prefix",
+   "prefix": "%",
+   "result": "% Use the %d format for integers.\n",
+   "text": "% Use the\n% %d format for integers.\n",
+   "verbatim": []
+  }
+ ],
+ "dewrap_docstrings": [
+  {
+   "changed": 1,
+   "from": "DewrapFragmentDispatchTests.test_py_extension_dewraps_both_a_docstring_and_a_hash_comment_in_one_pass",
+   "result": "def foo():\n    \"\"\"This docstring sentence is hard-wrapped across two lines.\n    \"\"\"\n    # This comment is also\n    # hard-wrapped across two lines.\n",
+   "text": "def foo():\n    \"\"\"This docstring sentence is\n    hard-wrapped across two lines.\n    \"\"\"\n    # This comment is also\n    # hard-wrapped across two lines.\n"
+  },
+  {
+   "changed": 1,
+   "from": "DocstringOpenerCloserTextTests.test_both_opener_and_closer_lines_carry_text",
+   "result": "def foo():\n    \"\"\"First sentence starts here and ends on the closing quotes line.\"\"\"\n",
+   "text": "def foo():\n    \"\"\"First sentence starts here and\n    ends on the closing quotes line.\"\"\"\n"
+  },
+  {
+   "changed": 1,
+   "from": "DocstringOpenerCloserTextTests.test_closer_line_carries_the_last_word",
+   "result": "def foo():\n    \"\"\"\n    This sentence runs onto the same line as the closing quotes.\"\"\"\n",
+   "text": "def foo():\n    \"\"\"\n    This sentence runs onto the\n    same line as the closing quotes.\"\"\"\n"
+  },
+  {
+   "changed": 1,
+   "from": "DocstringOpenerCloserTextTests.test_neither_opener_nor_closer_line_carries_text",
+   "result": "def foo():\n    \"\"\"\n    This sentence is hard-wrapped across two body lines.\n    \"\"\"\n",
+   "text": "def foo():\n    \"\"\"\n    This sentence is hard-wrapped across\n    two body lines.\n    \"\"\"\n"
+  },
+  {
+   "changed": 1,
+   "from": "DocstringOpenerCloserTextTests.test_opener_line_carries_the_first_sentence",
+   "result": "def foo():\n    \"\"\"First sentence starts here and continues onto the next line.\n    \"\"\"\n",
+   "text": "def foo():\n    \"\"\"First sentence starts here and\n    continues onto the next line.\n    \"\"\"\n"
+  },
+  {
+   "changed": 0,
+   "from": "DocstringPositionTests.test_a_mid_body_string_literal_is_left_untouched",
+   "result": "def foo():\n    x = 1\n    template = \"\"\"This is a long template string that has\n    been hard-wrapped across two lines on purpose.\n    \"\"\"\n",
+   "text": "def foo():\n    x = 1\n    template = \"\"\"This is a long template string that has\n    been hard-wrapped across two lines on purpose.\n    \"\"\"\n"
+  },
+  {
+   "changed": 0,
+   "from": "DocstringPositionTests.test_an_f_string_triple_quote_is_left_untouched",
+   "result": "def foo():\n    name = \"world\"\n    x = f\"\"\"Hello {name}, this is a long f-string that has\n    been hard-wrapped across two lines on purpose.\n    \"\"\"\n",
+   "text": "def foo():\n    name = \"world\"\n    x = f\"\"\"Hello {name}, this is a long f-string that has\n    been hard-wrapped across two lines on purpose.\n    \"\"\"\n"
+  },
+  {
+   "changed": 0,
+   "from": "DocstringStructuralTests.test_does_not_collapse_a_blockquote_inside_a_docstring",
+   "result": "def foo():\n    \"\"\"Does the thing.\n\n    > Quoted line one\n    > Quoted line two\n    \"\"\"\n",
+   "text": "def foo():\n    \"\"\"Does the thing.\n\n    > Quoted line one\n    > Quoted line two\n    \"\"\"\n"
+  },
+  {
+   "changed": 0,
+   "from": "DocstringStructuralTests.test_does_not_collapse_a_fenced_example_inside_a_docstring",
+   "result": "def foo():\n    \"\"\"Example:\n\n    ```python\n    x = 1\n    y = 2\n    ```\n    \"\"\"\n",
+   "text": "def foo():\n    \"\"\"Example:\n\n    ```python\n    x = 1\n    y = 2\n    ```\n    \"\"\"\n"
+  },
+  {
+   "changed": 0,
+   "from": "DocstringStructuralTests.test_does_not_collapse_a_speaker_label_transcript_in_a_docstring",
+   "result": "def foo():\n    \"\"\"Example session.\n\n    **Alice:** said something.\n    **Bob:** replied to it.\n    \"\"\"\n",
+   "text": "def foo():\n    \"\"\"Example session.\n\n    **Alice:** said something.\n    **Bob:** replied to it.\n    \"\"\"\n"
+  },
+  {
+   "changed": 0,
+   "from": "DocstringStructuralTests.test_does_not_collapse_a_table_inside_a_docstring",
+   "result": "def foo():\n    \"\"\"Does the thing.\n\n    | Col A | Col B |\n    |-------|-------|\n    | 1     | 2     |\n    \"\"\"\n",
+   "text": "def foo():\n    \"\"\"Does the thing.\n\n    | Col A | Col B |\n    |-------|-------|\n    | 1     | 2     |\n    \"\"\"\n"
+  },
+  {
+   "changed": 0,
+   "from": "DocstringStructuralTests.test_does_not_collapse_footnote_definitions_in_a_docstring",
+   "result": "def foo():\n    \"\"\"See the note.[^1]\n\n    [^1]: This is the first footnote.\n    [^2]: This is the second footnote.\n    \"\"\"\n",
+   "text": "def foo():\n    \"\"\"See the note.[^1]\n\n    [^1]: This is the first footnote.\n    [^2]: This is the second footnote.\n    \"\"\"\n"
+  },
+  {
+   "changed": 1,
+   "from": "DocstringStructuralTests.test_still_rejoins_genuine_hard_wrapped_prose_in_a_docstring",
+   "result": "def foo():\n    \"\"\"This sentence is hard-wrapped across lines.\n    \"\"\"\n",
+   "text": "def foo():\n    \"\"\"This sentence is\n    hard-wrapped across lines.\n    \"\"\"\n"
+  },
+  {
+   "changed": 0,
+   "from": "HookIntegrationTests.test_reports_skipped_when_the_content_safety_check_fails",
+   "result": "# This comment is\n# hard-wrapped across lines.\n",
+   "text": "# This comment is\n# hard-wrapped across lines.\n"
+  },
+  {
+   "changed": 2,
+   "from": "IndentedCodeBlockTests.test_python_docstring_keeps_an_indented_code_block_separate",
+   "result": "def f():\n    \"\"\"Summary line.\n\n    Prose that wraps here.\n\n        code one\n        code two\n\n    After prose wrapped.\n    \"\"\"\n",
+   "text": "def f():\n    \"\"\"Summary line.\n\n    Prose that wraps\n    here.\n\n        code one\n        code two\n\n    After prose\n    wrapped.\n    \"\"\"\n"
+  },
+  {
+   "changed": 1,
+   "from": "IndentedCodeBlockTests.test_python_docstring_still_merges_a_list_items_second_paragraph",
+   "result": "def f():\n    \"\"\"Summary.\n\n    - item one\n\n        second paragraph wrapped.\n    \"\"\"\n",
+   "text": "def f():\n    \"\"\"Summary.\n\n    - item one\n\n        second paragraph\n        wrapped.\n    \"\"\"\n"
+  }
+ ],
+ "dewrap_markdown": [
+  {
+   "changed": 0,
+   "from": "FrontmatterAndFenceGuardTests.test_dewrap_markdown_leaves_a_wrapped_frontmatter_value_untouched",
+   "result": "---\ntitle: A long title that\nwraps across two lines\n---\n\nBody text.\n",
+   "text": "---\ntitle: A long title that\nwraps across two lines\n---\n\nBody text.\n"
+  },
+  {
+   "changed": 1,
+   "from": "FrontmatterAndFenceGuardTests.test_dewrap_markdown_still_dewraps_the_body_after_frontmatter",
+   "result": "---\ntitle: Foo\n---\n\nThis body sentence is hard-wrapped across two lines.\n",
+   "text": "---\ntitle: Foo\n---\n\nThis body sentence is\nhard-wrapped across two lines.\n"
+  },
+  {
+   "changed": 1,
+   "from": "FrontmatterAndFenceGuardTests.test_edit_fragment_path_skips_a_fragment_that_sits_inside_frontmatter",
+   "result": "created: 2026-01-01 updated: 2026-01-02",
+   "text": "created: 2026-01-01\nupdated: 2026-01-02"
+  },
+  {
+   "changed": 1,
+   "from": "HardLineBreakTests.test_a_single_trailing_space_is_not_a_hard_break",
+   "result": "This sentence has a single trailing space, not a hard break.\n",
+   "text": "This sentence has \na single trailing space, not a hard break.\n"
+  },
+  {
+   "changed": 1,
+   "from": "HardLineBreakTests.test_preserves_trailing_backslash_hard_breaks",
+   "result": "Roses are red,\\\nViolets are blue,\\\nSugar is sweet, And so are you.\n",
+   "text": "Roses are red,\\\nViolets are blue,\\\nSugar is sweet,\nAnd so are you.\n"
+  },
+  {
+   "changed": 1,
+   "from": "HardLineBreakTests.test_preserves_trailing_two_space_hard_breaks_in_a_poem",
+   "result": "Roses are red,  \nViolets are blue,  \nSugar is sweet, And so are you.\n",
+   "text": "Roses are red,  \nViolets are blue,  \nSugar is sweet,\nAnd so are you.\n"
+  },
+  {
+   "changed": 1,
+   "from": "HardLineBreakTests.test_still_fully_merges_ordinary_hard_wrapped_prose",
+   "result": "This is a long sentence that has been hard-wrapped across two lines.\n",
+   "text": "This is a long sentence that has\nbeen hard-wrapped across two lines.\n"
+  },
+  {
+   "changed": 0,
+   "from": "IndentedCodeBlockTests.test_markdown_keeps_a_code_block_that_follows_a_heading_separate",
+   "result": "# Title\n\n    code one\n    code two\n",
+   "text": "# Title\n\n    code one\n    code two\n"
+  },
+  {
+   "changed": 0,
+   "from": "IndentedCodeBlockTests.test_markdown_keeps_a_tab_indented_code_block_separate",
+   "result": "Intro prose.\n\n\tcode one\n\tcode two\n\nOutro prose.\n",
+   "text": "Intro prose.\n\n\tcode one\n\tcode two\n\nOutro prose.\n"
+  },
+  {
+   "changed": 0,
+   "from": "IndentedCodeBlockTests.test_markdown_keeps_code_inside_a_list_item_separate_at_content_column_plus_four",
+   "result": "- item one\n\n      code one\n      code two\n",
+   "text": "- item one\n\n      code one\n      code two\n"
+  },
+  {
+   "changed": 2,
+   "from": "IndentedCodeBlockTests.test_markdown_keeps_each_line_of_an_indented_code_block_separate",
+   "result": "Some prose before the block that wraps here.\n\n    indented code line one\n    indented code line two\n\nAfter the block prose wrapped again.\n",
+   "text": "Some prose before the block\nthat wraps here.\n\n    indented code line one\n    indented code line two\n\nAfter the block prose\nwrapped again.\n"
+  },
+  {
+   "changed": 1,
+   "from": "IndentedCodeBlockTests.test_markdown_still_merges_a_lazy_continuation_indented_without_a_blank_line",
+   "result": "First line of the paragraph continued with deep indent.\n",
+   "text": "First line of the paragraph\n    continued with deep indent.\n"
+  },
+  {
+   "changed": 1,
+   "from": "IndentedCodeBlockTests.test_markdown_still_merges_a_list_items_second_paragraph_indented_four_columns",
+   "result": "- item one\n\n    second paragraph of the item wrapped here.\n\nAfter the list.\n",
+   "text": "- item one\n\n    second paragraph of the item\n    wrapped here.\n\nAfter the list.\n"
+  },
+  {
+   "changed": 1,
+   "from": "IndentedCodeBlockTests.test_markdown_still_merges_a_list_items_wrapped_continuation_lines",
+   "result": "- item one that wraps across two lines\n",
+   "text": "- item one that wraps\n  across two lines\n"
+  },
+  {
+   "changed": 0,
+   "from": "IndentedCodeBlockTests.test_markdown_treats_indented_text_after_the_list_has_ended_as_code",
+   "result": "- item one\n\nPlain paragraph.\n\n    code one\n    code two\n",
+   "text": "- item one\n\nPlain paragraph.\n\n    code one\n    code two\n"
+  },
+  {
+   "changed": 0,
+   "from": "MarkdownStructuralBreakTests.test_an_info_string_line_does_not_close_an_open_fence",
+   "result": "```\ncode one\n```python\ncode two\ncode three\n```\n",
+   "text": "```\ncode one\n```python\ncode two\ncode three\n```\n"
+  },
+  {
+   "changed": 0,
+   "from": "MarkdownStructuralBreakTests.test_does_not_collapse_a_multi_line_html_block",
+   "result": "<details>\n<summary>Click to expand</summary>\nSome hidden content here.\n</details>\n",
+   "text": "<details>\n<summary>Click to expand</summary>\nSome hidden content here.\n</details>\n"
+  },
+  {
+   "changed": 0,
+   "from": "MarkdownStructuralBreakTests.test_does_not_collapse_a_setext_h1_underline_into_its_heading",
+   "result": "My Heading\n===\n\nSome prose follows.\n",
+   "text": "My Heading\n===\n\nSome prose follows.\n"
+  },
+  {
+   "changed": 0,
+   "from": "MarkdownStructuralBreakTests.test_does_not_collapse_a_speaker_label_transcript",
+   "result": "**Alice:** said something.\n**Bob:** replied to it.\n",
+   "text": "**Alice:** said something.\n**Bob:** replied to it.\n"
+  },
+  {
+   "changed": 0,
+   "from": "MarkdownStructuralBreakTests.test_does_not_collapse_footnote_definitions",
+   "result": "See the note.[^1]\n[^1]: This is the first footnote.\n[^2]: This is the second footnote.\n",
+   "text": "See the note.[^1]\n[^1]: This is the first footnote.\n[^2]: This is the second footnote.\n"
+  },
+  {
+   "changed": 0,
+   "from": "MarkdownStructuralBreakTests.test_does_not_collapse_reference_style_link_definitions",
+   "result": "See [the link][1].\n\n[1]: https://example.com \"Example\"\n[2]: https://example.org \"Example 2\"\n",
+   "text": "See [the link][1].\n\n[1]: https://example.com \"Example\"\n[2]: https://example.org \"Example 2\"\n"
+  },
+  {
+   "changed": 0,
+   "from": "MarkdownStructuralBreakTests.test_keeps_a_shorter_fence_nested_in_a_longer_one_verbatim",
+   "result": "Intro.\n\n````\nPrompt prose.\n\n```bash\nfirst line\nsecond line\n```\n\nMore prose.\n````\n",
+   "text": "Intro.\n\n````\nPrompt prose.\n\n```bash\nfirst line\nsecond line\n```\n\nMore prose.\n````\n"
+  },
+  {
+   "changed": 0,
+   "from": "MarkdownStructuralBreakTests.test_keeps_a_shorter_fence_nested_in_a_longer_one_verbatim",
+   "result": "Intro.\n\n~~~~\nPrompt prose.\n\n~~~bash\nfirst line\nsecond line\n~~~\n\nMore prose.\n~~~~\n",
+   "text": "Intro.\n\n~~~~\nPrompt prose.\n\n~~~bash\nfirst line\nsecond line\n~~~\n\nMore prose.\n~~~~\n"
+  },
+  {
+   "changed": 0,
+   "from": "MarkdownStructuralBreakTests.test_keeps_a_shorter_fence_nested_in_a_longer_one_verbatim",
+   "result": "Intro.\n\n````\nPrompt prose.\n\n~~~bash\nfirst line\nsecond line\n~~~\n\nMore prose.\n````\n",
+   "text": "Intro.\n\n````\nPrompt prose.\n\n~~~bash\nfirst line\nsecond line\n~~~\n\nMore prose.\n````\n"
+  },
+  {
+   "changed": 0,
+   "from": "MarkdownStructuralBreakTests.test_keeps_a_shorter_fence_nested_in_a_longer_one_verbatim",
+   "result": "Intro.\n\n~~~\nPrompt prose.\n\n```bash\nfirst line\nsecond line\n```\n\nMore prose.\n~~~\n",
+   "text": "Intro.\n\n~~~\nPrompt prose.\n\n```bash\nfirst line\nsecond line\n```\n\nMore prose.\n~~~\n"
+  },
+  {
+   "changed": 1,
+   "from": "MarkdownStructuralBreakTests.test_still_rejoins_a_single_footnotes_own_wrapped_continuation",
+   "result": "[^1]: This is a footnote that has been hard-wrapped onto a second line.\n",
+   "text": "[^1]: This is a footnote that has\nbeen hard-wrapped onto a second line.\n"
+  },
+  {
+   "changed": 1,
+   "from": "MarkdownStructuralBreakTests.test_still_rejoins_a_single_reference_link_defs_own_wrapped_continuation",
+   "result": "[1]: https://example.com/a-very-long-url-that-has been-hard-wrapped-onto-a-second-line \"Example\"\n",
+   "text": "[1]: https://example.com/a-very-long-url-that-has\nbeen-hard-wrapped-onto-a-second-line \"Example\"\n"
+  },
+  {
+   "changed": 1,
+   "from": "MarkdownStructuralBreakTests.test_still_rejoins_a_single_speaker_turns_own_wrapped_continuation",
+   "result": "**Alice:** said something that has been hard-wrapped onto a second line.\n",
+   "text": "**Alice:** said something that has\nbeen hard-wrapped onto a second line.\n"
+  },
+  {
+   "changed": 1,
+   "from": "MarkdownStructuralBreakTests.test_still_rejoins_prose_after_a_long_fence_closes",
+   "result": "````\n```\ninner\n```\n````\n\nWrapped prose that continues here.\n",
+   "text": "````\n```\ninner\n```\n````\n\nWrapped prose that\ncontinues here.\n"
+  },
+  {
+   "changed": 0,
+   "from": "MoreMarkdownStructuralBreakTests.test_does_not_collapse_a_latex_align_environment",
+   "result": "Consider the derivation.\n\n\\begin{align}\nE &= mc^2 \\\\\nF &= ma\n\\end{align}\n\nThe result follows.\n",
+   "text": "Consider the derivation.\n\n\\begin{align}\nE &= mc^2 \\\\\nF &= ma\n\\end{align}\n\nThe result follows.\n"
+  },
+  {
+   "changed": 0,
+   "from": "MoreMarkdownStructuralBreakTests.test_does_not_collapse_a_latex_bracket_display_math_block",
+   "result": "Before text.\n\n\\[\nE = mc^2 + \\sum_{i=1}^{n} \\alpha_i \\beta_i\n\\]\n\nAfter text.\n",
+   "text": "Before text.\n\n\\[\nE = mc^2 + \\sum_{i=1}^{n} \\alpha_i \\beta_i\n\\]\n\nAfter text.\n"
+  },
+  {
+   "changed": 0,
+   "from": "MoreMarkdownStructuralBreakTests.test_does_not_collapse_a_latex_display_math_block",
+   "result": "Some prose.\n\n$$\nE = mc^2\n\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}\n$$\n\nMore prose.\n",
+   "text": "Some prose.\n\n$$\nE = mc^2\n\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}\n$$\n\nMore prose.\n"
+  },
+  {
+   "changed": 1,
+   "from": "MoreMarkdownStructuralBreakTests.test_does_not_swallow_a_multi_line_html_comments_closing_delimiter",
+   "result": "<!--\nThis is a hidden comment spanning multiple lines\n-->\n",
+   "text": "<!--\nThis is a hidden comment\nspanning multiple lines\n-->\n"
+  },
+  {
+   "changed": 1,
+   "from": "RawHtmlBlockInteriorTests.test_a_single_line_pre_tag_does_not_get_stuck_protecting_the_rest_of_the_file",
+   "result": "<pre>foo</pre>\n\nThis is a long sentence that has been hard-wrapped across two lines.\n",
+   "text": "<pre>foo</pre>\n\nThis is a long sentence that has\nbeen hard-wrapped across two lines.\n"
+  },
+  {
+   "changed": 0,
+   "from": "RawHtmlBlockInteriorTests.test_does_not_collapse_a_pre_blocks_interior_content",
+   "result": "A poem:\n\n<pre>\nRoses are red\nViolets are blue\nLine breaks here\nReally matter\n</pre>\n\nTrailing paragraph.\n",
+   "text": "A poem:\n\n<pre>\nRoses are red\nViolets are blue\nLine breaks here\nReally matter\n</pre>\n\nTrailing paragraph.\n"
+  },
+  {
+   "changed": 0,
+   "from": "RawHtmlBlockInteriorTests.test_does_not_collapse_a_script_blocks_interior_content",
+   "result": "<script>\nconst x = 1;\ndoSomethingImportant(x);\n</script>\n",
+   "text": "<script>\nconst x = 1;\ndoSomethingImportant(x);\n</script>\n"
+  },
+  {
+   "changed": 0,
+   "from": "RawHtmlBlockInteriorTests.test_does_not_collapse_a_style_blocks_interior_content",
+   "result": "<style>\nbody {\ncolor: red;\n}\n</style>\n",
+   "text": "<style>\nbody {\ncolor: red;\n}\n</style>\n"
+  },
+  {
+   "changed": 1,
+   "from": "RawHtmlBlockInteriorTests.test_still_dewraps_a_paragraph_following_a_pre_block",
+   "result": "<pre>\nverbatim\n</pre>\n\nThis is a long sentence that has been hard-wrapped across two lines.\n",
+   "text": "<pre>\nverbatim\n</pre>\n\nThis is a long sentence that has\nbeen hard-wrapped across two lines.\n"
+  }
+ ],
+ "hook": [
+  {
+   "after": "# This comment is\n# hard-wrapped across lines.\n",
+   "before": "# This comment is\n# hard-wrapped across lines.\n",
+   "file": "mod.py",
+   "from": "HookIntegrationTests.test_reports_skipped_when_the_content_safety_check_fails",
+   "input": {
+    "content": "# This comment is\n# hard-wrapped across lines.\n"
+   },
+   "message": "dewrap: skipped mod.py (content safety check failed, no changes applied)",
+   "tool": "Write"
+  }
+ ],
+ "looks_like_code": [
+  {
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_blockquote_inside_a_line_comment_block",
+   "result": false,
+   "text": "> Quoted line one"
+  },
+  {
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_blockquote_inside_a_line_comment_block",
+   "result": false,
+   "text": "> Quoted line two"
+  },
+  {
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_fenced_example_inside_a_jsdoc_block",
+   "result": false,
+   "text": "Example:"
+  },
+  {
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_fenced_example_inside_a_line_comment_block",
+   "result": false,
+   "text": "```ts"
+  },
+  {
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_speaker_label_transcript_in_a_jsdoc_block",
+   "result": false,
+   "text": "**Alice:** said something."
+  },
+  {
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_speaker_label_transcript_in_a_jsdoc_block",
+   "result": false,
+   "text": "**Bob:** replied to it."
+  },
+  {
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_table_inside_a_line_comment_block",
+   "result": false,
+   "text": "| Col A | Col B |"
+  },
+  {
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_table_inside_a_line_comment_block",
+   "result": false,
+   "text": "|-------|-------|"
+  },
+  {
+   "from": "BlockCommentFenceTests.test_does_not_collapse_a_table_inside_a_line_comment_block",
+   "result": false,
+   "text": "| 1     | 2     |"
+  },
+  {
+   "from": "BlockCommentFenceTests.test_does_not_collapse_footnote_definitions_in_a_jsdoc_block",
+   "result": false,
+   "text": "See the note.[^1]"
+  },
+  {
+   "from": "BlockCommentFenceTests.test_does_not_collapse_footnote_definitions_in_a_jsdoc_block",
+   "result": false,
+   "text": "[^1]: This is the first footnote."
+  },
+  {
+   "from": "BlockCommentFenceTests.test_does_not_collapse_footnote_definitions_in_a_jsdoc_block",
+   "result": false,
+   "text": "[^2]: This is the second footnote."
+  },
+  {
+   "from": "BlockCommentFenceTests.test_still_rejoins_a_single_footnotes_own_wrapped_continuation_in_a_jsdoc_block",
+   "result": false,
+   "text": "[^1]: This is a footnote that has"
+  },
+  {
+   "from": "BlockCommentFenceTests.test_still_rejoins_a_single_footnotes_own_wrapped_continuation_in_a_jsdoc_block",
+   "result": false,
+   "text": "been hard-wrapped onto a second line."
+  },
+  {
+   "from": "BlockCommentFenceTests.test_still_rejoins_a_single_speaker_turns_own_wrapped_continuation_in_a_jsdoc_block",
+   "result": false,
+   "text": "**Alice:** said something that has"
+  },
+  {
+   "from": "BlockCommentFenceTests.test_still_rejoins_genuine_hard_wrapped_prose_in_a_jsdoc_block",
+   "result": false,
+   "text": "This sentence is"
+  },
+  {
+   "from": "BlockCommentFenceTests.test_still_rejoins_genuine_hard_wrapped_prose_in_a_jsdoc_block",
+   "result": false,
+   "text": "hard-wrapped across lines."
+  },
+  {
+   "from": "DewrapFragmentDispatchTests.test_py_extension_dewraps_both_a_docstring_and_a_hash_comment_in_one_pass",
+   "result": false,
+   "text": "hard-wrapped across two lines."
+  },
+  {
+   "from": "DewrapFragmentDispatchTests.test_py_extension_dewraps_both_a_docstring_and_a_hash_comment_in_one_pass",
+   "result": false,
+   "text": "This comment is also"
+  },
+  {
+   "from": "DewrapFragmentDispatchTests.test_ts_extension_dewraps_both_a_jsdoc_block_and_a_line_comment_in_one_pass",
+   "result": false,
+   "text": "This JSDoc sentence is"
+  },
+  {
+   "from": "DewrapFragmentDispatchTests.test_ts_extension_dewraps_both_a_jsdoc_block_and_a_line_comment_in_one_pass",
+   "result": false,
+   "text": "This line comment is also"
+  },
+  {
+   "from": "DocstringOpenerCloserTextTests.test_closer_line_carries_the_last_word",
+   "result": false,
+   "text": "This sentence runs onto the"
+  },
+  {
+   "from": "DocstringOpenerCloserTextTests.test_neither_opener_nor_closer_line_carries_text",
+   "result": false,
+   "text": "This sentence is hard-wrapped across"
+  },
+  {
+   "from": "DocstringOpenerCloserTextTests.test_neither_opener_nor_closer_line_carries_text",
+   "result": false,
+   "text": "two body lines."
+  },
+  {
+   "from": "DocstringOpenerCloserTextTests.test_opener_line_carries_the_first_sentence",
+   "result": false,
+   "text": "continues onto the next line."
+  },
+  {
+   "from": "DoubledPrefixDocTagTests.test_does_not_merge_erlang_edoc_percent_percent_tags",
+   "result": false,
+   "text": "@doc Calculates the sum."
+  },
+  {
+   "from": "DoubledPrefixDocTagTests.test_does_not_merge_erlang_edoc_percent_percent_tags",
+   "result": false,
+   "text": "@param A The first number."
+  },
+  {
+   "from": "DoubledPrefixDocTagTests.test_does_not_merge_erlang_edoc_percent_percent_tags",
+   "result": false,
+   "text": "@param B The second number."
+  },
+  {
+   "from": "DoubledPrefixDocTagTests.test_does_not_merge_erlang_edoc_percent_percent_tags",
+   "result": false,
+   "text": "@end"
+  },
+  {
+   "from": "DoubledPrefixDocTagTests.test_does_not_merge_triple_slash_doc_tags",
+   "result": false,
+   "text": "@param a the first"
+  },
+  {
+   "from": "DoubledPrefixDocTagTests.test_does_not_merge_triple_slash_doc_tags",
+   "result": false,
+   "text": "@param b the second"
+  },
+  {
+   "from": "HashCommentSpecialConstructTests.test_does_not_merge_distinct_scheduler_directive_lines",
+   "result": false,
+   "text": "SBATCH --job-name=foo"
+  },
+  {
+   "from": "HashCommentSpecialConstructTests.test_does_not_merge_distinct_scheduler_directive_lines",
+   "result": false,
+   "text": "SBATCH --time=01:00:00"
+  },
+  {
+   "from": "HashCommentSpecialConstructTests.test_does_not_merge_distinct_scheduler_directive_lines",
+   "result": false,
+   "text": "SBATCH --mem=4G"
+  },
+  {
+   "from": "HashCommentSpecialConstructTests.test_does_not_merge_the_cloud_config_header_into_the_next_comment_line",
+   "result": false,
+   "text": "a hard-wrapped comment that"
+  },
+  {
+   "from": "HashCommentSpecialConstructTests.test_does_not_merge_the_cloud_config_header_into_the_next_comment_line",
+   "result": false,
+   "text": "continues on the next line"
+  },
+  {
+   "from": "HookIntegrationTests.test_reports_skipped_when_the_content_safety_check_fails",
+   "result": false,
+   "text": "This comment is"
+  },
+  {
+   "from": "IndentedCodeBlockTests.test_jsdoc_keeps_an_indented_code_block_separate_and_keeps_its_indentation",
+   "result": false,
+   "text": "Prose that wraps"
+  },
+  {
+   "from": "IndentedCodeBlockTests.test_jsdoc_keeps_an_indented_code_block_separate_and_keeps_its_indentation",
+   "result": false,
+   "text": "here."
+  },
+  {
+   "from": "IndentedCodeBlockTests.test_jsdoc_keeps_an_indented_code_block_separate_and_keeps_its_indentation",
+   "result": false,
+   "text": "After prose"
+  },
+  {
+   "from": "IndentedCodeBlockTests.test_jsdoc_keeps_an_indented_code_block_separate_and_keeps_its_indentation",
+   "result": false,
+   "text": "wrapped."
+  },
+  {
+   "from": "IndentedCodeBlockTests.test_jsdoc_still_merges_a_list_items_second_paragraph",
+   "result": false,
+   "text": "- item one"
+  },
+  {
+   "from": "IndentedCodeBlockTests.test_jsdoc_still_merges_a_list_items_second_paragraph",
+   "result": false,
+   "text": "second paragraph"
+  },
+  {
+   "from": "IndentedCodeInCommentsTests.test_keeps_a_tab_indented_code_line_on_its_own_line",
+   "result": false,
+   "text": "done."
+  },
+  {
+   "from": "IndentedCodeInCommentsTests.test_keeps_indented_code_lines_of_a_plain_comment_on_their_own_lines",
+   "result": false,
+   "text": "Run it like this:"
+  },
+  {
+   "from": "IndentedCodeInCommentsTests.test_keeps_indented_code_lines_of_a_plain_comment_on_their_own_lines",
+   "result": false,
+   "text": "then carry on."
+  },
+  {
+   "from": "IndentedCodeInCommentsTests.test_still_merges_a_shallow_continuation_indent_that_is_not_code",
+   "result": false,
+   "text": "First line of the"
+  },
+  {
+   "from": "IndentedCodeInCommentsTests.test_still_merges_a_shallow_continuation_indent_that_is_not_code",
+   "result": false,
+   "text": "wrapped paragraph."
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_a_plain_comment_after_an_inner_doc_block_stays_separate",
+   "result": false,
+   "text": "Inner doc first"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_a_plain_comment_after_an_inner_doc_block_stays_separate",
+   "result": false,
+   "text": "and second."
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_a_plain_comment_after_an_inner_doc_block_stays_separate",
+   "result": false,
+   "text": "A plain comment"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_a_space_before_the_bang_is_prose_not_an_inner_doc_marker",
+   "result": false,
+   "text": "first line"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_a_space_before_the_bang_is_prose_not_an_inner_doc_marker",
+   "result": false,
+   "text": "!important is the word"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_does_not_merge_inner_doc_lines_with_adjacent_plain_or_outer_doc_lines",
+   "result": false,
+   "text": "plain one"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_does_not_merge_inner_doc_lines_with_adjacent_plain_or_outer_doc_lines",
+   "result": false,
+   "text": "inner one"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_does_not_merge_inner_doc_lines_with_adjacent_plain_or_outer_doc_lines",
+   "result": false,
+   "text": "outer one"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_does_not_merge_inner_doc_lines_with_adjacent_plain_or_outer_doc_lines",
+   "result": false,
+   "text": "plain two"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_keeps_inner_doc_list_bullets_headings_fences_and_tags_on_their_own_lines",
+   "result": false,
+   "text": "# Heading"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_keeps_inner_doc_list_bullets_headings_fences_and_tags_on_their_own_lines",
+   "result": false,
+   "text": ""
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_keeps_inner_doc_list_bullets_headings_fences_and_tags_on_their_own_lines",
+   "result": false,
+   "text": "- first bullet"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_keeps_inner_doc_list_bullets_headings_fences_and_tags_on_their_own_lines",
+   "result": false,
+   "text": "- second bullet"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_keeps_inner_doc_list_bullets_headings_fences_and_tags_on_their_own_lines",
+   "result": false,
+   "text": "@param x the value"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_leaves_already_single_line_inner_doc_paragraphs_untouched",
+   "result": false,
+   "text": "Engine-independent control plane for one model across nodes."
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_leaves_already_single_line_inner_doc_paragraphs_untouched",
+   "result": false,
+   "text": "Second paragraph of the module docs."
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_merges_an_indented_inner_doc_block",
+   "result": false,
+   "text": "Next paragraph."
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_merges_inner_doc_paragraphs_keeping_one_bang_marker_and_the_blank_separator",
+   "result": false,
+   "text": "Engine-independent control plane for"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_merges_inner_doc_paragraphs_keeping_one_bang_marker_and_the_blank_separator",
+   "result": false,
+   "text": "one model across nodes."
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_merges_inner_doc_paragraphs_keeping_one_bang_marker_and_the_blank_separator",
+   "result": false,
+   "text": "Second paragraph of the"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_merges_inner_doc_paragraphs_keeping_one_bang_marker_and_the_blank_separator",
+   "result": false,
+   "text": "module docs."
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_never_leaves_a_stranded_bang_mid_line",
+   "result": false,
+   "text": "Alpha beta"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_never_leaves_a_stranded_bang_mid_line",
+   "result": false,
+   "text": "gamma delta"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_never_leaves_a_stranded_bang_mid_line",
+   "result": false,
+   "text": "Epsilon zeta"
+  },
+  {
+   "from": "RustInnerDocCommentTests.test_never_leaves_a_stranded_bang_mid_line",
+   "result": false,
+   "text": "eta theta"
+  },
+  {
+   "from": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_double_hyphen_flag_after_a_lua_comment_prefix",
+   "result": false,
+   "text": "Pass the option"
+  },
+  {
+   "from": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_double_hyphen_flag_after_a_lua_comment_prefix",
+   "result": false,
+   "text": "--verbose to enable it."
+  },
+  {
+   "from": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_path_slash_on_a_continuation_line",
+   "result": false,
+   "text": "Install into"
+  },
+  {
+   "from": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_path_slash_on_a_continuation_line",
+   "result": false,
+   "text": "/usr/local/bin and run."
+  },
+  {
+   "from": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_path_slash_on_the_first_line_of_a_comment",
+   "result": false,
+   "text": "/usr/bin is where"
+  },
+  {
+   "from": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_path_slash_on_the_first_line_of_a_comment",
+   "result": false,
+   "text": "it lives."
+  },
+  {
+   "from": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_percent_after_a_spaced_erlang_comment_prefix",
+   "result": false,
+   "text": "Use the"
+  },
+  {
+   "from": "SpacedMarkerCharacterIsContentTests.test_keeps_a_leading_percent_after_a_spaced_erlang_comment_prefix",
+   "result": false,
+   "text": "%d format for integers."
+  }
+ ],
+ "program": [
+  {
+   "files": [
+    {
+     "after": "# docker run --rm \\\n#   -v \"$PWD:/w\" \\\n#   image cmd\n",
+     "before": "# docker run --rm \\\n#   -v \"$PWD:/w\" \\\n#   image cmd\n",
+     "path": "c.sh"
+    }
+   ],
+   "from": "CommentedOutCodeTests.test_a_commented_out_continued_shell_command_is_not_joined",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "  // it(\"old test that is commented out\",\n  //   () => {\n  //     expect(3).toBe(3);\n  //   });\n  const x = 1;\n",
+     "before": "  // it(\"old test that is commented out\",\n  //   () => {\n  //     expect(3).toBe(3);\n  //   });\n  const x = 1;\n",
+     "path": "a.test.ts"
+    }
+   ],
+   "from": "CommentedOutCodeTests.test_a_commented_out_test_title_is_not_joined",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "/**\n * Joins two paths.\n *\n * @example\n * const p = join(\"a\",\n *   \"b\");\n * console.log(p);\n */\nexport const join = 1;\n",
+     "before": "/**\n * Joins two paths.\n *\n * @example\n * const p = join(\"a\",\n *   \"b\");\n * console.log(p);\n */\nexport const join = 1;\n",
+     "path": "d.ts"
+    }
+   ],
+   "from": "CommentedOutCodeTests.test_a_jsdoc_example_block_is_not_joined",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "// const a = 1;\n// const b = 2;\n// foo(a,\n//   b);\n",
+     "before": "// const a = 1;\n// const b = 2;\n// foo(a,\n//   b);\n",
+     "path": "c.ts"
+    }
+   ],
+   "from": "CommentedOutCodeTests.test_commented_out_assignments_and_calls_are_not_joined",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "# x = foo(1)\n# y = bar(2)\n",
+     "before": "# x = foo(1)\n# y = bar(2)\n",
+     "path": "c.py"
+    }
+   ],
+   "from": "CommentedOutCodeTests.test_commented_out_assignments_and_calls_are_not_joined",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "// Old shape, kept for reference:\n// foo(a,\n//   b);\n",
+     "before": "// Old shape, kept for\n// reference:\n// foo(a,\n//   b);\n",
+     "path": "p.ts"
+    }
+   ],
+   "from": "CommentedOutCodeTests.test_prose_before_commented_out_code_is_joined_but_the_code_is_not",
+   "input": {},
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in p.ts\"}\n",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "// First half of the sentence.\nit(\"x\", () => {\n});\n",
+     "before": "// First half of the\n// sentence.\nit(\"x\", () => {\n});\n",
+     "path": "p.ts"
+    }
+   ],
+   "from": "CommentedOutCodeTests.test_prose_directly_above_code_is_joined_without_swallowing_the_code",
+   "input": {},
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in p.ts\"}\n",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "fix: keep the hook from reflowing commit messages\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "before": "fix: keep the hook from reflowing commit messages\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "path": "msg.txt"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_conventional_commit_message_is_left_alone_under_any_markdown_extension",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "fix: keep the hook from reflowing commit messages\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "before": "fix: keep the hook from reflowing commit messages\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "path": "commit.txt"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_conventional_commit_message_is_left_alone_under_any_markdown_extension",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "fix: keep the hook from reflowing commit messages\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "before": "fix: keep the hook from reflowing commit messages\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "path": "body.md"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_conventional_commit_message_is_left_alone_under_any_markdown_extension",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "fix: keep the hook from reflowing commit messages\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "before": "fix: keep the hook from reflowing commit messages\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "path": "notes.markdown"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_conventional_commit_message_is_left_alone_under_any_markdown_extension",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "fix: keep the hook from reflowing commit messages\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "before": "fix: keep the hook from reflowing commit messages\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "path": "m.mdx"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_conventional_commit_message_is_left_alone_under_any_markdown_extension",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "Plain prose that is wrapped across two lines.\n",
+     "before": "Plain prose that is wrapped\nacross two lines.\n",
+     "path": "commit-conventions.md"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_document_named_for_commit_conventions_is_still_dewrapped",
+   "input": {},
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in commit-conventions.md\"}\n",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "feat(parser)!: drop the legacy flag\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "before": "feat(parser)!: drop the legacy flag\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "path": "anything.txt"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_scoped_breaking_conventional_subject_is_recognised",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "before": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "path": "COMMIT_EDITMSG.txt"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_well_known_commit_message_name_is_left_alone_even_without_a_conventional_subject",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "before": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "path": "commit-msg.md"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_well_known_commit_message_name_is_left_alone_even_without_a_conventional_subject",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "before": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "path": "commit_message.txt"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_well_known_commit_message_name_is_left_alone_even_without_a_conventional_subject",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "before": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "path": "MERGE_MSG.txt"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_well_known_commit_message_name_is_left_alone_even_without_a_conventional_subject",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "before": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "path": "TAG_EDITMSG.md"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_well_known_commit_message_name_is_left_alone_even_without_a_conventional_subject",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "before": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "path": "msg.txt"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_well_known_commit_message_name_is_left_alone_even_without_a_conventional_subject",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "before": "Tidy the hooks\n\nThe body is written with semantic line breaks and must keep\nthem, because the repository lints each body line for length.\n\nA second paragraph that is also wrapped by hand across\ntwo lines.\n",
+     "path": "commit-1.txt"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_a_well_known_commit_message_name_is_left_alone_even_without_a_conventional_subject",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "# Notes\n\nFirst line of a wrapped paragraph here.\n\nfix: not a subject\n",
+     "before": "# Notes\n\nFirst line of a wrapped\nparagraph here.\n\nfix: not a subject\n",
+     "path": "notes.md"
+    }
+   ],
+   "from": "CommitMessageFileTests.test_ordinary_prose_with_a_conventional_looking_later_line_is_still_dewrapped",
+   "input": {},
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in notes.md\"}\n",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "/**\n * Normalizes tool names for Gemini (must match `^[a-zA-Z_][a-zA-Z0-9_]*$`). Replaces hyphens and other disallowed characters with underscores, shortening and hashing if necessary.\n */\nexport function shortToolName(): void {}\n\nconst A = 1;\n",
+     "before": "/**\n * Normalizes tool names for Gemini (must match `^[a-zA-Z_][a-zA-Z0-9_]*$`).\n * Replaces hyphens and other disallowed characters with underscores, shortening and hashing if necessary.\n */\nexport function shortToolName(): void {}\n\nconst A = 1;\n",
+     "path": "mod.ts"
+    }
+   ],
+   "from": "HookIntegrationTests.test_a_pure_deletion_edit_leaves_the_rest_of_the_file_untouched",
+   "input": {
+    "content": "/**\n * Normalizes tool names for Gemini (must match `^[a-zA-Z_][a-zA-Z0-9_]*$`).\n * Replaces hyphens and other disallowed characters with underscores, shortening and hashing if necessary.\n */\nexport function shortToolName(): void {}\n\nconst A = 1;\n"
+   },
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in mod.ts\"}\n",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "/**\n * Normalizes tool names for Gemini (must match `^[a-zA-Z_][a-zA-Z0-9_]*$`).\n * Replaces hyphens and other disallowed characters with underscores, shortening and hashing if necessary.\n */\nexport function shortToolName(): void {}\n\nconst A = 1;\n",
+     "before": "/**\n * Normalizes tool names for Gemini (must match `^[a-zA-Z_][a-zA-Z0-9_]*$`).\n * Replaces hyphens and other disallowed characters with underscores, shortening and hashing if necessary.\n */\nexport function shortToolName(): void {}\n\nconst A = 1;\n",
+     "path": "mod.ts"
+    }
+   ],
+   "from": "HookIntegrationTests.test_a_pure_deletion_edit_leaves_the_rest_of_the_file_untouched",
+   "input": {
+    "new_string": "",
+    "old_string": "const A = 1;\n"
+   },
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Edit"
+  },
+  {
+   "files": [
+    {
+     "after": "/**\n * Normalizes tool names for Gemini (must match `^[a-zA-Z_][a-zA-Z0-9_]*$`).\n * Replaces hyphens and other disallowed characters with underscores, shortening and hashing if necessary.\n */\nexport function shortToolName(): void {}\n\nconst A = 1;\n",
+     "before": "/**\n * Normalizes tool names for Gemini (must match `^[a-zA-Z_][a-zA-Z0-9_]*$`).\n * Replaces hyphens and other disallowed characters with underscores, shortening and hashing if necessary.\n */\nexport function shortToolName(): void {}\n\nconst A = 1;\n",
+     "path": "mod.ts"
+    }
+   ],
+   "from": "HookIntegrationTests.test_a_pure_deletion_edit_leaves_the_rest_of_the_file_untouched",
+   "input": {
+    "edits": [
+     {
+      "new_string": "",
+      "old_string": "const A = 1;\n"
+     }
+    ]
+   },
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "MultiEdit"
+  },
+  {
+   "files": [
+    {
+     "after": "# First hard-wrapped block that\n# should stay untouched by this edit.\nx = 1\n# Second hard-wrapped block that is the one actually being edited.\n",
+     "before": "# First hard-wrapped block that\n# should stay untouched by this edit.\nx = 1\n# Second hard-wrapped block that\n# is the one actually being edited.\n",
+     "path": "mod.py"
+    }
+   ],
+   "from": "HookIntegrationTests.test_edit_scopes_dewrapping_to_the_new_string_region",
+   "input": {
+    "new_string": "# Second hard-wrapped block that\n# is the one actually being edited.\n",
+    "old_string": "# Second hard-wrapped block that\n# is the one actually being edited.\n"
+   },
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in the edited region of mod.py\"}\n",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Edit"
+  },
+  {
+   "files": [
+    {
+     "after": "# A repeated hard-wrapped block that appears more than once.\nx = 1\n# A repeated hard-wrapped block\n# that appears more than once.\n",
+     "before": "# A repeated hard-wrapped block\n# that appears more than once.\nx = 1\n# A repeated hard-wrapped block\n# that appears more than once.\n",
+     "path": "mod.py"
+    }
+   ],
+   "from": "HookIntegrationTests.test_edit_without_replace_all_only_rejoins_the_first_occurrence",
+   "input": {
+    "new_string": "# A repeated hard-wrapped block\n# that appears more than once.\n",
+    "old_string": "# A repeated hard-wrapped block\n# that appears more than once.\n"
+   },
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in the edited region of mod.py\"}\n",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Edit"
+  },
+  {
+   "files": [
+    {
+     "after": "# First hard-wrapped block that needs joining.\nx = 1\n# Second hard-wrapped block that also needs joining.\n",
+     "before": "# First hard-wrapped block that\n# needs joining.\nx = 1\n# Second hard-wrapped block that\n# also needs joining.\n",
+     "path": "mod.py"
+    }
+   ],
+   "from": "HookIntegrationTests.test_multiedit_dewraps_each_edited_region",
+   "input": {
+    "edits": [
+     {
+      "new_string": "# First hard-wrapped block that\n# needs joining.\n",
+      "old_string": "# First hard-wrapped block that\n# needs joining.\n"
+     },
+     {
+      "new_string": "# Second hard-wrapped block that\n# also needs joining.\n",
+      "old_string": "# Second hard-wrapped block that\n# also needs joining.\n"
+     }
+    ]
+   },
+   "output": "{\"systemMessage\": \"dewrap: joined 2 hard-wrapped line(s) in the edited region of mod.py\"}\n",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "MultiEdit"
+  },
+  {
+   "files": [
+    {
+     "after": "def foo():\n    # Already a single line, nothing to do.\n    pass\n",
+     "before": "def foo():\n    # Already a single line, nothing to do.\n    pass\n",
+     "path": "mod.py"
+    }
+   ],
+   "from": "HookIntegrationTests.test_no_op_for_a_file_with_no_hard_wrapped_content",
+   "input": {
+    "content": "def foo():\n    # Already a single line, nothing to do.\n    pass\n"
+   },
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "# A repeated hard-wrapped block that appears more than once.\nx = 1\n# A repeated hard-wrapped block that appears more than once.\n",
+     "before": "# A repeated hard-wrapped block\n# that appears more than once.\nx = 1\n# A repeated hard-wrapped block\n# that appears more than once.\n",
+     "path": "mod.py"
+    }
+   ],
+   "from": "HookIntegrationTests.test_replace_all_rejoins_every_occurrence",
+   "input": {
+    "new_string": "# A repeated hard-wrapped block\n# that appears more than once.\n",
+    "old_string": "# A repeated hard-wrapped block\n# that appears more than once.\n",
+    "replace_all": true
+   },
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in the edited region of mod.py\"}\n",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Edit"
+  },
+  {
+   "files": [
+    {
+     "after": "# A hard-wrapped comment that should be joined via the underlying YAML syntax.\n",
+     "before": "# A hard-wrapped comment that\n# should be joined via the underlying YAML syntax.\n",
+     "path": "cloud-init.yaml.tpl"
+    }
+   ],
+   "from": "HookIntegrationTests.test_resolves_the_real_language_through_a_template_engine_suffix",
+   "input": {
+    "content": "# A hard-wrapped comment that\n# should be joined via the underlying YAML syntax.\n"
+   },
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in cloud-init.yaml.tpl\"}\n",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "# A hard-wrapped comment that\n# should not be touched here.\n",
+     "before": "# A hard-wrapped comment that\n# should not be touched here.\n",
+     "path": "node_modules/pkg/mod.py"
+    }
+   ],
+   "from": "HookIntegrationTests.test_skips_files_inside_a_skip_dir",
+   "input": {
+    "content": "# A hard-wrapped comment that\n# should not be touched here.\n"
+   },
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "# A hard-wrapped comment that\n# should not be touched here.\n",
+     "before": "# A hard-wrapped comment that\n# should not be touched here.\n",
+     "path": "example.snippet.py"
+    }
+   ],
+   "from": "HookIntegrationTests.test_skips_snippet_files",
+   "input": {
+    "content": "# A hard-wrapped comment that\n# should not be touched here.\n"
+   },
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "def foo():\n    # This comment is hard-wrapped across lines.\n    pass\n",
+     "before": "def foo():\n    # This comment is\n    # hard-wrapped across lines.\n    pass\n",
+     "path": "mod.py"
+    }
+   ],
+   "from": "HookIntegrationTests.test_write_dewraps_the_whole_file",
+   "input": {
+    "content": "def foo():\n    # This comment is\n    # hard-wrapped across lines.\n    pass\n"
+   },
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in mod.py\"}\n",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "var s = `\n// prose one inside a raw string\n// prose two inside a raw string\n`\n",
+     "before": "var s = `\n// prose one inside a raw string\n// prose two inside a raw string\n`\n",
+     "path": "f.go"
+    }
+   ],
+   "from": "StringLiteralInteriorTests.test_a_go_raw_string_is_not_joined",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "python3 -c '\n# prose line one in the program\n# prose line two in the program\nprint(1)\n'\n",
+     "before": "python3 -c '\n# prose line one in the program\n# prose line two in the program\nprint(1)\n'\n",
+     "path": "q.sh"
+    }
+   ],
+   "from": "StringLiteralInteriorTests.test_a_multi_line_single_quoted_shell_string_is_not_joined",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "SCRIPT = \"\"\"\n# prose line one of an embedded script\n# prose line two of an embedded script\n\"\"\"\n",
+     "before": "SCRIPT = \"\"\"\n# prose line one of an embedded script\n# prose line two of an embedded script\n\"\"\"\n",
+     "path": "e.py"
+    }
+   ],
+   "from": "StringLiteralInteriorTests.test_a_python_triple_quoted_string_is_not_joined",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "cat <<EOS\nbody\nEOS\n# First half of the sentence.\n",
+     "before": "cat <<EOS\nbody\nEOS\n# First half of the\n# sentence.\n",
+     "path": "h.sh"
+    }
+   ],
+   "from": "StringLiteralInteriorTests.test_a_shell_comment_after_a_here_document_is_still_joined",
+   "input": {},
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in h.sh\"}\n",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "cat > out.md <<'EOS'\n# This helper copies the artefact\n# into the release directory.\nEOS\ncat <<-EOF\n\t# indented prose one\n\t# indented prose two\n\tEOF\n",
+     "before": "cat > out.md <<'EOS'\n# This helper copies the artefact\n# into the release directory.\nEOS\ncat <<-EOF\n\t# indented prose one\n\t# indented prose two\n\tEOF\n",
+     "path": "h.sh"
+    }
+   ],
+   "from": "StringLiteralInteriorTests.test_a_shell_here_document_body_is_not_joined",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "const s = `${a + `${b}`}\n// first prose-looking line inside the template\n// second prose-looking line inside the template\n`;\n",
+     "before": "const s = `${a + `${b}`}\n// first prose-looking line inside the template\n// second prose-looking line inside the template\n`;\n",
+     "path": "t.ts"
+    }
+   ],
+   "from": "StringLiteralInteriorTests.test_a_template_literal_interpolation_does_not_end_the_template_early",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "const s = `\n// first prose-looking line inside\n// second prose-looking line inside\n`;\n",
+     "before": "const s = `\n// first prose-looking line inside\n// second prose-looking line inside\n`;\n",
+     "path": "e.ts"
+    }
+   ],
+   "from": "StringLiteralInteriorTests.test_a_template_literal_opened_inside_an_edit_fragment_context_is_protected",
+   "input": {
+    "new_string": "// first prose-looking line inside\n// second prose-looking line inside"
+   },
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Edit"
+  },
+  {
+   "files": [
+    {
+     "after": "steps:\n  - run: |\n      # prose line one of the script\n      # prose line two of the script\n      echo hi\n",
+     "before": "steps:\n  - run: |\n      # prose line one of the script\n      # prose line two of the script\n      echo hi\n",
+     "path": "w.yml"
+    }
+   ],
+   "from": "StringLiteralInteriorTests.test_a_yaml_block_scalar_is_not_joined",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "const s = `\n// first prose-looking line inside the template\n// second prose-looking line inside the template\n`;\n",
+     "before": "const s = `\n// first prose-looking line inside the template\n// second prose-looking line inside the template\n`;\n",
+     "path": "t.ts"
+    }
+   ],
+   "from": "StringLiteralInteriorTests.test_comment_lookalikes_inside_a_template_literal_are_not_joined",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "const s = `a`;\n// First half of the sentence.\n",
+     "before": "const s = `a`;\n// First half of the\n// sentence.\n",
+     "path": "t.ts"
+    }
+   ],
+   "from": "StringLiteralInteriorTests.test_comments_after_a_template_literal_are_still_joined",
+   "input": {},
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in t.ts\"}\n",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "docker run --rm \\\n  -v \"$PWD:/w\" \\\n  image cmd\n",
+     "before": "docker run --rm \\\n  -v \"$PWD:/w\" \\\n  image cmd\n",
+     "path": "k.sh"
+    }
+   ],
+   "from": "StringLiteralInteriorTests.test_line_continuations_in_shell_code_are_untouched",
+   "input": {},
+   "output": "",
+   "response": null,
+   "script": "dewrap.py",
+   "tool": "Write"
+  },
+  {
+   "files": [
+    {
+     "after": "```\nNew wrapped\nprose joins.\n```\n",
+     "before": "```\nNew wrapped\nprose joins.\n```\n",
+     "path": "draft.md"
+    }
+   ],
+   "from": "PatchDewrapTests.test_added_fenced_content_is_not_dewrapped",
+   "input": {
+    "command": "*** Begin Patch\n*** Update File: draft.md\n@@\n ```\n+New wrapped\n+prose joins.\n ```\n*** End Patch\n"
+   },
+   "output": "",
+   "response": "Success",
+   "script": "dewrap.sh",
+   "tool": "apply_patch"
+  },
+  {
+   "files": [
+    {
+     "after": "New wrapped\nprose joins.\n\nNew wrapped\nprose joins.\n",
+     "before": "New wrapped\nprose joins.\n\nNew wrapped\nprose joins.\n",
+     "path": "draft.md"
+    }
+   ],
+   "from": "PatchDewrapTests.test_ambiguous_addition_does_not_change_either_occurrence",
+   "input": {
+    "command": "*** Begin Patch\n*** Update File: draft.md\n@@\n+New wrapped\n+prose joins.\n*** End Patch\n"
+   },
+   "output": "{\"systemMessage\": \"dewrap: could not identify the edited occurrence in draft.md; inspect the added prose manually\"}\n",
+   "response": "Success",
+   "script": "dewrap.sh",
+   "tool": "apply_patch"
+  },
+  {
+   "files": [
+    {
+     "after": "New wrapped prose joins.\n",
+     "before": "New wrapped\nprose joins.\n",
+     "path": "draft.md"
+    }
+   ],
+   "from": "PatchDewrapTests.test_codex_wrapped_success_response_runs_dewrapper",
+   "input": {
+    "command": "*** Begin Patch\n*** Add File: draft.md\n+New wrapped\n+prose joins.\n*** End Patch\n"
+   },
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in the edited region of draft.md\"}\n",
+   "response": "Exit code: 0\nWall time: 0 seconds\nOutput:\nSuccess.",
+   "script": "dewrap.sh",
+   "tool": "apply_patch"
+  },
+  {
+   "files": [
+    {
+     "after": "New wrapped\nprose joins.\n",
+     "before": "New wrapped\nprose joins.\n",
+     "path": "draft.md"
+    }
+   ],
+   "from": "PatchDewrapTests.test_failed_patch_does_not_edit_file",
+   "input": {
+    "command": "*** Begin Patch\n*** Add File: draft.md\n+New wrapped\n+prose joins.\n*** End Patch\n"
+   },
+   "output": "",
+   "response": "Patch failed",
+   "script": "dewrap.sh",
+   "tool": "apply_patch"
+  },
+  {
+   "files": [
+    {
+     "after": "Existing wrapped\nprose remains.\n\nNew wrapped prose joins.\n",
+     "before": "Existing wrapped\nprose remains.\n\nNew wrapped\nprose joins.\n",
+     "path": "draft.md"
+    }
+   ],
+   "from": "PatchDewrapTests.test_only_newly_added_prose_is_dewrapped",
+   "input": {
+    "command": "*** Begin Patch\n*** Update File: draft.md\n@@\n Existing wrapped\n prose remains.\n+\n+New wrapped\n+prose joins.\n*** End Patch\n"
+   },
+   "output": "{\"systemMessage\": \"dewrap: joined 1 hard-wrapped line(s) in the edited region of draft.md\"}\n",
+   "response": "Success",
+   "script": "dewrap.sh",
+   "tool": "apply_patch"
+  },
+  {
+   "files": [
+    {
+     "after": "New wrapped\nprose joins.\n",
+     "before": "New wrapped\nprose joins.\n",
+     "path": "draft.md"
+    }
+   ],
+   "from": "PatchDewrapTests.test_unknown_response_warns_without_modifying_file",
+   "input": {
+    "command": "*** Begin Patch\n*** Add File: draft.md\n+New wrapped\n+prose joins.\n*** End Patch\n"
+   },
+   "output": "{\"systemMessage\": \"dewrap: cannot determine whether the patch succeeded; inspect its added prose manually\"}\n",
+   "response": {
+    "output": "Success"
+   },
+   "script": "dewrap.sh",
+   "tool": "apply_patch"
+  },
+  {
+   "files": [
+    {
+     "after": "Different content\n",
+     "before": "Different content\n",
+     "path": "draft.md"
+    }
+   ],
+   "from": "PatchDewrapTests.test_unmatched_region_warns_without_modifying_file",
+   "input": {
+    "command": "*** Begin Patch\n*** Update File: draft.md\n@@\n+New wrapped\n+prose joins.\n*** End Patch\n"
+   },
+   "output": "{\"systemMessage\": \"dewrap: could not find an added region in draft.md; inspect the added prose manually\"}\n",
+   "response": "Success",
+   "script": "dewrap.sh",
+   "tool": "apply_patch"
+  }
+ ],
+ "verbatim_lines": [
+  {
+   "extension": ".py",
+   "from": "DewrapFragmentDispatchTests.test_py_extension_dewraps_both_a_docstring_and_a_hash_comment_in_one_pass",
+   "result": [
+    2
+   ],
+   "text": "def foo():\n    \"\"\"This docstring sentence is hard-wrapped across two lines.\n    \"\"\"\n    # This comment is also\n    # hard-wrapped across two lines.\n"
+  },
+  {
+   "extension": ".ts",
+   "from": "DewrapFragmentDispatchTests.test_ts_extension_dewraps_both_a_jsdoc_block_and_a_line_comment_in_one_pass",
+   "result": [],
+   "text": "/**\n * This JSDoc sentence is\n * hard-wrapped across two lines.\n */\n// This line comment is also\n// hard-wrapped across two lines.\n"
+  },
+  {
+   "extension": ".ts",
+   "from": "DewrapFragmentDispatchTests.test_ts_extension_dewraps_both_a_jsdoc_block_and_a_line_comment_in_one_pass",
+   "result": [],
+   "text": "/**\n * This JSDoc sentence is hard-wrapped across two lines.\n */\n// This line comment is also\n// hard-wrapped across two lines.\n"
+  },
+  {
+   "extension": ".py",
+   "from": "HookIntegrationTests.test_reports_skipped_when_the_content_safety_check_fails",
+   "result": [],
+   "text": "# This comment is\n# hard-wrapped across lines.\n"
+  }
+ ]
+}
