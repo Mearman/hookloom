@@ -17,4 +17,4 @@ allowBuilds:
 overrides:
   "eslint-plugin-tsdoc>@typescript-eslint/utils": 8.73.0
   # micromark-extension-math asks for a KaTeX release with a published prototype-pollution advisory; the patched line parses the same input.
-  "micromark-extension-math>katex": 0.18.11
+  "micromark-extension-math>katex": 0.19.1
