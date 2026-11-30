@@ -1595,7 +1595,8 @@
       "omitted": "The behaviour it covers is not shipped: it depends on one setup."
     },
     "test_shell_guards_allow_benign_command": {
-      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
+      "as": "%s is silent on a command it has nothing against (%s)",
+      "in": "test/e2e/examples.e2e.test.ts"
     },
     "test_ssh_refusal_is_not_reported_as_a_timeout": {
       "omitted": "The behaviour it covers is not shipped: it depends on one setup."
@@ -1610,8 +1611,8 @@
       "omitted": "The behaviour it covers is not shipped: it depends on one setup."
     },
     "test_unknown_harness_is_rejected": {
-      "as": "rejects an unknown harness",
-      "in": "src/dispatcher.integration.test.ts"
+      "as": "%s rejects the harness arguments %j",
+      "in": "test/e2e/examples.e2e.test.ts"
     }
   },
   "test_system_pressure_hook": {
