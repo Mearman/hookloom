@@ -6,3 +6,5 @@ coverage/
 *.tsbuildinfo
 *.tgz
 .env
+.claude-plugin/plugin.json
+.codex-plugin/

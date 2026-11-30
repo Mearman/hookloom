@@ -1,0 +1,172 @@
+{
+  "hooks": {
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 3,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PostModelRequest": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PreModelRequest": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 3,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\dist\\dispatcher.mjs\" codex",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  }
+}
