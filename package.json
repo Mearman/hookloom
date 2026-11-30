@@ -3,6 +3,9 @@
   "description": "One hook registry for Claude Code and Codex: a plugin that dispatches every lifecycle event to your hooks, with a CLI to set up, migrate and roll back",
   "version": "0.0.0-development",
   "author": "Joseph Mearman <joseph@mearman.co.uk>",
+  "bin": {
+    "hookloom": "./dist/cli.mjs"
+  },
   "devDependencies": {
     "@anthropic-ai/claude-code": "2.1.330",
     "@commitlint/cli": "21.2.4",
@@ -51,7 +54,7 @@
     "url": "git+https://github.com/Mearman/hookloom.git"
   },
   "scripts": {
-    "build": "tsdown && node scripts/stamp-manifests.ts",
+    "build": "tsdown && node scripts/write-schema.ts && node scripts/stamp-manifests.ts",
     "lint": "eslint . --fix --cache --max-warnings 0",
     "lint:check": "eslint . --cache --max-warnings 0",
     "prepare": "husky",

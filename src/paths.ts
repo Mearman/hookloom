@@ -12,9 +12,14 @@ function base(env: Environment, windows: string, xdg: string, fallback: readonly
   return chosen === undefined || chosen === "" ? join(homedir(), ...fallback) : chosen;
 }
 
-/** The registry file: `HOOKLOOM_REGISTRY` when set, otherwise `hookloom/registry.json` in the user's configuration directory. */
+/** The user's hookloom directory in their configuration directory. */
+export function configurationDirectory(env: Environment): string {
+  return join(base(env, "APPDATA", "XDG_CONFIG_HOME", [".config"]), "hookloom");
+}
+
+/** The registry file: `HOOKLOOM_REGISTRY` when set, otherwise `registry.json` in the configuration directory. */
 export function registryPath(env: Environment): string {
-  return env["HOOKLOOM_REGISTRY"] ?? join(base(env, "APPDATA", "XDG_CONFIG_HOME", [".config"]), "hookloom", "registry.json");
+  return env["HOOKLOOM_REGISTRY"] ?? join(configurationDirectory(env), "registry.json");
 }
 
 /** Cached results and session state, all of which may be deleted at any time: `HOOKLOOM_CACHE_DIR` overrides it. */
