@@ -1,5 +1,5 @@
 /**
- * One migration at a time: a directory is created in a single step on every platform, so whoever creates it holds the lock.
+ * One holder at a time: a directory is created in a single step on every platform, so whoever creates it holds the lock.
  */
 import { mkdirSync, rmSync } from "node:fs";
 import { dirname } from "node:path";
@@ -12,7 +12,7 @@ export function withLock<T>(path: string, work: () => T): T {
     mkdirSync(path);
   } catch (error) {
     if (!(error instanceof Error && "code" in error && error.code === "EEXIST")) throw error;
-    throw new LockedError(`another hookloom is changing these files; if none is running, remove ${path}`);
+    throw new LockedError(`another hookloom holds this lock; if none is running, remove ${path}`);
   }
   try {
     return work();
