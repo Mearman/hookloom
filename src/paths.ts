@@ -17,9 +17,16 @@ export function configurationDirectory(env: Environment): string {
   return join(base(env, "APPDATA", "XDG_CONFIG_HOME", [".config"]), "hookloom");
 }
 
-/** The registry file: `HOOKLOOM_REGISTRY` when set, otherwise `registry.json` in the configuration directory. */
+/* A harness hands an environment value from its settings to a hook as written, so a settings file shared between machines can only name a home directory as `~`. */
+function fromHome(path: string): string {
+  return path.startsWith("~/") ? join(homedir(), path.slice("~/".length)) : path;
+}
+
+/** The registry file: `HOOKLOOM_REGISTRY` when set, where a leading `~/` means the home directory, otherwise `registry.json` in the configuration directory. */
 export function registryPath(env: Environment): string {
-  return env["HOOKLOOM_REGISTRY"] ?? join(configurationDirectory(env), "registry.json");
+  const named = env["HOOKLOOM_REGISTRY"];
+
+  return named === undefined ? join(configurationDirectory(env), "registry.json") : fromHome(named);
 }
 
 /** Cached results and session state, all of which may be deleted at any time: `HOOKLOOM_CACHE_DIR` overrides it. */
