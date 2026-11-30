@@ -80,9 +80,15 @@ describe.runIf(windows)("on Windows", () => {
     expect(finished.output).toContain("blocked by the test hook");
   });
 
-  it("the command interpreter runs the Codex entry and passes a block through", async () => {
-    const someone = user(root, "windows-codex", "http://127.0.0.1:9");
-    const finished = await run("cmd.exe", ["/d", "/s", "/c", entry("codex.json", "commandWindows")], { env: { ...someone.env, PLUGIN_ROOT: repository }, cwd: someone.work, input });
+  /* Codex substitutes the plugin root into the command and runs it with the session's shell. */
+  it.each([
+    ["powershell.exe", ["-NoProfile", "-Command"]],
+    ["pwsh.exe", ["-NoProfile", "-Command"]],
+    ["cmd.exe", ["/d", "/c"]],
+  ])("%s runs the Codex entry and passes a block through", async (shell, flags) => {
+    const someone = user(root, `windows-codex-${shell}`, "http://127.0.0.1:9");
+    const command = entry("codex.json", "commandWindows").replaceAll("${PLUGIN_ROOT}", repository.replaceAll("\\", "/"));
+    const finished = await run(shell, [...flags, command], { env: { ...someone.env, PLUGIN_ROOT: repository }, cwd: someone.work, input, verbatim: shell === "cmd.exe" });
     expect(finished.code, finished.output).toBe(2);
   });
 });

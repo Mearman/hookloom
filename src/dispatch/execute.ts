@@ -45,7 +45,7 @@ function stop(pid: number, windows: boolean): void {
 
 async function runInBackground(command: Invocation, execution: Execution): Promise<Result> {
   return new Promise((resolve) => {
-    const child = spawn(command.program, [...command.args], { env: environment(execution), stdio: ["pipe", "ignore", "ignore"], detached: true, windowsHide: true, windowsVerbatimArguments: command.verbatim === true });
+    const child = spawn(command.program, [...command.args], { env: environment(execution), stdio: ["pipe", "ignore", "ignore"], detached: true, windowsHide: true });
     child.once("error", (error) => {
       resolve({ ...silent, code: NOT_STARTED_CODE, stderr: `${error.message}\n`, failed: true });
     });
@@ -64,7 +64,7 @@ async function runToCompletion(command: Invocation, execution: Execution, descri
   const windows = process.platform === "win32";
 
   return new Promise((resolve) => {
-    const child = spawn(command.program, [...command.args], { env: environment(execution), stdio: "pipe", detached: !windows, windowsHide: true, windowsVerbatimArguments: command.verbatim === true });
+    const child = spawn(command.program, [...command.args], { env: environment(execution), stdio: "pipe", detached: !windows, windowsHide: true });
     const stdout: Buffer[] = [];
     const stderr: Buffer[] = [];
     let timedOut = false;

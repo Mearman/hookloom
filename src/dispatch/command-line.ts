@@ -8,8 +8,6 @@ import type { Harness } from "../events.ts";
 export interface Invocation {
   readonly program: string;
   readonly args: readonly string[];
-  /** Windows only: pass the arguments to the process exactly as written. */
-  readonly verbatim?: boolean;
 }
 
 export interface Platform {
@@ -39,7 +37,7 @@ function powershell(platform: Platform, command: string): Invocation {
 }
 
 /**
- * Claude Code runs a command with `sh -c`, or on Windows with Git Bash and otherwise PowerShell. Codex runs it with the user's login shell, or on Windows with the command interpreter.
+ * Claude Code runs a command with `sh -c`, or on Windows with Git Bash and otherwise PowerShell. Codex runs it with the session's shell and no login: the user's shell, or PowerShell on Windows (`build_hooks_config` in `codex-rs/core/src/session/mod.rs`).
  * @throws Error when the handler asks for PowerShell outside Windows.
  */
 export function invocation(harness: Harness, handler: CommandHandler, platform: Platform): Invocation {
@@ -51,9 +49,7 @@ export function invocation(harness: Harness, handler: CommandHandler, platform: 
     return powershell(platform, command);
   }
   if (harness === "codex") {
-    return platform.windows
-      ? { program: platform.env["COMSPEC"] ?? "cmd.exe", args: ["/C", `"${command}"`], verbatim: true }
-      : { program: platform.env["SHELL"] ?? "/bin/sh", args: ["-lc", command] };
+    return platform.windows ? powershell(platform, command) : { program: platform.env["SHELL"] ?? "/bin/sh", args: ["-c", command] };
   }
   if (!platform.windows) return { program: handler.shell === "bash" ? "bash" : "/bin/sh", args: ["-c", command] };
   const bash = gitBash(platform);
