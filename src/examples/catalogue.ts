@@ -55,6 +55,15 @@ export const examples: readonly Example[] = [
     registrations: [{ event: "Stop", harnesses: ["claude"], timeout: LOCAL_SECONDS }],
   },
   {
+    name: "dash-guard",
+    summary: "Refuse a change or published message that adds an em-dash, or a spaced double hyphen used as one.",
+    needs: [],
+    registrations: [
+      { event: "PreToolUse", harnesses: ["claude"], matcher: "Edit|Write|NotebookEdit|Bash", timeout: LOCAL_SECONDS },
+      { event: "PreToolUse", harnesses: ["codex"], matcher: "Bash|apply_patch", timeout: LOCAL_SECONDS },
+    ],
+  },
+  {
     name: "private-reference-guard",
     summary: "Refuse to name a private GitHub repository in a public one.",
     needs: ["git", "gh"],
