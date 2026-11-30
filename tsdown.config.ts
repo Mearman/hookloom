@@ -5,7 +5,7 @@ const manifest: unknown = JSON.parse(readFileSync(new URL("package.json", import
 const version = typeof manifest === "object" && manifest !== null && "version" in manifest ? manifest.version : undefined;
 
 export default defineConfig({
-  entry: ["src/dispatcher.ts"],
+  entry: ["src/dispatcher.ts", "src/cli.ts"],
   format: ["esm"],
   platform: "node",
   target: "node22",
