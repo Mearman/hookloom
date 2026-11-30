@@ -14,6 +14,7 @@ import { execute } from "./execute.ts";
 import { type Payload, parsePayload, stringField } from "./payload.ts";
 import { dropStalledStop, notePrompt, suppressRepeat } from "./repeat.ts";
 import { type Selection, selectHandlers } from "./select.ts";
+import { withPlaceholders } from "./placeholders.ts";
 
 const nothing: Response = { code: 0, stdout: "", stderr: "" };
 
@@ -31,7 +32,7 @@ async function runOne(occurrence: Occurrence, selection: Selection, raw: string,
   const timeoutSeconds = handler.timeout ?? eventContract(harness, event)?.defaultTimeoutSeconds ?? 0;
   const env = { ...registry.env, ...group.env, ...handler.env };
   const state = { harness, event, payload: selection.input };
-  const result = await cached(handler, { ...state, directory: cache }, async () => execute(handler, { harness, input, env, timeoutSeconds }));
+  const result = await cached(handler, { ...state, directory: cache }, async () => execute(withPlaceholders(handler), { harness, input, env, timeoutSeconds }));
   const background = handler.type === "command" && (handler.async === true || handler.asyncRewake === true);
 
   return { result: suppressRepeat(handler, { ...state, directory: join(cache, "repeat") }, result), onFailure: handler.onFailure, background, restricted };
