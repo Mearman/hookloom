@@ -1,0 +1,493 @@
+{
+  "test_configured_hook": {
+    "test_a_hooks_directory_linking_to_the_guards_is_left_to_git": {
+      "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
+    },
+    "test_a_push_under_an_override_runs_the_repository_hook_with_its_ref_lines": {
+      "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
+    },
+    "test_an_override_holding_the_repository_hook_runs_it_once_beside_the_guards": {
+      "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
+    },
+    "test_an_override_naming_a_missing_directory_still_runs_the_guards_and_the_repository_hook": {
+      "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
+    },
+    "test_husky_switched_off_skips_the_repository_hook_and_keeps_the_guards": {
+      "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
+    },
+    "test_without_an_override_the_guards_and_the_repository_hook_run_once": {
+      "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
+    }
+  },
+  "test_fleet_aggregation_context": {
+    "test_empty_inventory_and_empty_results_are_rejected": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_expiration_limits_hook_snapshot_and_is_rejected_at_boundary": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_multiple_hosts_deduplicate_and_escalate_independently": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_unreachable_and_stale_are_independent_host_events": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    }
+  },
+  "test_hook_dispatch_repeat": {
+    "test_a_corrupt_state_file_emits_instead_of_raising": {
+      "as": "emits when its record is corrupt",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_a_corrupt_state_file_fails_open": {
+      "as": "passes the block when its record is corrupt",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_a_different_reason_passes_through": {
+      "as": "passes a different reason",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_a_failing_handler_is_passed_through_and_not_recorded": {
+      "as": "passes a failure through without recording it",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_a_handler_without_repeat_is_untouched": {
+      "as": "leaves a handler without repeat alone",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_a_new_tool_call_lets_the_same_block_through": {
+      "as": "passes the same block after a new tool call",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_a_prompt_the_harness_wrote_keeps_the_memory": {
+      "as": "remembers through a prompt the harness wrote: %j",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_a_response_that_is_not_a_block_is_never_touched": {
+      "as": "never touches a response that is not a block",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_a_user_prompt_resets_the_memory": {
+      "as": "forgets the block on a prompt from the user",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_an_exit_two_stderr_block_is_handled_the_same_way": {
+      "as": "treats an exit-two block the same way",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_an_identical_block_with_no_new_tool_call_is_dropped": {
+      "as": "drops an identical block when no tool has run since",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_an_identical_re_emission_inside_the_window_is_silent": {
+      "as": "silences an identical emission inside the window",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_an_unreadable_transcript_fails_open": {
+      "as": "passes the block when the transcript cannot be read",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_an_unwritable_state_directory_emits_instead_of_raising": {
+      "as": "emits rather than raising when its directory cannot be written",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_changed_text_is_emitted_again": {
+      "as": "emits changed text again",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_digits_are_ignored_only_when_asked": {
+      "as": "ignores digits only when asked",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_no_session_id_means_no_suppression": {
+      "as": "suppresses nothing without a session id",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_other_events_are_never_touched": {
+      "as": "never touches other events",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_output_that_carries_a_decision_is_never_suppressed": {
+      "as": "never suppresses a decision: %s",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_sessions_and_subagents_do_not_share_memory": {
+      "as": "keeps sessions and subagents apart",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_sessions_do_not_share_state": {
+      "as": "keeps sessions apart",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_the_first_block_passes_through": {
+      "as": "passes the first block",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    },
+    "test_the_window_expires_from_the_last_emission": {
+      "as": "runs the window from the last emission",
+      "in": "src/dispatch/repeat.integration.test.ts"
+    }
+  },
+  "test_hook_registry": {
+    "test_a_longer_handler_raises_the_entry_budget_of_every_event": {
+      "superseded": "Native entries are static files in the plugin with the longest budget each event allows; the dispatcher enforces each handler timeout."
+    },
+    "test_an_entry_keeps_the_native_budget_when_no_awaited_handler_exceeds_it": {
+      "superseded": "Native entries are static files in the plugin with the longest budget each event allows; the dispatcher enforces each handler timeout."
+    },
+    "test_another_harness_does_not_set_the_budget": {
+      "superseded": "Native entries are static files in the plugin with the longest budget each event allows; the dispatcher enforces each handler timeout."
+    },
+    "test_any_recorded_shared_and_wanted_versions_converge_without_duplicates": {
+      "superseded": "The plugin registers the dispatcher, so no entry for it is written into the settings shared between hosts."
+    },
+    "test_apply_preserves_settings_and_rejects_owned_drift": {
+      "as": "keeps changes made since and undoes only the migration",
+      "in": "src/migrate/apply.integration.test.ts"
+    },
+    "test_bootstrap_creates_config_and_converges_an_existing_command": {
+      "as": "adds to an existing registry in either form without duplicating a group",
+      "in": "src/migrate/apply.integration.test.ts"
+    },
+    "test_both_document_forms_render_identically": {
+      "as": "reads both document forms identically",
+      "in": "src/registry/registry.unit.test.ts"
+    },
+    "test_chain_pattern_covers_ancestors": {
+      "as": "a file up the directory chain",
+      "in": "src/dispatch/run.integration.test.ts"
+    },
+    "test_changed_input_invalidates_and_unchanged_input_does_not": {
+      "as": "starts a new entry when %s changes",
+      "in": "src/dispatch/run.integration.test.ts"
+    },
+    "test_claude_command_is_the_same_on_every_host": {
+      "as": "run the same %s command on every event, naming nothing outside the plugin",
+      "in": "test/plugin-entries.unit.test.ts"
+    },
+    "test_codex_home_with_spaces_is_quoted_for_shell_only": {
+      "as": "the %s entry starts the recorded Node and passes a block through",
+      "in": "test/e2e/launcher.e2e.test.ts"
+    },
+    "test_codex_short_events_always_render_their_limit": {
+      "as": "give each %s entry the longest budget its event allows",
+      "in": "test/plugin-entries.unit.test.ts"
+    },
+    "test_dispatcher_defaults_match_the_native_budgets": {
+      "as": "holds the published default budgets that differ from the general one",
+      "in": "src/events.unit.test.ts"
+    },
+    "test_duplicated_managed_groups_collapse": {
+      "as": "does nothing a second time",
+      "in": "src/migrate/apply.integration.test.ts"
+    },
+    "test_environment_precedence_and_literal_values_in_both_harnesses": {
+      "as": "gives %s handlers the input and the environment, the handler's value winning, literally",
+      "in": "src/dispatch/run.integration.test.ts"
+    },
+    "test_environment_rejects_windows_commands": {
+      "superseded": "Environment values are passed to the process rather than written into a shell command, so they reach Windows shells too."
+    },
+    "test_environment_with_native_args_and_inherited_values": {
+      "as": "runs a program with arguments and no shell",
+      "in": "src/dispatch/run.integration.test.ts"
+    },
+    "test_every_documented_event_can_be_rendered": {
+      "as": "register exactly the %s events a static entry can carry",
+      "in": "test/plugin-entries.unit.test.ts"
+    },
+    "test_every_live_handler_fits_its_entry_budget": {
+      "as": "limits a %s %s handler to what a plugin hook can have",
+      "in": "src/registry/registry.unit.test.ts"
+    },
+    "test_every_rendered_command_has_its_harness_identity": {
+      "superseded": "The plugin registers the dispatcher, so no entry for it is written into the settings shared between hosts."
+    },
+    "test_expired_entries_are_pruned_when_another_is_stored": {
+      "as": "runs again once an entry expires, and prunes expired entries",
+      "in": "src/dispatch/run.integration.test.ts"
+    },
+    "test_expired_entry_runs_again": {
+      "as": "runs again once an entry expires, and prunes expired entries",
+      "in": "src/dispatch/run.integration.test.ts"
+    },
+    "test_failed_run_is_not_cached": {
+      "as": "does not store a failed run",
+      "in": "src/dispatch/run.integration.test.ts"
+    },
+    "test_group_mixing_managed_and_unrelated_handlers_is_refused": {
+      "as": "splits a group, leaving what cannot move where it was",
+      "in": "src/migrate/plan.unit.test.ts"
+    },
+    "test_handler_type_constraints_in_both_forms": {
+      "as": "rejects %s",
+      "in": "src/registry/registry.unit.test.ts"
+    },
+    "test_handlers_beyond_a_harness_limit_are_rejected": {
+      "as": "limits a %s %s handler to what a plugin hook can have",
+      "in": "src/registry/registry.unit.test.ts"
+    },
+    "test_harness_specific_options_are_validated": {
+      "as": "rejects the %s field for Codex",
+      "in": "src/registry/registry.unit.test.ts"
+    },
+    "test_hit_is_silent_and_skips_the_command": {
+      "as": "is silent on a hit and skips the command",
+      "in": "src/dispatch/run.integration.test.ts"
+    },
+    "test_interrupted_update_does_not_block_after_another_hosts_change": {
+      "as": "rolls back an interrupted migration that wrote only some files",
+      "in": "src/migrate/apply.integration.test.ts"
+    },
+    "test_invalid_when_and_cache_on_a_decision_event_are_rejected": {
+      "as": "refuses a cache on %s",
+      "in": "src/registry/registry.unit.test.ts"
+    },
+    "test_key_separates_directories": {
+      "as": "keys by directory",
+      "in": "src/dispatch/run.integration.test.ts"
+    },
+    "test_literal_file_matchers_keep_the_budget": {
+      "superseded": "A static plugin entry cannot name files to watch, so FileChanged stays in the native settings."
+    },
+    "test_live_registry_prefilters_skip_unrelated_bash_commands": {
+      "as": "starts %s for a gh command and not an unrelated one",
+      "in": "src/examples/catalogue.unit.test.ts"
+    },
+    "test_merge_preserves_unmanaged_and_rejects_drift": {
+      "as": "moves hooks into the registry and keeps every other setting",
+      "in": "src/migrate/apply.integration.test.ts"
+    },
+    "test_placeholder_cleanup_preserves_changed_scripts": {
+      "superseded": "It removed entries left by one earlier migration of one setup; no user of this package has them."
+    },
+    "test_preserves_native_multi_handler_group": {
+      "as": "keeps every handler of a matching group, in order",
+      "in": "src/dispatch/select.unit.test.ts"
+    },
+    "test_previous_handler_schema_compatibility": {
+      "superseded": "This package has no earlier registry schema to stay compatible with."
+    },
+    "test_recovers_after_target_write_before_state_write": {
+      "as": "rolls back an interrupted migration that wrote only some files",
+      "in": "src/migrate/apply.integration.test.ts"
+    },
+    "test_registry_rejects_a_cache_on_an_async_handler_and_bad_ttl": {
+      "as": "refuses %o on a background handler",
+      "in": "src/registry/registry.unit.test.ts"
+    },
+    "test_registry_validation_is_memoised_and_refreshed_on_change": {
+      "as": "validates an edited registry afresh and keeps one memo",
+      "in": "src/dispatch/run.integration.test.ts"
+    },
+    "test_rejects_invalid_registry": {
+      "as": "rejects %s",
+      "in": "src/registry/registry.unit.test.ts"
+    },
+    "test_rejects_unsupported_harness_event": {
+      "as": "rejects an event the harness lacks",
+      "in": "src/registry/registry.unit.test.ts"
+    },
+    "test_repeat_is_accepted_on_an_advisory_event": {
+      "as": "allows repeat suppression on prompt context",
+      "in": "src/registry/registry.unit.test.ts"
+    },
+    "test_repeat_is_rejected_on_an_async_handler": {
+      "as": "refuses %o on a background handler",
+      "in": "src/registry/registry.unit.test.ts"
+    },
+    "test_repeat_is_rejected_when_malformed_or_on_a_decision_event": {
+      "as": "refuses repeat suppression on %s",
+      "in": "src/registry/registry.unit.test.ts"
+    },
+    "test_replay_re_emits_the_stored_output": {
+      "as": "re-emits the stored output when told to replay",
+      "in": "src/dispatch/run.integration.test.ts"
+    },
+    "test_synced_change_from_another_host_is_adopted": {
+      "superseded": "The plugin registers the dispatcher, so no entry for it is written into the settings shared between hosts."
+    },
+    "test_the_other_harness_dispatcher_is_not_owned": {
+      "superseded": "The plugin registers the dispatcher, so no entry for it is written into the settings shared between hosts."
+    },
+    "test_uncached_handler_always_runs": {
+      "as": "always runs a handler without a cache",
+      "in": "src/dispatch/run.integration.test.ts"
+    },
+    "test_when_prefilter_selects_only_matching_commands": {
+      "as": "starts a handler only when its when pattern matches",
+      "in": "src/dispatch/select.unit.test.ts"
+    },
+    "test_worktree_events_fail_before_replacing_native_behaviour": {
+      "as": "registers every event except those a static plugin entry cannot carry",
+      "in": "src/events.unit.test.ts"
+    }
+  },
+  "test_patch_dewrap_contract": {
+    "test_added_fenced_content_is_not_dewrapped": {
+      "as": "PatchDewrapTests.test_added_fenced_content_is_not_dewrapped",
+      "in": "test/conformance/dewrap.json"
+    },
+    "test_ambiguous_addition_does_not_change_either_occurrence": {
+      "as": "PatchDewrapTests.test_ambiguous_addition_does_not_change_either_occurrence",
+      "in": "test/conformance/dewrap.json"
+    },
+    "test_codex_wrapped_success_response_runs_dewrapper": {
+      "as": "PatchDewrapTests.test_codex_wrapped_success_response_runs_dewrapper",
+      "in": "test/conformance/dewrap.json"
+    },
+    "test_failed_patch_does_not_edit_file": {
+      "as": "PatchDewrapTests.test_failed_patch_does_not_edit_file",
+      "in": "test/conformance/dewrap.json"
+    },
+    "test_only_newly_added_prose_is_dewrapped": {
+      "as": "PatchDewrapTests.test_only_newly_added_prose_is_dewrapped",
+      "in": "test/conformance/dewrap.json"
+    },
+    "test_unknown_response_warns_without_modifying_file": {
+      "as": "PatchDewrapTests.test_unknown_response_warns_without_modifying_file",
+      "in": "test/conformance/dewrap.json"
+    },
+    "test_unmatched_region_warns_without_modifying_file": {
+      "as": "PatchDewrapTests.test_unmatched_region_warns_without_modifying_file",
+      "in": "test/conformance/dewrap.json"
+    }
+  },
+  "test_patch_hook_contract": {
+    "test_allows_removing_existing_violation": {
+      "as": "allows a patch removing one and refuses one adding it to an existing file",
+      "in": "src/examples/dash-guard.integration.test.ts"
+    },
+    "test_blocks_new_prose_in_added_file": {
+      "as": "judges a Codex patch, and refuses one it cannot rebuild",
+      "in": "src/examples/dash-guard.integration.test.ts"
+    },
+    "test_blocks_new_prose_in_updated_file": {
+      "as": "allows a patch removing one and refuses one adding it to an existing file",
+      "in": "src/examples/dash-guard.integration.test.ts"
+    }
+  },
+  "test_registry_gates": {
+    "test_a_command_that_only_reads_or_searches_files_never_runs_the_nudge": {
+      "as": "starts no fetch nudge for %j",
+      "in": "src/examples/catalogue.unit.test.ts"
+    },
+    "test_commands_that_can_fetch_still_run_the_nudge": {
+      "as": "starts the fetch nudge for %j",
+      "in": "src/examples/catalogue.unit.test.ts"
+    },
+    "test_instruction_housekeeping_ignores_the_changing_line_counts": {
+      "omitted": "The instruction housekeeping hook is not shipped."
+    },
+    "test_the_repeating_advisory_handlers_carry_a_repeat_window": {
+      "omitted": "It checks which hooks in one private registry set a repeat window."
+    },
+    "test_web_fetches_and_agents_always_run_the_nudge": {
+      "as": "%s %j on %j is %s",
+      "in": "src/examples/nudges.unit.test.ts"
+    }
+  },
+  "test_shared_hooks": {
+    "test_a_dispatch_failure_names_the_input_or_the_line_that_failed": {
+      "as": "names what is wrong with the input %j",
+      "in": "src/dispatcher.integration.test.ts"
+    },
+    "test_active_stop_hook_never_recursively_blocks_repeated_goal_feedback": {
+      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
+    },
+    "test_bash_guard_blocks_destructive_command": {
+      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
+    },
+    "test_blocked_fetch_guidance_matches_harness": {
+      "superseded": "The example gives both harnesses one wording that names no harness-specific tool."
+    },
+    "test_draft_ledger_uses_each_harness_response": {
+      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
+    },
+    "test_git_freshness_start_is_silent_outside_repository": {
+      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
+    },
+    "test_repeated_slack_thread_read_requires_new_evidence_or_user_request": {
+      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
+    },
+    "test_shell_diagnostics_accept_both_response_shapes": {
+      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
+    },
+    "test_shell_guards_allow_benign_command": {
+      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
+    },
+    "test_ssh_refusal_is_not_reported_as_a_timeout": {
+      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
+    },
+    "test_stance_and_reset_are_isolated_by_session": {
+      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
+    },
+    "test_stop_checks_final_report_in_both_harnesses": {
+      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
+    },
+    "test_subagent_stop_checks_the_subagent_report_in_both_harnesses": {
+      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
+    },
+    "test_unknown_harness_is_rejected": {
+      "as": "rejects an unknown harness",
+      "in": "src/dispatcher.integration.test.ts"
+    }
+  },
+  "test_system_pressure_hook": {
+    "test_a_diagnostic_is_told_once_per_interval_not_on_every_prompt": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_a_different_diagnostic_is_told_at_once": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_a_new_session_is_still_told_about_an_error_on_another_host": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_an_error_about_another_host_is_told_again_after_it_recovers_and_recurs": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_an_error_about_another_host_is_told_once_per_session_not_repeated": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_cli_unsupported_event_does_not_read_live_state": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_concurrent_claims_are_serialised": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_diagnostic_state_that_cannot_be_read_still_tells_the_diagnostic": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_event_dedup_escalation_and_recovery": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_fleet_snapshot_preferred_when_fresh_else_local_fallback": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_hosts_sessions_and_errors_are_independent": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_invalid_payload_event_and_time": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_main_outputs_native_contract": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_missing_stale_and_malformed": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_persistent_event_repeats_after_throttle": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_the_local_hosts_own_errors_and_other_hosts_pressure_still_repeat": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    }
+  },
+  "test_system_pressure_publisher_e2e": {
+    "test_alert_deduplication_escalation_and_stale_snapshot": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    },
+    "test_cpu_pressure_reaches_hook": {
+      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+    }
+  }
+}

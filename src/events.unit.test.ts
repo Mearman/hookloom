@@ -16,6 +16,17 @@ describe("event contracts", () => {
     expect(unregistered).toEqual(["FileChanged", "WorktreeCreate", "WorktreeRemove"]);
   });
 
+  it("holds the published default budgets that differ from the general one", () => {
+    const shorter = harnesses.flatMap((harness) =>
+      eventNames(harness).flatMap((event) => {
+        const seconds = eventContract(harness, event)?.defaultTimeoutSeconds ?? GENERAL_TIMEOUT_SECONDS;
+
+        return seconds === GENERAL_TIMEOUT_SECONDS ? [] : [`${harness} ${event} ${String(seconds)}`];
+      }),
+    );
+    expect(new Set(shorter)).toEqual(new Set(["claude UserPromptSubmit 30", "claude MessageDisplay 10", "claude PreModelSwitch 30", "claude PostModelSwitch 30", "claude SessionEnd 1.5", "codex Interrupt 1", "codex SessionEnd 1"]));
+  });
+
   it("knows no event the harness does not publish", () => {
     expect(eventContract("codex", "TeammateIdle")).toBeUndefined();
     expect(eventContract("claude", "toString")).toBeUndefined();
