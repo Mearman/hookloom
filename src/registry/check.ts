@@ -1,6 +1,7 @@
 /**
  * The rules a registry must meet for a harness to be able to run it, beyond its shape.
  */
+import { permissionRuleProblem } from "../dispatch/permission-rule.ts";
 import { type EventContract, type Harness, eventContract, harnesses } from "../events.ts";
 import { type Group, type Handler, type Registry, handlersOf } from "./schema.ts";
 
@@ -26,7 +27,11 @@ function handlerProblems(harness: Harness, event: string, contract: EventContrac
   if (unsupported.length > 0) problems.push(`${harness} does not support the handler fields ${unsupported.join(", ")}`);
   if (handler.type === "http" && harness !== "claude") problems.push("HTTP handlers are only supported by Claude Code");
   if (handler.type === "command" && handler.async === true && handler.asyncRewake === true) problems.push("async and asyncRewake cannot be combined");
-  if (handler.if !== undefined && !contract.evaluatesIf) problems.push(`${harness} ignores if on this event`);
+  if (handler.if !== undefined) {
+    if (!contract.evaluatesIf) problems.push(`${harness} ignores if on this event`);
+    const problem = permissionRuleProblem(handler.if);
+    if (problem !== undefined) problems.push(problem);
+  }
   if (handler.timeout !== undefined && handler.timeout > contract.maxTimeoutSeconds) problems.push(`timeout ${String(handler.timeout)} exceeds the ${String(contract.maxTimeoutSeconds)} second limit a plugin hook has on this event`);
   if (handler.cache !== undefined) {
     if (contract.decides) problems.push("a deciding event cannot cache, because a silent hit would skip the decision");
