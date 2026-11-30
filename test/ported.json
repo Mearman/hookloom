@@ -48,6 +48,52 @@
       "in": "test/conformance/examples.json"
     }
   },
+  "test_codex_patch": {
+    "PatchTests.test_add_file_can_replace_existing_content": {
+      "as": "lets an added file replace existing content",
+      "in": "src/examples/codex-patch.integration.test.ts"
+    },
+    "PatchTests.test_anchor_keeps_preceding_content": {
+      "as": "keeps what precedes a hunk's anchor",
+      "in": "src/examples/codex-patch.integration.test.ts"
+    },
+    "PatchTests.test_end_of_file_chooses_last_matching_region": {
+      "as": "takes the last matching region for a hunk at the end of the file",
+      "in": "src/examples/codex-patch.integration.test.ts"
+    },
+    "PatchTests.test_end_of_file_empty_context_is_removed": {
+      "as": "drops an empty context line at the end of a file",
+      "in": "src/examples/codex-patch.integration.test.ts"
+    },
+    "PatchTests.test_first_hunk_can_omit_marker": {
+      "as": "allows the first hunk to omit its marker",
+      "in": "src/examples/codex-patch.integration.test.ts"
+    },
+    "PatchTests.test_fuzzy_context_preserves_unchanged_original_line": {
+      "as": "keeps an unchanged line as it was when context matches loosely",
+      "in": "src/examples/codex-patch.integration.test.ts"
+    },
+    "PatchTests.test_fuzzy_unicode_context_matches_original": {
+      "as": "matches context that differs only in Unicode punctuation",
+      "in": "src/examples/codex-patch.integration.test.ts"
+    },
+    "PatchTests.test_insertion_only_hunk_appends": {
+      "as": "appends a hunk that only inserts",
+      "in": "src/examples/codex-patch.integration.test.ts"
+    },
+    "PatchTests.test_mixed_line_endings_preserve_context_and_use_first_style": {
+      "as": "keeps mixed line endings in context and writes new lines in the first style",
+      "in": "src/examples/codex-patch.integration.test.ts"
+    },
+    "PatchTests.test_operations_on_same_path_use_previous_result": {
+      "as": "applies later operations on a path to the earlier result",
+      "in": "src/examples/codex-patch.integration.test.ts"
+    },
+    "PatchTests.test_update_of_file_without_final_newline_adds_one": {
+      "as": "ends an updated file that had no final newline with one",
+      "in": "src/examples/codex-patch.integration.test.ts"
+    }
+  },
   "test_configured_hook": {
     "test_a_hooks_directory_linking_to_the_guards_is_left_to_git": {
       "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
@@ -1285,6 +1331,36 @@
     "TargetParsingTests.test_reads_and_other_endpoints_are_ignored": {
       "as": "TargetParsingTests.test_reads_and_other_endpoints_are_ignored",
       "in": "test/conformance/examples.json"
+    }
+  },
+  "test_nudge_pressure": {
+    "NudgePressure.test_a_changed_set_inside_the_throttle_is_held_and_still_told_later": {
+      "as": "holds findings changed inside the throttle and tells them later",
+      "in": "src/examples/pressure.unit.test.ts"
+    },
+    "NudgePressure.test_a_claim_is_due_once_per_interval_and_sooner_under_pressure": {
+      "as": "is due once per interval and sooner under pressure",
+      "in": "src/examples/pressure.unit.test.ts"
+    },
+    "NudgePressure.test_a_fingerprint_that_cannot_be_read_is_told": {
+      "as": "tells again when its record of what was told cannot be read",
+      "in": "src/examples/default-branch-health.integration.test.ts"
+    },
+    "NudgePressure.test_age_pressure_is_half_at_one_typical_gap_and_rises_with_age": {
+      "as": "is half after one typical gap, nothing at no age, and rises with age and with pace",
+      "in": "src/examples/pressure.unit.test.ts"
+    },
+    "NudgePressure.test_an_unchanged_set_is_told_once_per_floor_and_a_changed_one_as_soon_as_the_throttle_allows": {
+      "as": "tells unchanged findings once per floor and changed ones as soon as the throttle allows",
+      "in": "src/examples/pressure.unit.test.ts"
+    },
+    "NudgePressure.test_duration_scales_its_unit": {
+      "as": "writes %s",
+      "in": "src/examples/pressure.unit.test.ts"
+    },
+    "NudgePressure.test_interval_runs_from_longest_at_zero_to_shortest_at_one": {
+      "as": "waits longest at no pressure and shortest at full pressure",
+      "in": "src/examples/pressure.unit.test.ts"
     }
   },
   "test_patch_dewrap_contract": {
