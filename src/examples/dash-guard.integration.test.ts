@@ -184,6 +184,14 @@ describe("the guard", () => {
     expect(await denies(call("Bash", { command: `git commit -m "feat: a" ${H} f.py` }, "."))).toBe(false);
   });
 
+  it("allows a patch removing one and refuses one adding it to an existing file", async () => {
+    const box = sandbox();
+    writeFileSync(box.path("a.md"), `x ${H} y\n`);
+    const update = (from: string, to: string) => call("apply_patch", { command: `*** Begin Patch\n*** Update File: a.md\n@@\n-${from}\n+${to}\n*** End Patch` }, box.root);
+    expect(await denies(update(`x ${H} y`, "x, y"))).toBe(false);
+    expect(await denies(update(`x ${H} y`, `x ${H} y ${H} z`))).toBe(true);
+  });
+
   it("judges a Codex patch, and refuses one it cannot rebuild", async () => {
     const box = sandbox();
     const added = `*** Begin Patch\n*** Add File: a.md\n+x ${H} y\n*** End Patch`;
