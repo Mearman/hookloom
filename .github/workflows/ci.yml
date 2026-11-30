@@ -148,9 +148,40 @@ jobs:
       - name: Audit every workflow
         run: uvx zizmor@1.30.1 --offline --no-progress .
 
+  # Publishes to npm through trusted publishing, with no stored token, and records the release as a tag and a GitHub release. Nothing is committed back: the version exists only in the tag and the published package.
+  release:
+    name: Release
+    needs: [commitlint, lint, test, end-to-end, actionlint, zizmor]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # to push the release tag and create the GitHub release
+      issues: write # to comment on released issues
+      pull-requests: write # to comment on released pull requests
+      id-token: write # the identity npm trusted publishing and provenance use
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # semantic-release reads every commit since the last release. It pushes the tag with the token in its environment, so none is left in git's configuration.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          # Its npm is new enough for trusted publishing. registry-url is left out, because it would write a token line that takes precedence over the identity exchange. No cache: nothing a pull request could have written reaches a job that can publish.
+          node-version: '24'
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - name: Release
+        run: pnpm exec semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HUSKY: '0'
+
   required-checks:
     name: Required Checks
-    needs: [commitlint, lint, test, end-to-end, actionlint, zizmor]
+    needs: [commitlint, lint, test, end-to-end, actionlint, zizmor, release]
     # Runs whatever happened before it, so a failure is reported here and never leaves the check absent.
     if: always()
     runs-on: ubuntu-latest
