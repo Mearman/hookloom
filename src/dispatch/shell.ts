@@ -7,6 +7,8 @@ export interface SplitCommand {
   readonly commands: readonly string[];
   /** The same commands as the words a program receives, with quotes and escapes removed. */
   readonly words: readonly (readonly string[])[];
+  /** For each command, the assignments, keywords and wrapper programs written before it. */
+  readonly prefixes: readonly (readonly string[])[];
   /** Whether the line expands a variable or substitutes a command's output, so its text does not show everything that runs. */
   readonly expands: boolean;
 }
@@ -51,6 +53,8 @@ class Scanner {
   readonly commands: string[] = [];
 
   readonly words: string[][] = [];
+
+  readonly prefixes: string[][] = [];
 
   expands = false;
 
@@ -218,6 +222,7 @@ class Scanner {
     if (first === undefined || last === undefined) return;
     this.commands.push(this.source.slice(first.start, last.end));
     this.words.push(texts.slice(index).map(unquoted));
+    this.prefixes.push(texts.slice(0, index).map(unquoted));
   }
 }
 
@@ -236,5 +241,5 @@ export function splitCommand(command: string): SplitCommand | undefined {
     throw error;
   }
 
-  return { commands: scanner.commands, words: scanner.words, expands: scanner.expands };
+  return { commands: scanner.commands, words: scanner.words, prefixes: scanner.prefixes, expands: scanner.expands };
 }
