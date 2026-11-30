@@ -94,26 +94,6 @@
       "in": "src/examples/codex-patch.integration.test.ts"
     }
   },
-  "test_configured_hook": {
-    "test_a_hooks_directory_linking_to_the_guards_is_left_to_git": {
-      "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
-    },
-    "test_a_push_under_an_override_runs_the_repository_hook_with_its_ref_lines": {
-      "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
-    },
-    "test_an_override_holding_the_repository_hook_runs_it_once_beside_the_guards": {
-      "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
-    },
-    "test_an_override_naming_a_missing_directory_still_runs_the_guards_and_the_repository_hook": {
-      "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
-    },
-    "test_husky_switched_off_skips_the_repository_hook_and_keeps_the_guards": {
-      "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
-    },
-    "test_without_an_override_the_guards_and_the_repository_hook_run_once": {
-      "omitted": "It covers git hook directories, which are not agent lifecycle hooks."
-    }
-  },
   "test_dash_check": {
     "CodeTests.test_block_comment_continuation_lines_are_found": {
       "as": "CodeTests.test_block_comment_continuation_lines_are_found",
@@ -206,18 +186,6 @@
     "CommandTextTests.test_unparseable_commands_yield_nothing": {
       "as": "CommandTextTests.test_unparseable_commands_yield_nothing",
       "in": "test/conformance/examples.json"
-    },
-    "CommitMessageTests.test_comments_and_verbose_diff_are_stripped": {
-      "omitted": "It covers Git's commit-msg hook, which is not an agent lifecycle hook."
-    },
-    "CommitMessageTests.test_generated_subjects_and_unchanged_amends_are_allowed": {
-      "omitted": "It covers Git's commit-msg hook, which is not an agent lifecycle hook."
-    },
-    "CommitMessageTests.test_new_messages_are_checked": {
-      "omitted": "It covers Git's commit-msg hook, which is not an agent lifecycle hook."
-    },
-    "CommitMsgHookTests.test_hook_rejects_and_accepts_in_a_real_repository": {
-      "omitted": "It covers Git's commit-msg hook, which is not an agent lifecycle hook."
     },
     "HookTests.test_bash_commit_message_is_denied_and_pathspec_is_allowed": {
       "as": "refuses a commit message and allows a pathspec separator",
@@ -924,20 +892,6 @@
       "in": "test/conformance/dewrap.json"
     }
   },
-  "test_fleet_aggregation_context": {
-    "test_empty_inventory_and_empty_results_are_rejected": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_expiration_limits_hook_snapshot_and_is_rejected_at_boundary": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_multiple_hosts_deduplicate_and_escalate_independently": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_unreachable_and_stale_are_independent_host_events": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    }
-  },
   "test_gh_rate_limit_nudge": {
     "HookOutputTests.test_graphql_failure_tells_the_agent_to_retry_with_gh_api": {
       "as": "tells a porcelain failure to retry over REST and a REST failure to wait",
@@ -1510,9 +1464,6 @@
       "as": "CommitMsgTests.test_a_message_naming_a_private_repository_is_rejected_in_a_public_one_only",
       "in": "test/conformance/examples.json"
     },
-    "CommitMsgTests.test_the_escape_allows_it": {
-      "omitted": "It covers Git's commit-msg hook, which is not an agent lifecycle hook."
-    },
     "HookTests.test_a_commit_in_a_public_repository_naming_a_private_one_is_denied": {
       "as": "HookTests.test_a_commit_in_a_public_repository_naming_a_private_one_is_denied",
       "in": "test/conformance/examples.json"
@@ -1595,12 +1546,6 @@
       "as": "starts the fetch nudge for %j",
       "in": "src/examples/catalogue.unit.test.ts"
     },
-    "test_instruction_housekeeping_ignores_the_changing_line_counts": {
-      "omitted": "The instruction housekeeping hook is not shipped."
-    },
-    "test_the_repeating_advisory_handlers_carry_a_repeat_window": {
-      "omitted": "It checks which hooks of one registry set a repeat window."
-    },
     "test_web_fetches_and_agents_always_run_the_nudge": {
       "as": "%s %j on %j is %s",
       "in": "src/examples/nudges.unit.test.ts"
@@ -1649,104 +1594,16 @@
       "as": "names what is wrong with the input %j",
       "in": "src/dispatcher.integration.test.ts"
     },
-    "test_active_stop_hook_never_recursively_blocks_repeated_goal_feedback": {
-      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
-    },
-    "test_bash_guard_blocks_destructive_command": {
-      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
-    },
     "test_blocked_fetch_guidance_matches_harness": {
       "superseded": "The example gives both harnesses one wording that names no harness-specific tool."
-    },
-    "test_draft_ledger_uses_each_harness_response": {
-      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
-    },
-    "test_git_freshness_start_is_silent_outside_repository": {
-      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
-    },
-    "test_repeated_slack_thread_read_requires_new_evidence_or_user_request": {
-      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
-    },
-    "test_shell_diagnostics_accept_both_response_shapes": {
-      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
     },
     "test_shell_guards_allow_benign_command": {
       "as": "%s is silent on a command it has nothing against (%s)",
       "in": "test/e2e/examples.e2e.test.ts"
     },
-    "test_ssh_refusal_is_not_reported_as_a_timeout": {
-      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
-    },
-    "test_stance_and_reset_are_isolated_by_session": {
-      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
-    },
-    "test_stop_checks_final_report_in_both_harnesses": {
-      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
-    },
-    "test_subagent_stop_checks_the_subagent_report_in_both_harnesses": {
-      "omitted": "The behaviour it covers is not shipped: it depends on one setup."
-    },
     "test_unknown_harness_is_rejected": {
       "as": "%s rejects the harness arguments %j",
       "in": "test/e2e/examples.e2e.test.ts"
-    }
-  },
-  "test_system_pressure_hook": {
-    "test_a_diagnostic_is_told_once_per_interval_not_on_every_prompt": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_a_different_diagnostic_is_told_at_once": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_a_new_session_is_still_told_about_an_error_on_another_host": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_an_error_about_another_host_is_told_again_after_it_recovers_and_recurs": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_an_error_about_another_host_is_told_once_per_session_not_repeated": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_cli_unsupported_event_does_not_read_live_state": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_concurrent_claims_are_serialised": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_diagnostic_state_that_cannot_be_read_still_tells_the_diagnostic": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_event_dedup_escalation_and_recovery": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_fleet_snapshot_preferred_when_fresh_else_local_fallback": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_hosts_sessions_and_errors_are_independent": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_invalid_payload_event_and_time": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_main_outputs_native_contract": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_missing_stale_and_malformed": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_persistent_event_repeats_after_throttle": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_the_local_hosts_own_errors_and_other_hosts_pressure_still_repeat": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    }
-  },
-  "test_system_pressure_publisher_e2e": {
-    "test_alert_deduplication_escalation_and_stale_snapshot": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
-    },
-    "test_cpu_pressure_reaches_hook": {
-      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     }
   }
 }
