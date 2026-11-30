@@ -28,6 +28,11 @@ function gitBash(platform: Platform): string | undefined {
   return platform.env["CLAUDE_CODE_GIT_BASH_PATH"] ?? GIT_BASH_INSTALLS.find((path) => existsSync(path));
 }
 
+/** Whether Claude Code would run a hook command through PowerShell: on Windows without Git Bash. */
+export function claudeUsesPowerShell(platform: Platform): boolean {
+  return platform.windows && gitBash(platform) === undefined;
+}
+
 function onPath(platform: Platform, program: string): boolean {
   return (platform.env["PATH"] ?? platform.env["Path"] ?? "").split(delimiter).some((directory) => directory !== "" && existsSync(join(directory, program)));
 }
