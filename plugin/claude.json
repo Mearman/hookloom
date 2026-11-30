@@ -1,0 +1,10 @@
+{
+  "author": {
+    "name": "Joseph Mearman"
+  },
+  "description": "Runs the hooks in your hookloom registry on every lifecycle event",
+  "homepage": "https://github.com/Mearman/hookloom",
+  "license": "MIT",
+  "name": "hookloom",
+  "repository": "https://github.com/Mearman/hookloom"
+}

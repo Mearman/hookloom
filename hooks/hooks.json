@@ -1,0 +1,345 @@
+{
+  "hooks": {
+    "ConfigChange": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "CwdChanged": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "DirectoryAdded": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Elicitation": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "ElicitationResult": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "InstructionsLoaded": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "MessageDisplay": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PermissionDenied": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PostModelSwitch": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PreModelSwitch": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PreSkillShellCommand": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Setup": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "TaskCreated": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "TeammateIdle": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptExpansion": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "timeout": 600,
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  }
+}

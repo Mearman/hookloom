@@ -1,0 +1,17 @@
+{
+  "name": "hookloom",
+  "owner": {
+    "name": "Joseph Mearman"
+  },
+  "plugins": [
+    {
+      "description": "Runs the hooks in your hookloom registry on every lifecycle event",
+      "name": "hookloom",
+      "source": {
+        "package": "hookloom",
+        "source": "npm",
+        "version": ">=1.0.0"
+      }
+    }
+  ]
+}

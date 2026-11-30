@@ -26,7 +26,11 @@
     "node": ">=22"
   },
   "files": [
-    "dist"
+    "dist",
+    "hooks",
+    "launcher",
+    ".claude-plugin/plugin.json",
+    ".codex-plugin"
   ],
   "keywords": [
     "claude-code",
@@ -45,7 +49,7 @@
     "url": "git+https://github.com/Mearman/hookloom.git"
   },
   "scripts": {
-    "build": "tsdown",
+    "build": "tsdown && node scripts/stamp-manifests.ts",
     "lint": "eslint . --fix --cache --max-warnings 0",
     "lint:check": "eslint . --cache --max-warnings 0",
     "prepare": "husky",

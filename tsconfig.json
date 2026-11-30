@@ -3,7 +3,9 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "exactOptionalPropertyTypes": true,
-    "lib": ["es2023"],
+    "lib": [
+      "es2023"
+    ],
     "module": "nodenext",
     "noEmit": true,
     "noFallthroughCasesInSwitch": true,
@@ -12,8 +14,15 @@
     "noUncheckedIndexedAccess": true,
     "strict": true,
     "target": "es2023",
-    "types": ["node"],
+    "types": [
+      "node"
+    ],
     "verbatimModuleSyntax": true
   },
-  "include": ["src", "test", "*.config.ts"]
+  "include": [
+    "src",
+    "test",
+    "scripts",
+    "*.config.ts"
+  ]
 }
