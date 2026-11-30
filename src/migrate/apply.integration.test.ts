@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { sandbox } from "../../test/support/sandbox.ts";
 import { type Locations, apply, plan, rollback } from "./apply.ts";
-import { LockedError } from "./lock.ts";
+import { LockedError } from "../lock.ts";
 
 const NOW = new Date("2000-01-01T00:00:00.000Z");
 const both = ["claude", "codex"] as const;

@@ -11,7 +11,7 @@ import { harnesses } from "../events.ts";
 import { atomicWrite } from "../files.ts";
 import { checkRegistry } from "../registry/check.ts";
 import { parseRegistry } from "../registry/schema.ts";
-import { withLock } from "./lock.ts";
+import { withLock } from "../lock.ts";
 import { type Plan, planImport } from "./plan.ts";
 
 export interface Locations {
