@@ -4,7 +4,7 @@
   "version": "0.0.0-development",
   "author": "Joseph Mearman <joseph@mearman.co.uk>",
   "bin": {
-    "hookloom": "./dist/cli.mjs"
+    "hookloom": "dist/cli.mjs"
   },
   "devDependencies": {
     "@anthropic-ai/claude-code": "2.1.330",
