@@ -21,16 +21,16 @@
   },
   "test_fleet_aggregation_context": {
     "test_empty_inventory_and_empty_results_are_rejected": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_expiration_limits_hook_snapshot_and_is_rejected_at_boundary": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_multiple_hosts_deduplicate_and_escalate_independently": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_unreachable_and_stale_are_independent_host_events": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     }
   },
   "test_hook_dispatch_repeat": {
@@ -379,7 +379,7 @@
       "omitted": "The instruction housekeeping hook is not shipped."
     },
     "test_the_repeating_advisory_handlers_carry_a_repeat_window": {
-      "omitted": "It checks which hooks in one private registry set a repeat window."
+      "omitted": "It checks which hooks of one registry set a repeat window."
     },
     "test_web_fetches_and_agents_always_run_the_nudge": {
       "as": "%s %j on %j is %s",
@@ -434,60 +434,60 @@
   },
   "test_system_pressure_hook": {
     "test_a_diagnostic_is_told_once_per_interval_not_on_every_prompt": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_a_different_diagnostic_is_told_at_once": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_a_new_session_is_still_told_about_an_error_on_another_host": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_an_error_about_another_host_is_told_again_after_it_recovers_and_recurs": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_an_error_about_another_host_is_told_once_per_session_not_repeated": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_cli_unsupported_event_does_not_read_live_state": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_concurrent_claims_are_serialised": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_diagnostic_state_that_cannot_be_read_still_tells_the_diagnostic": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_event_dedup_escalation_and_recovery": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_fleet_snapshot_preferred_when_fresh_else_local_fallback": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_hosts_sessions_and_errors_are_independent": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_invalid_payload_event_and_time": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_main_outputs_native_contract": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_missing_stale_and_malformed": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_persistent_event_repeats_after_throttle": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_the_local_hosts_own_errors_and_other_hosts_pressure_still_repeat": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     }
   },
   "test_system_pressure_publisher_e2e": {
     "test_alert_deduplication_escalation_and_stale_snapshot": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     },
     "test_cpu_pressure_reaches_hook": {
-      "omitted": "The machine-pressure warnings read snapshots published by one private fleet tool; not shipped."
+      "omitted": "The machine-pressure warnings read snapshots published by a tool outside this package; not shipped."
     }
   }
 }
