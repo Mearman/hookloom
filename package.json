@@ -4,6 +4,7 @@
   "version": "0.0.0-development",
   "author": "Joseph Mearman <joseph@mearman.co.uk>",
   "devDependencies": {
+    "@anthropic-ai/claude-code": "2.1.330",
     "@commitlint/cli": "21.2.4",
     "@commitlint/config-conventional": "21.2.4",
     "@commitlint/types": "21.2.3",
@@ -11,6 +12,7 @@
     "@eslint/json": "2.1.1",
     "@eslint/markdown": "8.0.3",
     "@exadev/eslint-config": "4.0.0",
+    "@openai/codex": "0.171.0",
     "@types/node": "22.20.5",
     "eslint": "10.15.0",
     "husky": "9.1.7",
@@ -53,7 +55,8 @@
     "lint": "eslint . --fix --cache --max-warnings 0",
     "lint:check": "eslint . --cache --max-warnings 0",
     "prepare": "husky",
-    "test": "vitest run",
+    "test": "vitest run --project unit --project integration",
+    "test:e2e": "vitest run --project e2e",
     "typecheck": "tsc -p tsconfig.json"
   },
   "type": "module"

@@ -11,6 +11,8 @@ minimumReleaseAgeExclude:
 
 # pnpm fails an install while a dependency's install script is neither allowed nor refused. esbuild fetches its platform binary in its script.
 allowBuilds:
+  # The end-to-end tests install the plugin into the real command-line tool, whose script fetches its platform binary.
+  "@anthropic-ai/claude-code": true
   esbuild: true
 
 # eslint-plugin-tsdoc pins an older @typescript-eslint/utils whose peer range excludes this TypeScript; hold it to the version the rest of the lint stack uses.
