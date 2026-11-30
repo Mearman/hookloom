@@ -1,0 +1,1442 @@
+{
+ "blockedFetch": [
+  {
+   "from": "ShouldNudgeTests.test_agent_prose_mentioning_403_does_not_nudge",
+   "input": {},
+   "response": "The reviewer found an endpoint returning 403 Forbidden for viewers.",
+   "result": false,
+   "tool": "Agent"
+  },
+  {
+   "from": "ShouldNudgeTests.test_cloudflare_interstitial_nudges_anywhere",
+   "input": {
+    "command": "curl -s https://x"
+   },
+   "response": "<title>Just a moment...</title>",
+   "result": true,
+   "tool": "Bash"
+  },
+  {
+   "from": "ShouldNudgeTests.test_curl_403_nudges",
+   "input": {
+    "command": "curl -sI https://x"
+   },
+   "response": "HTTP/2 403 \n",
+   "result": true,
+   "tool": "Bash"
+  },
+  {
+   "from": "ShouldNudgeTests.test_domain_refusal_from_webfetch_nudges",
+   "input": {
+    "url": "https://www.example.com"
+   },
+   "response": "Unable to verify if domain www.example.com is safe to fetch. This may be due to network restrictions.",
+   "result": true,
+   "tool": "WebFetch"
+  },
+  {
+   "from": "ShouldNudgeTests.test_domain_refusal_in_agent_report_nudges",
+   "input": {},
+   "response": {
+    "content": [
+     {
+      "text": "Page 2 failed with: Unable to verify if domain www.example.com is safe to fetch. This may be due to network restrictions."
+     }
+    ]
+   },
+   "result": true,
+   "tool": "Agent"
+  },
+  {
+   "from": "ShouldNudgeTests.test_non_fetch_bash_mentioning_a_block_does_not_nudge",
+   "input": {
+    "command": "grep -n 'Access Denied' src/auth.ts"
+   },
+   "response": "12: throw new Error('Access Denied')",
+   "result": false,
+   "tool": "Bash"
+  },
+  {
+   "from": "ShouldNudgeTests.test_playwright_tool_never_nudges",
+   "input": {},
+   "response": "Just a moment...",
+   "result": false,
+   "tool": "mcp__plugin_playwright_playwright__browser_evaluate"
+  },
+  {
+   "from": "ShouldNudgeTests.test_successful_fetch_does_not_nudge",
+   "input": {
+    "url": "https://x"
+   },
+   "response": "# Title\n\nBody text.",
+   "result": false,
+   "tool": "WebFetch"
+  },
+  {
+   "from": "ShouldNudgeTests.test_webfetch_403_nudges",
+   "input": {
+    "url": "https://x"
+   },
+   "response": "Request failed with status code 403",
+   "result": true,
+   "tool": "WebFetch"
+  }
+ ],
+ "checkFile": [
+  {
+   "from": "CodeTests.test_block_comment_continuation_lines_are_found",
+   "path": "a.ts",
+   "result": [
+    {
+     "line": 3,
+     "text": "second -- third",
+     "what": "spaced double hyphen"
+    }
+   ],
+   "text": "/*\n  first\n  second -- third\n*/\nx();\n"
+  },
+  {
+   "from": "CodeTests.test_comment_markers_inside_strings_are_not_comments",
+   "path": "a.sh",
+   "result": [],
+   "text": "echo \"see # notes -- here\"\n"
+  },
+  {
+   "from": "CodeTests.test_comment_markers_inside_strings_are_not_comments",
+   "path": "a.ts",
+   "result": [],
+   "text": "const url = \"http://x -- y\";\n"
+  },
+  {
+   "from": "CodeTests.test_em_dash_is_found_anywhere_in_code",
+   "path": "a.ts",
+   "result": [
+    {
+     "line": 1,
+     "text": "const s = \"a — b\";",
+     "what": "em-dash"
+    }
+   ],
+   "text": "const s = \"a — b\";\n"
+  },
+  {
+   "from": "CodeTests.test_hyphen_in_code_and_strings_is_allowed",
+   "path": "a.sh",
+   "result": [],
+   "text": "git diff -- file\necho \"a -- b\"\n"
+  },
+  {
+   "from": "CodeTests.test_hyphen_in_code_and_strings_is_allowed",
+   "path": "a.ts",
+   "result": [],
+   "text": "run(\"vitest -- --run\");\nconst s = `x -- y`;\n"
+  },
+  {
+   "from": "CodeTests.test_hyphen_in_comments_is_found",
+   "path": "a.sh",
+   "result": [
+    {
+     "line": 1,
+     "text": "note -- here",
+     "what": "spaced double hyphen"
+    }
+   ],
+   "text": "# note -- here\ngit diff -- file\n"
+  },
+  {
+   "from": "CodeTests.test_hyphen_in_comments_is_found",
+   "path": "a.ts",
+   "result": [
+    {
+     "line": 1,
+     "text": "a -- b",
+     "what": "spaced double hyphen"
+    }
+   ],
+   "text": "f(); // a -- b\n"
+  },
+  {
+   "from": "CodeTests.test_inline_code_in_comments_is_ignored",
+   "path": "a.py",
+   "result": [],
+   "text": "# run `git checkout -- .` first\n"
+  },
+  {
+   "from": "CodeTests.test_rust_lifetimes_do_not_start_strings",
+   "path": "a.rs",
+   "result": [
+    {
+     "line": 1,
+     "text": "a -- b",
+     "what": "spaced double hyphen"
+    }
+   ],
+   "text": "fn f<'a>(x: &'a str) -> &'a str { x } // a -- b\n"
+  },
+  {
+   "from": "CodeTests.test_shebang_decides_for_files_without_an_extension",
+   "path": "tool",
+   "result": [
+    {
+     "line": 2,
+     "text": "a -- b",
+     "what": "spaced double hyphen"
+    }
+   ],
+   "text": "#!/usr/bin/env bash\n# a -- b\ngit diff -- x\n"
+  },
+  {
+   "from": "CodeTests.test_shell_hash_needs_a_word_boundary",
+   "path": "a.sh",
+   "result": [],
+   "text": "echo ${#x} -- $# -- done\n"
+  },
+  {
+   "from": "CodeTests.test_sql_and_lua_comments",
+   "path": "a.sql",
+   "result": [
+    {
+     "line": 1,
+     "text": "a -- b",
+     "what": "spaced double hyphen"
+    }
+   ],
+   "text": "select 1; -- a -- b\n"
+  },
+  {
+   "from": "CodeTests.test_sql_and_lua_comments",
+   "path": "a.lua",
+   "result": [
+    {
+     "line": 1,
+     "text": "a -- b",
+     "what": "spaced double hyphen"
+    }
+   ],
+   "text": "--[[ a -- b ]]\nx = 1\n"
+  },
+  {
+   "from": "CodeTests.test_template_suffix_uses_the_inner_language",
+   "path": "cloud-init.yaml.tpl",
+   "result": [
+    {
+     "line": 1,
+     "text": "a -- b",
+     "what": "spaced double hyphen"
+    }
+   ],
+   "text": "# a -- b\nkey: x -- y\n"
+  },
+  {
+   "from": "CodeTests.test_unknown_file_types_are_checked_for_em_dashes_only",
+   "path": "data.json",
+   "result": [
+    {
+     "line": 1,
+     "text": "{\"a\": \"x -- y — z\"}",
+     "what": "em-dash"
+    }
+   ],
+   "text": "{\"a\": \"x -- y — z\"}"
+  },
+  {
+   "from": "MarkupTests.test_text_and_comments_are_checked_but_not_code_or_attributes",
+   "path": "a.html",
+   "result": [
+    {
+     "line": 2,
+     "text": "c -- d",
+     "what": "spaced double hyphen"
+    },
+    {
+     "line": 1,
+     "text": "one -- two",
+     "what": "spaced double hyphen"
+    }
+   ],
+   "text": "<p title=\"a -- b\">one -- two</p>\n<!-- c -- d -->\n<pre>git diff -- x</pre>\n<script>x(\"a -- b\")</script>\n"
+  },
+  {
+   "from": "PythonTests.test_docstring_lines_after_the_first_are_found",
+   "path": "a.py",
+   "result": [
+    {
+     "line": 4,
+     "text": "More -- detail.",
+     "what": "spaced double hyphen"
+    }
+   ],
+   "text": "def f():\n    \"\"\"Summary.\n\n    More -- detail.\n    \"\"\"\n    return \"a -- b\"\n"
+  },
+  {
+   "from": "PythonTests.test_string_arguments_are_not_docstrings",
+   "path": "a.py",
+   "result": [],
+   "text": "run([\"git\", \"diff\", \"--\", \"x\"])\nprint(\"a -- b\")\n"
+  },
+  {
+   "from": "PythonTests.test_untokenisable_text_falls_back_to_the_lexer",
+   "path": "a.py",
+   "result": [
+    {
+     "line": 2,
+     "text": "a -- b",
+     "what": "spaced double hyphen"
+    }
+   ],
+   "text": "def f(:\n    # a -- b\n"
+  }
+ ],
+ "checkProse": [
+  {
+   "from": "ProseTests.test_both_patterns_are_found",
+   "result": [
+    {
+     "line": 1,
+     "text": "one — two -- three",
+     "what": "em-dash"
+    },
+    {
+     "line": 1,
+     "text": "one — two -- three",
+     "what": "spaced double hyphen"
+    }
+   ],
+   "text": "one — two -- three"
+  },
+  {
+   "from": "ProseTests.test_inline_code_and_fences_are_ignored",
+   "result": [],
+   "text": "run `git checkout -- .` and `a — b`\n```sh\ngit diff -- x\n```\nafter"
+  },
+  {
+   "from": "ProseTests.test_line_numbers_and_original_text_are_reported",
+   "result": [
+    {
+     "line": 2,
+     "text": "see `x` -- here",
+     "what": "spaced double hyphen"
+    }
+   ],
+   "text": "fine\nsee `x` -- here"
+  },
+  {
+   "from": "ProseTests.test_rules_table_separators_and_joined_hyphens_are_ignored",
+   "result": [],
+   "text": "---\n| --- | --- |\nfoo--bar and --flag"
+  }
+ ],
+ "commentTargets": [
+  {
+   "command": "gh api repos/o/r/issues/5/comments -f body=x",
+   "from": "TargetParsingTests.test_api_post_to_the_comments_endpoint_is_found",
+   "result": [
+    {
+     "number": 5,
+     "repository": "o/r"
+    }
+   ]
+  },
+  {
+   "command": "gh api -X POST /repos/o/r/issues/5/comments --input body.json",
+   "from": "TargetParsingTests.test_api_post_to_the_comments_endpoint_is_found",
+   "result": [
+    {
+     "number": 5,
+     "repository": "o/r"
+    }
+   ]
+  },
+  {
+   "command": "gh api repos/{owner}/{repo}/issues/5/comments -f body=x",
+   "from": "TargetParsingTests.test_api_post_to_the_comments_endpoint_is_found",
+   "result": [
+    {
+     "number": 5
+    }
+   ]
+  },
+  {
+   "command": "cd x && FOO=1 gh issue comment 3 -b x",
+   "from": "TargetParsingTests.test_commands_after_keywords_assignments_and_separators_are_found",
+   "result": [
+    {
+     "number": 3
+    }
+   ]
+  },
+  {
+   "command": "for n in 1; do gh issue comment 9 -b x; done",
+   "from": "TargetParsingTests.test_commands_after_keywords_assignments_and_separators_are_found",
+   "result": [
+    {
+     "number": 9
+    }
+   ]
+  },
+  {
+   "command": "gh issue comment 5 --edit-last -b x",
+   "from": "TargetParsingTests.test_editing_the_last_comment_and_the_escape_are_allowed",
+   "result": []
+  },
+  {
+   "command": "ISSUE_COMMENT_OK=1 gh issue comment 5 -b x",
+   "from": "TargetParsingTests.test_editing_the_last_comment_and_the_escape_are_allowed",
+   "result": []
+  },
+  {
+   "command": "ISSUE_COMMENT_OK=0 gh issue comment 5 -b x",
+   "from": "TargetParsingTests.test_editing_the_last_comment_and_the_escape_are_allowed",
+   "result": [
+    {
+     "number": 5
+    }
+   ]
+  },
+  {
+   "command": "gh issue comment 12 --body hi",
+   "from": "TargetParsingTests.test_issue_comment_forms_are_found",
+   "result": [
+    {
+     "number": 12
+    }
+   ]
+  },
+  {
+   "command": "gh issue comment 12 -R o/r -b 'two words'",
+   "from": "TargetParsingTests.test_issue_comment_forms_are_found",
+   "result": [
+    {
+     "number": 12,
+     "repository": "o/r"
+    }
+   ]
+  },
+  {
+   "command": "gh issue comment --repo=o/r 12 -F body.md",
+   "from": "TargetParsingTests.test_issue_comment_forms_are_found",
+   "result": [
+    {
+     "number": 12,
+     "repository": "o/r"
+    }
+   ]
+  },
+  {
+   "command": "gh issue comment https://github.com/o/r/issues/7 -b x",
+   "from": "TargetParsingTests.test_issue_comment_forms_are_found",
+   "result": [
+    {
+     "number": 7,
+     "repository": "o/r"
+    }
+   ]
+  },
+  {
+   "command": "echo \"gh issue comment 5 -b x\"",
+   "from": "TargetParsingTests.test_quoted_text_and_heredoc_bodies_are_ignored",
+   "result": []
+  },
+  {
+   "command": "cat <<'EOF'\ngh issue comment 5 -b x\nEOF",
+   "from": "TargetParsingTests.test_quoted_text_and_heredoc_bodies_are_ignored",
+   "result": []
+  },
+  {
+   "command": "gh api repos/o/r/issues/5/comments",
+   "from": "TargetParsingTests.test_reads_and_other_endpoints_are_ignored",
+   "result": []
+  },
+  {
+   "command": "gh api repos/o/r/issues/5/comments --jq '.[].id'",
+   "from": "TargetParsingTests.test_reads_and_other_endpoints_are_ignored",
+   "result": []
+  },
+  {
+   "command": "gh api repos/o/r/issues/5 -X PATCH -f state=closed",
+   "from": "TargetParsingTests.test_reads_and_other_endpoints_are_ignored",
+   "result": []
+  },
+  {
+   "command": "gh issue view 5 --comments",
+   "from": "TargetParsingTests.test_reads_and_other_endpoints_are_ignored",
+   "result": []
+  }
+ ],
+ "leftBrowserOpen": [
+  {
+   "from": "LeftBrowserOpenTests.test_browser_used_and_never_closed_is_open",
+   "result": true,
+   "tools": [
+    "Bash",
+    "mcp__plugin_playwright_playwright__browser_navigate"
+   ]
+  },
+  {
+   "from": "LeftBrowserOpenTests.test_closed_after_the_last_use_is_not_open",
+   "result": false,
+   "tools": [
+    "mcp__plugin_playwright_playwright__browser_navigate",
+    "mcp__plugin_playwright_playwright__browser_close"
+   ]
+  },
+  {
+   "from": "LeftBrowserOpenTests.test_no_browser_tool_is_not_open",
+   "result": false,
+   "tools": [
+    "Bash",
+    "Read"
+   ]
+  },
+  {
+   "from": "LeftBrowserOpenTests.test_used_again_after_a_close_is_open",
+   "result": true,
+   "tools": [
+    "mcp__plugin_playwright_playwright__browser_navigate",
+    "mcp__plugin_playwright_playwright__browser_close",
+    "mcp__plugin_playwright_playwright__browser_navigate"
+   ]
+  }
+ ],
+ "publishedTexts": [
+  {
+   "command": "cat <<'EOF' | gh issue create --title t --body-file -\nwrong -- really\nEOF",
+   "files": {},
+   "from": "CommandTextTests.test_a_heredoc_piped_into_a_publishing_command_is_published_text",
+   "result": [
+    {
+     "source": "gh issue --title",
+     "text": "t"
+    },
+    {
+     "source": "heredoc",
+     "text": "wrong -- really"
+    }
+   ]
+  },
+  {
+   "command": "cat > body.md <<'EOF'\nwrong -- really\nEOF\ngh issue create --title t --body-file body.md",
+   "files": {},
+   "from": "CommandTextTests.test_a_heredoc_written_to_a_file_a_publishing_command_names_is_published_text",
+   "result": [
+    {
+     "source": "gh issue --title",
+     "text": "t"
+    },
+    {
+     "source": "heredoc",
+     "text": "wrong -- really"
+    }
+   ]
+  },
+  {
+   "command": "tee body.md <<'EOF'\nwrong -- really\nEOF\ngh issue create --body-file body.md",
+   "files": {},
+   "from": "CommandTextTests.test_a_heredoc_written_to_a_file_a_publishing_command_names_is_published_text",
+   "result": [
+    {
+     "source": "heredoc",
+     "text": "wrong -- really"
+    }
+   ]
+  },
+  {
+   "command": "cat > \"$DIR/body.md\" <<'EOF'\nwrong -- really\nEOF\ngh pr create --body-file \"$DIR/body.md\"",
+   "files": {},
+   "from": "CommandTextTests.test_a_heredoc_written_to_a_file_a_publishing_command_names_is_published_text",
+   "result": [
+    {
+     "source": "heredoc",
+     "text": "wrong -- really"
+    }
+   ]
+  },
+  {
+   "command": "cat > probe.sh <<'EOF'\nfor p in a; do set -- $p; done\nEOF\ngh api gists/abc -q .files",
+   "files": {},
+   "from": "CommandTextTests.test_a_script_heredoc_is_not_published_text_even_beside_a_gh_command",
+   "result": []
+  },
+  {
+   "command": "cat > probe.sh <<'EOF'\nfor p in a; do set -- $p; done\nEOF\ngh issue comment 1 --body-file other.md",
+   "files": {},
+   "from": "CommandTextTests.test_a_script_heredoc_is_not_published_text_even_beside_a_gh_command",
+   "result": []
+  },
+  {
+   "command": "ssh host 'bash -s' <<'EOF'\nkubectl exec x -- sh\nEOF\ngit commit -m \"x\"",
+   "files": {},
+   "from": "CommandTextTests.test_a_script_heredoc_is_not_published_text_even_beside_a_gh_command",
+   "result": [
+    {
+     "source": "git commit message",
+     "text": "x"
+    }
+   ]
+  },
+  {
+   "command": "git commit -m \"subject\" -m \"body\"",
+   "files": {},
+   "from": "CommandTextTests.test_commit_message_options",
+   "result": [
+    {
+     "source": "git commit message",
+     "text": "subject"
+    },
+    {
+     "source": "git commit message",
+     "text": "body"
+    }
+   ]
+  },
+  {
+   "command": "git commit -am 'x'",
+   "files": {},
+   "from": "CommandTextTests.test_commit_message_options",
+   "result": [
+    {
+     "source": "git commit message",
+     "text": "x"
+    }
+   ]
+  },
+  {
+   "command": "git -C repo commit --message=y",
+   "files": {},
+   "from": "CommandTextTests.test_commit_message_options",
+   "result": [
+    {
+     "source": "git commit message",
+     "text": "y"
+    }
+   ]
+  },
+  {
+   "command": "gh api repos/o/r/issues -f title=\"t\" -f state=open",
+   "files": {},
+   "from": "CommandTextTests.test_gh_api_fields",
+   "result": [
+    {
+     "source": "gh api field title",
+     "text": "t"
+    }
+   ]
+  },
+  {
+   "command": "gh pr create --title \"t\" --body-file body.md",
+   "files": {
+    "body.md": "from file"
+   },
+   "from": "CommandTextTests.test_gh_bodies_titles_and_files",
+   "result": [
+    {
+     "source": "gh pr --title",
+     "text": "t"
+    },
+    {
+     "source": "gh pr --body-file body.md",
+     "text": "from file"
+    }
+   ]
+  },
+  {
+   "command": "gh issue comment 5 -b \"hi\"",
+   "files": {},
+   "from": "CommandTextTests.test_gh_bodies_titles_and_files",
+   "result": [
+    {
+     "source": "gh issue -b",
+     "text": "hi"
+    }
+   ]
+  },
+  {
+   "command": "gh pr view 5 --json body",
+   "files": {},
+   "from": "CommandTextTests.test_gh_bodies_titles_and_files",
+   "result": []
+  },
+  {
+   "command": "git commit -F - <<'EOF'\nfeat: x -- y\nEOF",
+   "files": {},
+   "from": "CommandTextTests.test_heredoc_message_is_checked",
+   "result": [
+    {
+     "source": "heredoc",
+     "text": "feat: x -- y"
+    }
+   ]
+  },
+  {
+   "command": "git commit -m \"$(cat <<'EOF'\nfeat: x\n\nbody\nEOF\n)\"",
+   "files": {},
+   "from": "CommandTextTests.test_heredoc_message_is_checked",
+   "result": [
+    {
+     "source": "heredoc",
+     "text": "feat: x\n\nbody"
+    }
+   ]
+  },
+  {
+   "command": "cat > f.sh <<'EOF'\ngit diff -- x\nEOF",
+   "files": {},
+   "from": "CommandTextTests.test_heredocs_are_ignored_without_a_publishing_command",
+   "result": []
+  },
+  {
+   "command": "git add a.py\ngit commit -m \"x\"\necho -m -- y",
+   "files": {},
+   "from": "CommandTextTests.test_other_commands_on_other_lines_are_separate",
+   "result": [
+    {
+     "source": "git commit message",
+     "text": "x"
+    }
+   ]
+  },
+  {
+   "command": "cd repo && git commit -m \"x\" && git push -- origin",
+   "files": {},
+   "from": "CommandTextTests.test_other_commands_on_other_lines_are_separate",
+   "result": [
+    {
+     "source": "git commit message",
+     "text": "x"
+    }
+   ]
+  },
+  {
+   "command": "git commit -m \"subject\" -- a.py",
+   "files": {},
+   "from": "CommandTextTests.test_pathspec_separator_is_not_a_message",
+   "result": [
+    {
+     "source": "git commit message",
+     "text": "subject"
+    }
+   ]
+  },
+  {
+   "command": "git commit -m \"unterminated",
+   "files": {},
+   "from": "CommandTextTests.test_unparseable_commands_yield_nothing",
+   "result": []
+  }
+ ],
+ "rateLimited": [
+  {
+   "command": "gh api rate_limit -q x; gh pr ready 733 -R O/R",
+   "from": "RateLimitedGhTests.test_a_chained_command_is_judged_by_the_error_text_not_the_first_gh",
+   "output": "GraphQL: API rate limit already exceeded for user ID 1. (graphql)",
+   "result": {
+    "rest": false,
+    "subcommand": "api"
+   }
+  },
+  {
+   "command": "gh api repos/O/R/issues; gh pr view 1",
+   "from": "RateLimitedGhTests.test_a_chained_command_is_judged_by_the_error_text_not_the_first_gh",
+   "output": "gh: API rate limit exceeded for user (HTTP 403)",
+   "result": {
+    "rest": true,
+    "subcommand": "api"
+   }
+  },
+  {
+   "command": "gh api repos/O/R/issues",
+   "from": "RateLimitedGhTests.test_a_rest_call_over_its_budget_is_marked_rest",
+   "output": "API rate limit exceeded for user",
+   "result": {
+    "rest": true,
+    "subcommand": "api"
+   }
+  },
+  {
+   "command": "cd x && gh pr view 4",
+   "from": "RateLimitedGhTests.test_gh_after_a_separator_or_assignment_is_found",
+   "output": "GraphQL: API rate limit already exceeded for user ID 1. (graphql)",
+   "result": {
+    "rest": false,
+    "subcommand": "pr"
+   }
+  },
+  {
+   "command": "GH_TOKEN=x gh search issues foo",
+   "from": "RateLimitedGhTests.test_gh_after_a_separator_or_assignment_is_found",
+   "output": "GraphQL: API rate limit already exceeded for user ID 1. (graphql)",
+   "result": {
+    "rest": false,
+    "subcommand": "search"
+   }
+  },
+  {
+   "command": "gh api graphql -f query=x",
+   "from": "RateLimitedGhTests.test_gh_api_graphql_is_not_treated_as_rest",
+   "output": "GraphQL: API rate limit already exceeded for user ID 1. (graphql)",
+   "result": {
+    "rest": false,
+    "subcommand": "api"
+   }
+  },
+  {
+   "command": "gh pr view 4",
+   "from": "RateLimitedGhTests.test_other_gh_failures_and_non_gh_commands_are_ignored",
+   "output": "GraphQL: Could not resolve to a PullRequest",
+   "result": null
+  },
+  {
+   "command": "curl https://api.github.com/x",
+   "from": "RateLimitedGhTests.test_other_gh_failures_and_non_gh_commands_are_ignored",
+   "output": "GraphQL: API rate limit already exceeded for user ID 1. (graphql)",
+   "result": null
+  },
+  {
+   "command": "echo gh-issue rate limit",
+   "from": "RateLimitedGhTests.test_other_gh_failures_and_non_gh_commands_are_ignored",
+   "output": "GraphQL: API rate limit already exceeded for user ID 1. (graphql)",
+   "result": null
+  },
+  {
+   "command": "gh issue create -R O/R --title t",
+   "from": "RateLimitedGhTests.test_porcelain_command_over_the_graphql_budget_is_flagged",
+   "output": "GraphQL: API rate limit already exceeded for user ID 1. (graphql)",
+   "result": {
+    "rest": false,
+    "subcommand": "issue"
+   }
+  },
+  {
+   "command": "gh pr merge 3 --auto",
+   "from": "RateLimitedGhTests.test_secondary_rate_limit_is_flagged",
+   "output": "You have exceeded a secondary rate limit",
+   "result": {
+    "rest": false,
+    "subcommand": "pr"
+   }
+  }
+ ],
+ "references": [
+  {
+   "from": "AddedReferenceTests.test_a_private_repository_named_in_a_public_one_is_found",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": ""
+  },
+  {
+   "from": "AddedReferenceTests.test_a_private_repository_named_in_a_public_one_is_found",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "builds on https://github.com/me/secret"
+  },
+  {
+   "from": "AddedReferenceTests.test_a_public_or_unknown_reference_is_never_found",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": ""
+  },
+  {
+   "from": "AddedReferenceTests.test_a_public_or_unknown_reference_is_never_found",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "other/open",
+    "nobody/nothing",
+    "me/public"
+   ],
+   "text": "see other/open#1 and nobody/nothing#2 and me/public#3"
+  },
+  {
+   "from": "AddedReferenceTests.test_a_reference_the_text_already_had_is_not_held_against_an_edit",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "see me/secret#1"
+  },
+  {
+   "from": "AddedReferenceTests.test_a_reference_the_text_already_had_is_not_held_against_an_edit",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "see me/secret#1 and more"
+  },
+  {
+   "from": "AddedReferenceTests.test_a_reference_the_text_already_had_is_not_held_against_an_edit",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret",
+    "me/other-secret"
+   ],
+   "text": "see me/secret#1 and me/other-secret#2"
+  },
+  {
+   "from": "AddedReferenceTests.test_a_repository_naming_itself_is_not_a_leak",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": ""
+  },
+  {
+   "from": "AddedReferenceTests.test_a_repository_naming_itself_is_not_a_leak",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "see me/secret#1"
+  },
+  {
+   "from": "AddedReferenceTests.test_nothing_is_found_when_the_target_is_private_or_unknown",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": ""
+  },
+  {
+   "from": "AddedReferenceTests.test_nothing_is_found_when_the_target_is_private_or_unknown",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "see me/secret#1"
+  },
+  {
+   "from": "CommitMsgTests.test_a_message_naming_a_private_repository_is_rejected_in_a_public_one_only",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": ""
+  },
+  {
+   "from": "CommitMsgTests.test_a_message_naming_a_private_repository_is_rejected_in_a_public_one_only",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "port from me/secret#2"
+  },
+  {
+   "from": "CommitMsgTests.test_a_message_naming_a_private_repository_is_rejected_in_a_public_one_only",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "other/open"
+   ],
+   "text": "port from other/open#2"
+  },
+  {
+   "from": "HookTests.test_a_commit_in_a_public_repository_naming_a_private_one_is_denied",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": ""
+  },
+  {
+   "from": "HookTests.test_a_commit_in_a_public_repository_naming_a_private_one_is_denied",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "\ngit commit -m 'port from me/secret#2'"
+  },
+  {
+   "from": "HookTests.test_a_commit_in_a_public_repository_naming_a_private_one_is_denied",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "other/open"
+   ],
+   "text": "\ngit commit -m 'port from other/open#2'"
+  },
+  {
+   "from": "HookTests.test_a_file_outside_any_repository_or_in_a_private_one_is_allowed",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": ""
+  },
+  {
+   "from": "HookTests.test_a_file_outside_any_repository_or_in_a_private_one_is_allowed",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "me/secret#1"
+  },
+  {
+   "from": "HookTests.test_a_heredoc_body_is_scanned",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": ""
+  },
+  {
+   "from": "HookTests.test_a_heredoc_body_is_scanned",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret",
+    "me/public"
+   ],
+   "text": "\ngh pr create -R me/public --title t --body \"$(cat <<'EOF'\nsee https://github.com/me/secret/pull/9\nEOF\n)\""
+  },
+  {
+   "from": "HookTests.test_a_new_file_in_a_directory_that_does_not_exist_yet_is_judged_by_its_repository",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": ""
+  },
+  {
+   "from": "HookTests.test_a_new_file_in_a_directory_that_does_not_exist_yet_is_judged_by_its_repository",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "me/secret#1"
+  },
+  {
+   "from": "HookTests.test_a_write_that_adds_a_reference_to_a_public_repositorys_file_is_denied",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": ""
+  },
+  {
+   "from": "HookTests.test_a_write_that_adds_a_reference_to_a_public_repositorys_file_is_denied",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "built on https://github.com/me/secret"
+  },
+  {
+   "from": "HookTests.test_a_write_that_adds_a_reference_to_a_public_repositorys_file_is_denied",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": "x"
+  },
+  {
+   "from": "HookTests.test_a_write_that_adds_a_reference_to_a_public_repositorys_file_is_denied",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "see me/secret#1"
+  },
+  {
+   "from": "HookTests.test_an_edit_that_keeps_an_existing_reference_is_allowed",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "built on me/secret#1\n"
+  },
+  {
+   "from": "HookTests.test_an_edit_that_keeps_an_existing_reference_is_allowed",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "built on me/secret#1\nmore\n"
+  },
+  {
+   "from": "HookTests.test_an_edit_that_keeps_an_existing_reference_is_allowed",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "built on me/secret#1"
+  },
+  {
+   "from": "HookTests.test_an_edit_that_keeps_an_existing_reference_is_allowed",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "built on me/secret#1, more"
+  },
+  {
+   "from": "HookTests.test_an_issue_for_a_public_repository_that_names_a_private_one_is_denied",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": ""
+  },
+  {
+   "from": "HookTests.test_an_issue_for_a_public_repository_that_names_a_private_one_is_denied",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret",
+    "me/public"
+   ],
+   "text": "\ngh issue create -R me/public --title t --body 'builds on me/secret#2'"
+  },
+  {
+   "from": "HookTests.test_the_same_text_for_a_private_repository_is_allowed",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": ""
+  },
+  {
+   "from": "HookTests.test_the_same_text_for_a_private_repository_is_allowed",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret",
+    "me/other-secret"
+   ],
+   "text": "\ngh issue create -R me/other-secret --title t --body 'see me/secret#2'"
+  },
+  {
+   "from": "HookTests.test_the_same_text_for_a_private_repository_is_allowed",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "\ngit commit -m 'see me/secret#2'"
+  },
+  {
+   "from": "ReferenceTests.test_a_bare_slug_counts_only_for_the_users_own_owners",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "uses Me/secret and and/or and stranger/repo"
+  },
+  {
+   "from": "ReferenceTests.test_a_bare_slug_counts_only_for_the_users_own_owners",
+   "owners": [],
+   "result": [],
+   "text": "uses Me/secret"
+  },
+  {
+   "from": "ReferenceTests.test_a_git_suffix_is_dropped_and_each_repository_is_listed_once",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "github.com/me/secret.git and github.com/ME/SECRET and me/secret#1"
+  },
+  {
+   "from": "ReferenceTests.test_paths_and_trailing_punctuation_are_not_references",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [],
+   "text": "in /Users/me/Developer/Me/secret and ~/me/secret/x"
+  },
+  {
+   "from": "ReferenceTests.test_paths_and_trailing_punctuation_are_not_references",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret"
+   ],
+   "text": "the Me/secret. Then Me/secret, again"
+  },
+  {
+   "from": "ReferenceTests.test_urls_ssh_addresses_and_hash_forms_are_found",
+   "owners": [
+    "me",
+    "theorg"
+   ],
+   "result": [
+    "me/secret",
+    "other/thing",
+    "stranger/repo"
+   ],
+   "text": "see https://github.com/Me/Secret/issues/4, git@github.com:Other/Thing.git and stranger/repo#12."
+  }
+ ],
+ "repositoryChange": [
+  {
+   "command": "gh repo create o/r --private",
+   "from": "RepositoryChangedTests.test_a_failed_command_is_not_reported",
+   "output": "GraphQL: Name already exists on this account (createRepository)",
+   "result": null
+  },
+  {
+   "command": "gh api -X POST repos/o/r/transfer -f new_owner=x",
+   "from": "RepositoryChangedTests.test_a_failed_command_is_not_reported",
+   "output": "gh: Not Found (HTTP 404)",
+   "result": null
+  },
+  {
+   "command": "GH_TOKEN=x /opt/homebrew/bin/gh repo create o/r --private",
+   "from": "RepositoryChangedTests.test_a_leading_assignment_and_a_path_to_gh_are_read",
+   "output": "https://github.com/o/r",
+   "result": {
+    "repository": "o/r",
+    "what": "created"
+   }
+  },
+  {
+   "command": "gh api -X POST repos/example-user/old-name/transfer -f new_owner=example-org -f new_name=new-name",
+   "from": "RepositoryChangedTests.test_a_rest_transfer_names_the_repository_it_moved_to",
+   "output": "example-org/new-name private",
+   "result": {
+    "repository": "example-user/old-name",
+    "what": "transferred"
+   }
+  },
+  {
+   "command": "gh repo create example-org/x --public --description d",
+   "from": "RepositoryChangedTests.test_create_reads_the_slug_from_the_printed_url",
+   "output": "https://github.com/example-org/x\n",
+   "result": {
+    "repository": "example-org/x",
+    "what": "created"
+   }
+  },
+  {
+   "command": "gh repo fork a/b --clone=false",
+   "from": "RepositoryChangedTests.test_fork_and_rename_are_recognised",
+   "output": "https://github.com/me/b",
+   "result": {
+    "repository": "me/b",
+    "what": "forked"
+   }
+  },
+  {
+   "command": "cd x && gh repo rename new -R me/old --yes",
+   "from": "RepositoryChangedTests.test_fork_and_rename_are_recognised",
+   "output": "",
+   "result": {
+    "repository": "OWNER/REPO",
+    "what": "renamed"
+   }
+  },
+  {
+   "command": "gh repo view o/r --json name",
+   "from": "RepositoryChangedTests.test_other_gh_commands_are_ignored",
+   "output": "{}",
+   "result": null
+  },
+  {
+   "command": "gh repo edit o/r --description d",
+   "from": "RepositoryChangedTests.test_other_gh_commands_are_ignored",
+   "output": "https://github.com/o/r",
+   "result": null
+  },
+  {
+   "command": "echo gh repo create o/r",
+   "from": "RepositoryChangedTests.test_other_gh_commands_are_ignored",
+   "output": "",
+   "result": null
+  },
+  {
+   "command": "cat > note.md <<'EOF'\nrun `gh repo create o/r` first\nEOF",
+   "from": "RepositoryChangedTests.test_text_that_only_mentions_the_command_is_ignored",
+   "output": "",
+   "result": null
+  },
+  {
+   "command": "git commit -m 'document gh repo create and gh repo rename'",
+   "from": "RepositoryChangedTests.test_text_that_only_mentions_the_command_is_ignored",
+   "output": "",
+   "result": null
+  },
+  {
+   "command": "grep -n 'gh repo create' README.md",
+   "from": "RepositoryChangedTests.test_text_that_only_mentions_the_command_is_ignored",
+   "output": "",
+   "result": null
+  }
+ ],
+ "unanswered": [
+  {
+   "facts": {
+    "author": "me",
+    "commenters": [
+     {
+      "login": "them",
+      "type": "User"
+     }
+    ],
+    "currentUser": "me",
+    "number": 1,
+    "pullRequest": false,
+    "repository": "o/r"
+   },
+   "from": "DecisionTests.test_another_humans_comment_means_discussion",
+   "result": false
+  },
+  {
+   "facts": {
+    "author": "me",
+    "commenters": [],
+    "currentUser": "me",
+    "number": 1,
+    "pullRequest": false,
+    "repository": "o/r"
+   },
+   "from": "DecisionTests.test_own_issue_with_no_discussion_is_denied",
+   "result": true
+  },
+  {
+   "facts": {
+    "author": "me",
+    "commenters": [
+     {
+      "login": "me",
+      "type": "User"
+     }
+    ],
+    "currentUser": "me",
+    "number": 1,
+    "pullRequest": false,
+    "repository": "o/r"
+   },
+   "from": "DecisionTests.test_own_issue_with_no_discussion_is_denied",
+   "result": true
+  },
+  {
+   "facts": {
+    "author": "me",
+    "commenters": [
+     {
+      "login": "github-actions",
+      "type": "Bot"
+     }
+    ],
+    "currentUser": "me",
+    "number": 1,
+    "pullRequest": false,
+    "repository": "o/r"
+   },
+   "from": "DecisionTests.test_own_issue_with_no_discussion_is_denied",
+   "result": true
+  },
+  {
+   "facts": {
+    "author": "them",
+    "commenters": [],
+    "currentUser": "me",
+    "number": 1,
+    "pullRequest": false,
+    "repository": "o/r"
+   },
+   "from": "DecisionTests.test_someone_elses_issue_and_pull_requests_are_allowed",
+   "result": false
+  },
+  {
+   "facts": {
+    "author": "me",
+    "commenters": [],
+    "currentUser": "me",
+    "number": 1,
+    "pullRequest": true,
+    "repository": "o/r"
+   },
+   "from": "DecisionTests.test_someone_elses_issue_and_pull_requests_are_allowed",
+   "result": false
+  }
+ ]
+}

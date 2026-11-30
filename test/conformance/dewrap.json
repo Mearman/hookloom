@@ -138,6 +138,11 @@
    "from": "IndentedCodeBlockTests.test_python_docstring_keeps_an_indented_code_block_separate",
    "result": true,
    "text": "def f():"
+  },
+  {
+   "from": "DocstringPositionTests.test_opener_after_a_def_header_is_a_docstring",
+   "result": true,
+   "text": "def foo():"
   }
  ],
  "content_words": [
