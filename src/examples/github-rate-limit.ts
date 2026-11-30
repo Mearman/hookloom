@@ -11,11 +11,13 @@ const CHECK = "`gh api rate_limit -q '.resources|{core,graphql,search}'`";
 /** The first `gh` subcommand of a command line and whether it called the REST API, or `undefined` when this is not a `gh` rate-limit failure. */
 export function rateLimited(command: string, output: string): { readonly subcommand: string; readonly rest: boolean } | undefined {
   if (!RATE_LIMIT.test(output)) return undefined;
-  const call = commandWords(command).find((words) => words[0]?.split("/").at(-1) === "gh");
+  const calls = commandWords(command).filter((words) => words[0]?.split("/").at(-1) === "gh");
+  const [call] = calls;
+  const graphql = calls.some((words) => words[1] === "api" && words[2] === "graphql");
   const subcommand = call?.[1];
   if (subcommand === undefined) return undefined;
 
-  return { subcommand, rest: !GRAPHQL_REFUSAL.test(output) && subcommand === "api" && call?.[2] !== "graphql" };
+  return { subcommand, rest: !GRAPHQL_REFUSAL.test(output) && subcommand === "api" && !graphql };
 }
 
 export function advice(subcommand: string, rest: boolean): string {

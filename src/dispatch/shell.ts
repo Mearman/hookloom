@@ -1,6 +1,7 @@
 /**
  * Splits a shell command line into the simple commands a permission rule is compared with, as Claude Code describes at https://code.claude.com/docs/en/permissions#compound-commands.
  */
+import { z } from "zod";
 
 export interface SplitCommand {
   /** The text of every simple command, including those nested in subshells and substitutions, without leading assignments, control keywords or wrapper programs. */
@@ -103,7 +104,11 @@ class Scanner {
         endCommand();
         this.position += 1;
         for (const delimiter of heredocs.splice(0)) this.skipHeredoc(delimiter);
-      } else if (character === "<" && next === "<" && this.source[this.position + 2] !== "<") {
+      } else if (this.source.startsWith("<<<", this.position)) {
+        /* A here-string: the word after it is ordinary, and no body follows. */
+        wordStart ??= this.position;
+        this.position += "<<<".length;
+      } else if (character === "<" && next === "<") {
         endWord();
         heredocs.push(this.heredocDelimiter());
       } else if ((character === "&" && next === ">") || ((character === ">" || character === "<") && next === "&")) {
@@ -118,6 +123,8 @@ class Scanner {
         endCommand();
         this.position += 1;
         this.scan(")");
+        /* The subshell is the command an `&&` or `||` before it was waiting for. */
+        pendingOperator = false;
       } else if (character === ")") {
         /* A case pattern closes with a parenthesis that opened nothing. */
         endCommand();
@@ -136,6 +143,7 @@ class Scanner {
     if (character === "\\") this.position += 2;
     else if (character === "'") this.skipTo("'");
     else if (character === '"') this.doubleQuoted();
+    else if (character === "$" && this.source[this.position + 1] === "'") this.ansiQuoted();
     else if (!this.expansion()) this.position += 1;
   }
 
@@ -152,6 +160,7 @@ class Scanner {
     }
     if (character !== "$" || next === undefined) return false;
     if (next === "(") {
+      if (this.arithmetic()) return true;
       this.expands = true;
       this.position += 2;
       this.scan(")");
@@ -163,10 +172,47 @@ class Scanner {
     return false;
   }
 
+  /* Consumes `$(( ... ))`, where `<<` shifts bits and opens no here-document. Anything not closing with `))` is a substitution holding a subshell and is left to be read as one. */
+  private arithmetic(): boolean {
+    if (!this.source.startsWith("$((", this.position)) return false;
+    const start = this.position;
+    const found = this.commands.length;
+    this.position += "$((".length;
+    let depth = 0;
+    while (this.position < this.source.length) {
+      const character = this.source[this.position];
+      if (character === "(") depth += 1;
+      else if (character === ")" && depth > 0) depth -= 1;
+      else if (character === ")") break;
+      if (!this.expansion()) this.position += 1;
+    }
+    if (this.source.startsWith("))", this.position)) {
+      this.position += "))".length;
+      this.expands = true;
+
+      return true;
+    }
+    this.position = start;
+    for (const list of [this.commands, this.words, this.prefixes]) list.length = found;
+
+    return false;
+  }
+
   private skipTo(quote: string): void {
     const end = this.source.indexOf(quote, this.position + 1);
     if (end === -1) throw new Unsplittable();
     this.position = end + 1;
+  }
+
+  /* Inside `$'...'` a backslash escapes the next character, so an escaped quote does not close the word. */
+  private ansiQuoted(): void {
+    this.position += "$'".length;
+    while (this.position < this.source.length) {
+      const character = this.source[this.position];
+      this.position += character === "\\" ? 2 : 1;
+      if (character === "'") return;
+    }
+    throw new Unsplittable();
   }
 
   private doubleQuoted(): void {
@@ -226,9 +272,28 @@ class Scanner {
   }
 }
 
+/* The escapes of `$'...'` that name another character; any other escaped character that needs escaping stands for itself. */
+const ANSI_ESCAPES: ReadonlyMap<string, string> = new Map([
+  ["n", "\n"],
+  ["t", "\t"],
+  ["r", "\r"],
+  ["'", "'"],
+  ['"', '"'],
+  ["\\", "\\"],
+]);
+
+function ansiText(body: string): string {
+  return body.replaceAll(/\\(.)/gsu, (sequence, character: string) => ANSI_ESCAPES.get(character) ?? sequence);
+}
+
 /* A word as the program receives it: quotes removed and escapes applied. Expansions are left as written. */
 function unquoted(word: string): string {
-  return word.replaceAll(/'([^']*)'|"((?:\\.|[^"\\])*)"|\\(.)/gsu, (_match, single: string | undefined, double: string | undefined, escaped: string | undefined) => single ?? double?.replaceAll(/\\([$`"\\\n])/gu, "$1") ?? escaped ?? "");
+  return word.replaceAll(/\$'(?<ansi>(?:\\.|[^'\\])*)'|'(?<single>[^']*)'|"(?<double>(?:\\.|[^"\\])*)"|\\(?<escaped>.)/gsu, (...found) => {
+    const { ansi, single, double, escaped } = z.object({ ansi: z.string().optional(), single: z.string().optional(), double: z.string().optional(), escaped: z.string().optional() }).parse(found.at(-1));
+    if (ansi !== undefined) return ansiText(ansi);
+
+    return single ?? double?.replaceAll(/\\([$`"\\\n])/gu, "$1") ?? escaped ?? "";
+  });
 }
 
 /** The simple commands of a command line, or `undefined` when it cannot be split. */

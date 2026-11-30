@@ -17,8 +17,20 @@ describe("splitting a command line", () => {
     ["ls > out.txt 2>&1", ["ls > out.txt 2>&1"]],
     ["ls # rm -rf /", ["ls"]],
     ["cat <<'END' > f\nrm -rf ' (\nEND\nls", ["cat <<'END' > f", "ls"]],
+    ["a && (b) || (c && d); e", ["a", "b", "c", "d", "e"]],
+    ["a ||\n  (b)", ["a", "b"]],
+    ["echo $'it\\'s; here'; ls", ["echo $'it\\'s; here'", "ls"]],
+    ['wc -c <<<"a b"; ls', ['wc -c <<<"a b"', "ls"]],
+    ['echo "$(jq . <<<"$x")"; ls', ['jq . <<<"$x"', 'echo "$(jq . <<<"$x")"', "ls"]],
+    ["echo $((1<<2))\nls", ["echo $((1<<2))", "ls"]],
+    ["echo $(( (2 + 3) * $(nproc) )); ls", ["nproc", "echo $(( (2 + 3) * $(nproc) ))", "ls"]],
+    ["echo $((cd /tmp) && ls)", ["cd /tmp", "ls", "echo $((cd /tmp) && ls)"]],
   ])("splits %j", (command, commands) => {
     expect(splitCommand(command)?.commands).toEqual(commands);
+  });
+
+  it("reads an ANSI-quoted word as the program receives it", () => {
+    expect(splitCommand("echo $'it\\'s'")?.words).toEqual([["echo", "it's"]]);
   });
 
   it("finds the commands inside substitutions", () => {
@@ -33,7 +45,7 @@ describe("splitting a command line", () => {
     expect(splitCommand("echo '$HOME $(date)'")?.expands).toBe(false);
   });
 
-  it.each(["echo 'open", 'echo "open', "echo $(open", "npm test &&", "a || ", "(a"])("cannot split %j", (command) => {
+  it.each(["echo 'open", 'echo "open', "echo $(open", "npm test &&", "a || ", "(a", "(a) &&", "echo $'open"])("cannot split %j", (command) => {
     expect(splitCommand(command)).toBeUndefined();
   });
 });

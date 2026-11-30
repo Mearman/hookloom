@@ -118,7 +118,7 @@ describe("reading commands", () => {
     expect(targets("gh api -X PATCH /repos/me/public/issues/3 -f body=b", box.root)).toEqual(["me/public"]);
   });
 
-  it.each(["gh api repos/me/public/issues", "gh issue view 3 -R me/public", "gh api graphql -f query=x", 'echo "gh issue create -R me/public"'])("does not count %j", (command) => {
+  it.each(["gh api repos/me/public/issues", "gh issue view 3 -R me/public", "gh api graphql -f query=x", "gh api -X PATCH repos/$R/issues/3 -f body=b", 'echo "gh issue create -R me/public"'])("does not count %j", (command) => {
     expect(targets(command, setup().box.root)).toEqual([]);
   });
 
@@ -158,6 +158,11 @@ describe("the guard", () => {
     const answer = bash("gh issue create -R me/public --title t --body 'builds on me/secret#2'", privateRepository);
     expect(denied(answer)).toBe(true);
     expect(JSON.stringify(answer)).toContain("PRIVATE_REF_OK=1");
+  });
+
+  it("allows a reference the command opts out for", () => {
+    const { bash, publicRepository } = guarded();
+    expect(denied(bash("PRIVATE_REF_OK=1 git commit -m 'port from me/secret#2'", publicRepository))).toBe(false);
   });
 
   it("scans a heredoc body", () => {

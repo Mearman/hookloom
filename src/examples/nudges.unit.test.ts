@@ -14,6 +14,7 @@ describe("the GitHub rate-limit nudge", () => {
     ["GH_TOKEN=x gh search issues foo", GRAPHQL_LIMIT, { subcommand: "search", rest: false }],
     ["gh api repos/O/R/issues", "API rate limit exceeded for user", { subcommand: "api", rest: true }],
     ["gh api graphql -f query=x", GRAPHQL_LIMIT, { subcommand: "api", rest: false }],
+    ["gh api rate_limit; gh api graphql -f query=x", "API rate limit exceeded", { subcommand: "api", rest: false }],
     ["gh pr merge 3 --auto", "You have exceeded a secondary rate limit", { subcommand: "pr", rest: false }],
   ])("reads %j", (command, output, expected) => {
     expect(rateLimited(command, output)).toEqual(expected);
@@ -66,6 +67,10 @@ describe("the blocked-fetch nudge", () => {
     expect(said(await blockedFetch({ tool_name: "WebFetch", tool_response: refusal }, "claude"))).toContain("PostToolUse");
     expect(await blockedFetch({ tool_name: "WebFetch", tool_response: "fine" }, "claude")).toBeUndefined();
   });
+
+  it("is silent when nothing was blocked", async () => {
+    expect(await blockedFetch({ tool_name: "WebFetch", tool_input: {}, tool_response: "fine" }, "claude")).toBeUndefined();
+  });
 });
 
 describe("the repository metadata nudge", () => {
@@ -96,5 +101,9 @@ describe("the repository metadata nudge", () => {
     const answer = said(await metadata({ tool_name: "Bash", tool_input: { command: "gh repo create o/x" }, tool_response: "https://github.com/o/x" }, "claude"));
     expect(answer).toContain("gh repo edit o/x --description");
     expect(answer).toContain("repositoryTopics");
+  });
+
+  it("is silent for an unrelated command", async () => {
+    expect(await metadata({ tool_name: "Bash", tool_input: { command: "ls" }, tool_response: "" }, "claude")).toBeUndefined();
   });
 });

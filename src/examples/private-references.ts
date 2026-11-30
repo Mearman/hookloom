@@ -22,7 +22,8 @@ const WRITING: ReadonlySet<string> = new Set(["issue create", "issue edit", "iss
 const API_VALUE_FLAGS: ReadonlySet<string> = new Set(["-X", "--method", "-H", "--header", "-f", "--raw-field", "-F", "--field", "--input", "-q", "--jq", "-t", "--template", "--hostname", "--cache", "-p", "--preview"]);
 const API_BODY_FLAGS: ReadonlySet<string> = new Set(["-f", "--raw-field", "-F", "--field", "--input"]);
 const BODY_FILE_FLAGS: ReadonlySet<string> = new Set(["-F", "--body-file", "--file"]);
-const ENDPOINT = /^\/?repos\/([^/{}]+)\/([^/{}]+)(?:\/|$)/u;
+/* A placeholder or a shell variable names no repository that can be looked up. */
+const ENDPOINT = /^\/?repos\/([^/{}$]+)\/([^/{}$]+)(?:\/|$)/u;
 
 /** Runs `gh` and returns its output, or `undefined` when it fails. */
 export type Gh = (args: readonly string[]) => string | undefined;
