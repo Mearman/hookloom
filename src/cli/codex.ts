@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
 import { z } from "zod";
 import type { Environment } from "../paths.ts";
+import { followInterrupts, stopTree } from "../process-tree.ts";
 
 const RESPONSE_TIMEOUT_MILLISECONDS = 60_000;
 
@@ -28,7 +29,8 @@ const INITIALISE_ID = 1;
  * @throws when the server exits, refuses a request or does not answer.
  */
 export async function withAppServer<T>(program: Program, cwd: string, env: Environment, use: (request: Request) => Promise<T>): Promise<T> {
-  const server = spawn(program.command, [...program.args, "app-server"], { cwd, env, stdio: ["pipe", "pipe", "ignore"], shell: process.platform === "win32" && /\.(?:cmd|bat)$/iu.test(program.command) });
+  const server = spawn(program.command, [...program.args, "app-server"], { cwd, env, stdio: ["pipe", "pipe", "ignore"], shell: process.platform === "win32" && /\.(?:cmd|bat)$/iu.test(program.command), detached: process.platform !== "win32" });
+  const release = followInterrupts(server);
   const lines = createInterface({ input: server.stdout });
   const waiting = new Map<number, { resolve: (value: unknown) => void; reject: (error: Error) => void }>();
   const failAll = (error: Error): void => {
@@ -77,7 +79,9 @@ export async function withAppServer<T>(program: Program, cwd: string, env: Envir
     });
   } finally {
     server.removeAllListeners("exit");
-    server.kill();
+    release();
+    /* The program may be a launcher that starts the server as a process of its own. */
+    if (server.pid !== undefined) stopTree(server.pid);
     lines.close();
   }
 }
