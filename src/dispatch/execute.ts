@@ -3,6 +3,7 @@
  */
 import { spawn } from "node:child_process";
 import type { Harness } from "../events.ts";
+import { stopTree } from "../process-tree.ts";
 import type { Handler } from "../registry/schema.ts";
 import { type Invocation, invocation } from "./command-line.ts";
 import { type Result, silent } from "./result.ts";
@@ -26,21 +27,6 @@ const NOT_STARTED_CODE = 127;
 
 function environment(execution: Execution): NodeJS.ProcessEnv {
   return { ...process.env, ...execution.env };
-}
-
-/* A hook may start further processes, so the whole group is stopped. */
-function stop(pid: number, windows: boolean): void {
-  if (windows) {
-    spawn("taskkill", ["/pid", String(pid), "/T", "/F"], { stdio: "ignore" });
-
-    return;
-  }
-  try {
-    process.kill(-pid, "SIGKILL");
-  } catch (error) {
-    /* The group ended between the timer firing and the signal. */
-    if (!(error instanceof Error && "code" in error && error.code === "ESRCH")) throw error;
-  }
 }
 
 async function runInBackground(command: Invocation, execution: Execution): Promise<Result> {
@@ -70,7 +56,8 @@ async function runToCompletion(command: Invocation, execution: Execution, descri
     let timedOut = false;
     const timer = setTimeout(() => {
       timedOut = true;
-      if (child.pid !== undefined) stop(child.pid, windows);
+      /* A hook may start further processes, so the whole tree is stopped. */
+      if (child.pid !== undefined) stopTree(child.pid);
     }, execution.timeoutSeconds * MILLISECONDS_PER_SECOND);
     const finish = (result: Result): void => {
       clearTimeout(timer);
