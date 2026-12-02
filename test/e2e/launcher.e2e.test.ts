@@ -87,7 +87,7 @@ describe.runIf(windows)("on Windows", () => {
     writeFileSync(join(someone.home, ".config", "hookloom", "node"), `${node}\n`);
     /* The registry hook names Node outright, as it must wherever Node is not on the PATH. */
     const script = join(someone.home, "block.mjs").replaceAll("\\", "/");
-    writeFileSync(join(someone.home, "AppData", "Roaming", "hookloom", "registry.json"), JSON.stringify({ UserPromptSubmit: [{ harnesses: ["claude"], shell: "bash", command: `"${node}" "${script}"` }] }));
+    writeFileSync(join(someone.home, "AppData", "Roaming", "hookloom", "registry.json"), JSON.stringify({ UserPromptSubmit: [{ harnesses: ["claude"], hooks: [{ type: "command", shell: "bash", command: `"${node}" "${script}"` }] }] }));
     const path = ["C:\\Program Files\\Git\\bin", "C:\\Program Files\\Git\\usr\\bin", "C:\\Windows\\System32"].join(";");
     const plugin = repository.replaceAll("\\", "/");
     const finished = await run("C:\\Program Files\\Git\\bin\\bash.exe", ["-c", entry("hooks.json", "command")], { env: { ...someone.env, PATH: path, CLAUDE_PLUGIN_ROOT: plugin }, cwd: someone.work, input });
