@@ -80,6 +80,21 @@ describe.runIf(windows)("on Windows", () => {
     expect(finished.output).toContain("blocked by the test hook");
   });
 
+  it("Git Bash starts the recorded Node when Node is not on the PATH", async () => {
+    const someone = user(root, "windows-bash-node-off-path", "http://127.0.0.1:9");
+    const node = process.execPath.replaceAll("\\", "/");
+    mkdirSync(join(someone.home, ".config", "hookloom"), { recursive: true });
+    writeFileSync(join(someone.home, ".config", "hookloom", "node"), `${node}\n`);
+    /* The registry hook names Node outright, as it must wherever Node is not on the PATH. */
+    const script = join(someone.home, "block.mjs").replaceAll("\\", "/");
+    writeFileSync(join(someone.home, "AppData", "Roaming", "hookloom", "registry.json"), JSON.stringify({ UserPromptSubmit: [{ harnesses: ["claude"], shell: "bash", command: `"${node}" "${script}"` }] }));
+    const path = ["C:\\Program Files\\Git\\bin", "C:\\Program Files\\Git\\usr\\bin", "C:\\Windows\\System32"].join(";");
+    const plugin = repository.replaceAll("\\", "/");
+    const finished = await run("C:\\Program Files\\Git\\bin\\bash.exe", ["-c", entry("hooks.json", "command")], { env: { ...someone.env, PATH: path, CLAUDE_PLUGIN_ROOT: plugin }, cwd: someone.work, input });
+    expect(finished.code, finished.output).toBe(2);
+    expect(finished.output).toContain("blocked by the test hook");
+  });
+
   /* Codex substitutes the plugin root into the command and runs it with the session's shell. */
   it.each([
     ["powershell.exe", ["-NoProfile", "-Command"]],
