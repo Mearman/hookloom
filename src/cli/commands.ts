@@ -12,7 +12,7 @@ import { type Environment, configurationDirectory, registryPath } from "../paths
 import { checkRegistry } from "../registry/check.ts";
 import { parseRegistry } from "../registry/schema.ts";
 import { listHooks } from "./codex.ts";
-import { PLUGIN_ID, installCommands, installedPlugin, nativeHookFiles } from "./harnesses.ts";
+import { PLUGIN_ID, installCommands, installedPlugin, nativeHookFiles, prepareAntigravitySource, programName } from "./harnesses.ts";
 import { inOrder } from "./in-order.ts";
 import { findProgram, runProgram } from "./programs.ts";
 import { roundTrip } from "./round-trip.ts";
@@ -29,12 +29,12 @@ const EXAMPLES_SHOWN = 3;
 const APPROVAL_STEPS = "Approve the hooks in Codex before they run: start codex, enter /hooks and trust the hookloom entries. Codex asks again after each plugin update.";
 
 function present(env: Environment): readonly Harness[] {
-  return harnesses.filter((harness) => findProgram(harness, env) !== undefined);
+  return harnesses.filter((harness) => findProgram(programName(harness), env) !== undefined);
 }
 
 function chosen(io: Io, requested: readonly Harness[]): readonly Harness[] {
   const selected = requested.length > 0 ? requested : present(io.env);
-  if (selected.length === 0) throw new Error("neither claude nor codex is on the PATH");
+  if (selected.length === 0) throw new Error("neither claude, codex nor agy is on the PATH");
 
   return selected;
 }
@@ -45,13 +45,19 @@ function recordedNode(env: Environment): string {
 }
 
 async function install(io: Io, harness: Harness, source: string): Promise<void> {
-  const program = findProgram(harness, io.env);
-  if (program === undefined) throw new Error(`${harness} is not on the PATH`);
+  const binary = programName(harness);
+  const program = findProgram(binary, io.env);
+  if (program === undefined) throw new Error(`${binary} is not on the PATH`);
+  const prepared = harness === "antigravity" ? prepareAntigravitySource(source) : { target: source };
   /* Each command depends on the one before it. */
-  await inOrder(installCommands(harness, source), async (args) => {
-    const finished = await runProgram(program, args, io.env);
-    if (finished.code !== 0) throw new Error(`${harness} ${args.join(" ")} failed: ${(finished.stderr || finished.stdout).trim()}`);
-  });
+  try {
+    await inOrder(installCommands(harness, prepared.target), async (args) => {
+      const finished = await runProgram(program, args, io.env);
+      if (finished.code !== 0) throw new Error(`${binary} ${args.join(" ")} failed: ${(finished.stderr || finished.stdout).trim()}`);
+    });
+  } finally {
+    prepared.cleanup?.();
+  }
   io.say(`${harness}: installed ${PLUGIN_ID} from ${source}`);
 }
 
@@ -72,6 +78,7 @@ export async function setup(io: Io, options: { readonly harnesses: readonly Harn
   }
   if (selected.includes("claude")) io.say("Restart open Claude Code sessions, or run /reload-plugins in each.");
   if (selected.includes("codex")) io.say(`${APPROVAL_STEPS} Then restart open Codex sessions.`);
+  if (selected.includes("antigravity")) io.say("Restart open Antigravity sessions to load the updated plugin.");
 
   return 0;
 }

@@ -1,12 +1,12 @@
 # hookloom
 
-One hook registry for Claude Code and Codex.
+One hook registry for Claude Code, Codex and Antigravity.
 
-It is for people who keep their own hooks and use either harness, or both, on one machine or several. Both harnesses install hookloom as a plugin. The plugin registers a single dispatcher on their lifecycle events, and the dispatcher runs whatever your registry lists for the event, so a hook is written once and applies to both.
+It is for people who keep their own hooks and use any of these harnesses on one machine or several. Each harness installs hookloom as a plugin. The plugin registers a single dispatcher on its lifecycle events, and the dispatcher runs whatever your registry lists for the event, so a hook is written once and applies across harnesses.
 
 ## Requirements
 
-Node 22 or later with npm, and Claude Code, Codex or both.
+Node 22 or later with npm, and Claude Code, Codex, Antigravity (`agy`) or any combination.
 
 ## Install
 
@@ -18,8 +18,9 @@ npx hookloom setup
 
 - In Claude Code, restart open sessions or run `/reload-plugins`.
 - In Codex, start `codex`, enter `/hooks` and trust the hookloom entries. Codex skips them until you do.
+- In Antigravity, restart open sessions to load the plugin.
 
-Each machine needs its own `setup`. `--harness claude` or `--harness codex` limits a command to one harness, and `--source` installs from another marketplace, such as a local checkout or a fork.
+Each machine needs its own `setup`. `--harness claude`, `--harness codex` or `--harness antigravity` limits a command to one harness, and `--source` installs from another marketplace or local plugin directory.
 
 To install by hand instead:
 
@@ -49,7 +50,7 @@ The registry is `hookloom/registry.json` in your configuration directory (`~/.co
 }
 ```
 
-Events, matchers, handler fields, exit codes and output are the harness's own: see the [Claude Code hooks reference](https://code.claude.com/docs/en/hooks) and the [Codex hooks reference](https://learn.chatgpt.com/docs/hooks). Command handlers work in both; HTTP handlers and `if`, `args`, `shell`, `onFailure` and `asyncRewake` are Claude Code only; `commandWindows` and `additionalContextLimit` are Codex only. A group may set `env`, and so may the whole file under `config.env`.
+Events, matchers, handler fields, exit codes and output are the harness's own: see the [Claude Code hooks reference](https://code.claude.com/docs/en/hooks), the [Codex hooks reference](https://learn.chatgpt.com/docs/hooks) and Antigravity's `hooks.md` guide (`agy-customizations`). Command handlers work in all three; HTTP handlers and `if`, `args`, `shell`, `onFailure` and `asyncRewake` are Claude Code only; `commandWindows` and `additionalContextLimit` are Codex only; Antigravity supports synchronous command handlers only (`SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation` and `Stop`) and requires strict camelCase protojson output with exit status `0`. A group may set `env`, and so may the whole file under `config.env`.
 
 hookloom adds three handler fields:
 
@@ -61,7 +62,7 @@ hookloom adds three handler fields:
 
 It also drops a Stop block that repeats the previous one when no tool has run since.
 
-`npx hookloom validate` checks a registry against both harnesses.
+`npx hookloom validate` checks a registry against all harnesses.
 
 ## Moving your existing hooks
 
@@ -69,7 +70,7 @@ It also drops a Stop block that repeats the previous one when no tool has run si
 npx hookloom import
 ```
 
-reports which of your own hooks (Claude Code's user `settings.json` and Codex's `hooks.json`) can move into the registry, and why any must stay. Nothing changes until you add `--apply` with the acknowledgements it asks for:
+reports which of your own hooks (Claude Code's user `settings.json`, Codex's `hooks.json` and Antigravity's `~/.gemini/config/hooks.json`) can move into the registry, and why any must stay. Nothing changes until you add `--apply` with the acknowledgements it asks for:
 
 - `--acknowledge-restart`: reload Claude Code sessions and close Codex sessions first. A Claude Code session that has not reloaded loses the moved hooks, and an open Codex session runs them twice.
 - `--acknowledge-codex-review`: Codex reviews the dispatcher once, not each hook, so later registry edits run without review.
@@ -106,7 +107,7 @@ reports installation, Codex approval, the registry and the recorded Node, and ru
 
 ## Updating
 
-Run `claude plugin update hookloom@hookloom`, or `codex plugin add hookloom@hookloom` again. Codex asks you to approve the hooks again after an update, because the plugin's contents changed. Codex honours npm's release-age setting when it fetches the package; Claude Code does not.
+Run `claude plugin update hookloom@hookloom`, `codex plugin add hookloom@hookloom`, or `npx hookloom setup --harness antigravity`. Codex asks you to approve the hooks again after an update, because the plugin's contents changed. Codex honours npm's release-age setting when it fetches the package; Claude Code does not.
 
 ## How it differs from native hooks
 

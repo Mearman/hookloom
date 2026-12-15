@@ -16,10 +16,27 @@ describe("running command handlers", () => {
   it.each(harnesses)("gives %s handlers the input and the environment, the handler's value winning, literally", async (harness) => {
     const box = sandbox();
     const value = "spaces '$HOME' $(false); backtick `false`";
-    const command = box.command('process.stdout.write(`${process.env.VALUE}|${process.env.SHARED}|${process.env.GROUP}|${read()}`);');
-    box.write({ env: { VALUE: "shared", SHARED: "s" }, Stop: [group({ command, env: { VALUE: value } }, { env: { VALUE: "group", GROUP: "g" } })] });
-    const input = { hook_event_name: "Stop" };
-    expect((await box.send(harness, input)).stdout).toBe(`${value}|s|g|${JSON.stringify(input)}\n`);
+    const body =
+      harness === "antigravity"
+        ? 'process.stdout.write(JSON.stringify({ decision: "continue", reason: `${process.env.VALUE}|${process.env.SHARED}|${process.env.GROUP}|${read()}` }));'
+        : 'process.stdout.write(`${process.env.VALUE}|${process.env.SHARED}|${process.env.GROUP}|${read()}`);';
+    const command = box.command(body);
+    box.write({ env: { VALUE: "shared", SHARED: "s" }, Stop: [{ harnesses: [harness], env: { VALUE: "group", GROUP: "g" }, hooks: [{ type: "command", command, env: { VALUE: value } }] }] });
+    const input = harness === "antigravity" ? { hookEventName: "Stop" } : { hook_event_name: "Stop" };
+    const response = await box.send(harness, input);
+    const actual = harness === "antigravity" ? (JSON.parse(response.stdout) as { reason: string }).reason : response.stdout.trimEnd();
+    expect(actual).toBe(`${value}|s|g|${JSON.stringify(input)}`);
+  });
+
+  it("dispatches Antigravity PreToolUse payloads and returns strict protojson", async () => {
+    const box = sandbox();
+    const command = box.command('const payload = JSON.parse(read()); process.stdout.write(JSON.stringify({ decision: "deny", reason: `blocked ${payload.toolCall.args.CommandLine}` }));');
+    box.write({ PreToolUse: [{ harnesses: ["antigravity"], matcher: "run_command", hooks: [{ type: "command", command, when: { field: "CommandLine", pattern: "\\brm\\b" } }] }] });
+    const denied = await box.send("antigravity", { hookEventName: "PreToolUse", conversationId: "c1", toolCall: { id: "t1", name: "run_command", args: { CommandLine: "rm -rf /tmp/x" } } });
+    expect(denied.code).toBe(0);
+    expect(JSON.parse(denied.stdout)).toEqual({ decision: "deny", reason: "blocked rm -rf /tmp/x" });
+    const allowed = await box.send("antigravity", { hookEventName: "PreToolUse", conversationId: "c1", toolCall: { id: "t2", name: "run_command", args: { CommandLine: "ls -la" } } });
+    expect(allowed).toEqual({ code: 0, stdout: "", stderr: "" });
   });
 
   it("runs a program with arguments and no shell", async () => {

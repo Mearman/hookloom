@@ -59,5 +59,22 @@ describe("planning an import", () => {
 
   it("refuses a hooks object it cannot read", () => {
     expect(() => planImport("claude", { Stop: "x" })).toThrow(TypeError);
+    expect(() => planImport("antigravity", { reminder: { PreInvocation: "x" } })).toThrow(TypeError);
+  });
+
+  it("plans Antigravity named hooks, defaulting omitted type and keeping disabled specs", () => {
+    const plan = planImport("antigravity", {
+      lint: { PostToolUse: [{ matcher: "run_command", hooks: [{ command: "./lint.sh", timeout: 10 }] }] },
+      reminder: { enabled: true, PreInvocation: [{ command: "./remind.sh" }] },
+      gate: { enabled: false, PreToolUse: [{ matcher: "*", hooks: [{ command: "./gate.sh" }] }] },
+    });
+    expect(plan.moved).toEqual([
+      { event: "PostToolUse", group: { harnesses: ["antigravity"], matcher: "run_command", hooks: [{ type: "command", command: "./lint.sh", timeout: 10 }] } },
+      { event: "PreInvocation", group: { harnesses: ["antigravity"], hooks: [{ type: "command", command: "./remind.sh" }] } },
+    ]);
+    expect(plan.remaining).toEqual({
+      gate: { enabled: false, PreToolUse: [{ matcher: "*", hooks: [{ command: "./gate.sh" }] }] },
+    });
+    expect(plan.staying.map((item) => item.reason)).toEqual(["the hook is disabled"]);
   });
 });

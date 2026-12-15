@@ -7,12 +7,12 @@ import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { isRecord } from "../dispatch/payload.ts";
-import { harnesses } from "../events.ts";
+import { type Harness, harnesses } from "../events.ts";
 import { atomicWrite } from "../files.ts";
 import { checkRegistry } from "../registry/check.ts";
 import { parseRegistry } from "../registry/schema.ts";
 import { withLock } from "../lock.ts";
-import { type Plan, planImport } from "./plan.ts";
+import { ANTIGRAVITY_GROUP_EVENTS, type Plan, planImport } from "./plan.ts";
 
 export interface Locations {
   /** The directory holding the lock and the backups. */
@@ -64,9 +64,11 @@ function serialise(value: unknown): string {
   return `${JSON.stringify(value, null, 2)}\n`;
 }
 
-function nativeHooks(path: string, content: string | null): Record<string, unknown> {
+function nativeHooks(harness: Harness, path: string, content: string | null): Record<string, unknown> {
   if (content === null) return {};
-  const hooks = document(path, content)["hooks"] ?? {};
+  const parsed = document(path, content);
+  if (harness === "antigravity") return parsed;
+  const hooks = parsed["hooks"] ?? {};
   if (!isRecord(hooks)) throw new TypeError(`${path}: hooks is not an object`);
 
   return hooks;
@@ -74,7 +76,7 @@ function nativeHooks(path: string, content: string | null): Record<string, unkno
 
 /** What importing the selected harnesses' native hooks would do. Nothing is written. */
 export function plan(locations: Locations, selected: readonly (typeof harnesses)[number][]): Migration {
-  return { plans: selected.map((harness) => ({ harness, ...planImport(harness, nativeHooks(locations.native[harness], read(locations.native[harness]))) })) };
+  return { plans: selected.map((harness) => ({ harness, ...planImport(harness, nativeHooks(harness, locations.native[harness], read(locations.native[harness]))) })) };
 }
 
 /* A registry keeps its events either at the top level or under `hooks`. */
@@ -129,7 +131,7 @@ export function apply(locations: Locations, selected: readonly (typeof harnesses
         const path = locations.native[harness];
         const before = nativeBefore.get(harness) ?? null;
 
-        return groups.length === 0 || before === null ? [] : [{ path, before, after: serialise({ ...document(path, before), hooks: remaining }) }];
+        return groups.length === 0 || before === null ? [] : [{ path, before, after: serialise(harness === "antigravity" ? remaining : { ...document(path, before), hooks: remaining }) }];
       }),
     ];
 
@@ -167,6 +169,20 @@ export interface Restored {
   readonly how: "restored" | "merged" | "untouched";
 }
 
+function withAntigravityReturning(parsed: Record<string, unknown>, returning: readonly { event: string; group: Record<string, unknown> }[]): Record<string, unknown> {
+  const key = "hookloom-restored";
+  const existing = parsed[key];
+  const base: Record<string, unknown> = isRecord(existing) ? existing : {};
+  const items = returning.flatMap(({ event, group }) => {
+    if (ANTIGRAVITY_GROUP_EVENTS.has(event)) return [{ event, group }];
+    const handlers = group["hooks"];
+
+    return Array.isArray(handlers) ? handlers.flatMap((item) => (isRecord(item) ? [{ event, group: item }] : [])) : [];
+  });
+
+  return { ...parsed, [key]: addMissing(base, items) };
+}
+
 /**
  * Undoes a migration, by default the latest one not yet undone. A file nobody has changed since gets its previous bytes back; a changed file keeps its changes, with the moved hooks returned to the native file and removed from the registry.
  * @throws when there is no migration to undo.
@@ -194,7 +210,8 @@ export function rollback(locations: Locations, requested?: string): { readonly n
       } else {
         const harness = harnesses.find((candidate) => locations.native[candidate] === path);
         const returning = backup.moved.filter((entry) => entry.harness === harness).map(({ event, group }) => ({ event, group: Object.fromEntries(Object.entries(group).filter(([key]) => key !== "harnesses")) }));
-        atomicWrite(path, serialise({ ...parsed, hooks: addMissing(eventsOf({ hooks: nativeHooks(path, current) }), returning) }));
+        if (harness === "antigravity") atomicWrite(path, serialise(withAntigravityReturning(parsed, returning)));
+        else atomicWrite(path, serialise({ ...parsed, hooks: addMissing(eventsOf({ hooks: nativeHooks(harness ?? "claude", path, current) }), returning) }));
       }
 
       return { path, how: "merged" };

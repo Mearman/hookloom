@@ -24,11 +24,29 @@ describe("event contracts", () => {
         return seconds === GENERAL_TIMEOUT_SECONDS ? [] : [`${harness} ${event} ${String(seconds)}`];
       }),
     );
-    expect(new Set(shorter)).toEqual(new Set(["claude UserPromptSubmit 30", "claude MessageDisplay 10", "claude PreModelSwitch 30", "claude PostModelSwitch 30", "claude SessionEnd 1.5", "codex Interrupt 1", "codex SessionEnd 1"]));
+    expect(new Set(shorter)).toEqual(
+      new Set([
+        "claude UserPromptSubmit 30",
+        "claude MessageDisplay 10",
+        "claude PreModelSwitch 30",
+        "claude PostModelSwitch 30",
+        "claude SessionEnd 1.5",
+        "codex Interrupt 1",
+        "codex SessionEnd 1",
+        "antigravity SessionStart 30",
+        "antigravity PreToolUse 30",
+        "antigravity PostToolUse 30",
+        "antigravity PreInvocation 30",
+        "antigravity PostInvocation 30",
+        "antigravity Stop 30",
+      ]),
+    );
   });
 
   it("knows no event the harness does not publish", () => {
     expect(eventContract("codex", "TeammateIdle")).toBeUndefined();
+    expect(eventContract("antigravity", "UserPromptSubmit")).toBeUndefined();
+    expect(eventContract("antigravity", "PreInvocation")?.decides).toBe(true);
     expect(eventContract("claude", "toString")).toBeUndefined();
   });
 });

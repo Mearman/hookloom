@@ -1,8 +1,8 @@
 /**
- * What each harness does with each lifecycle event, as published at https://code.claude.com/docs/en/hooks and https://learn.chatgpt.com/docs/hooks.
+ * What each harness does with each lifecycle event, as published at https://code.claude.com/docs/en/hooks, https://learn.chatgpt.com/docs/hooks and Antigravity's hooks documentation.
  */
 
-export const harnesses = ["claude", "codex"] as const;
+export const harnesses = ["claude", "codex", "antigravity"] as const;
 
 export type Harness = (typeof harnesses)[number];
 
@@ -51,6 +51,8 @@ const CLAUDE_DISPLAY_SECONDS = 10;
 /* Codex limits both shutdown events however long a handler asks for. */
 const CODEX_SHUTDOWN_DEFAULT_SECONDS = 1;
 const CODEX_SHUTDOWN_MAX_SECONDS = 3;
+/* Antigravity defaults every hook handler to 30 seconds when no timeout is configured. */
+const ANTIGRAVITY_DEFAULT_SECONDS = 30;
 
 const claude = {
   SessionStart: matching("source"),
@@ -113,7 +115,21 @@ const codex = {
   SessionEnd: { ...codexShutdown, matchField: "reason" },
 } satisfies Record<string, EventContract>;
 
-const contracts: Record<Harness, Readonly<Record<string, EventContract>>> = { claude, codex };
+const antigravityGeneral: EventContract = {
+  ...general,
+  defaultTimeoutSeconds: ANTIGRAVITY_DEFAULT_SECONDS,
+};
+
+const antigravity = {
+  SessionStart: antigravityGeneral,
+  PreToolUse: deciding({ ...antigravityGeneral, matchField: "toolCall.name" }),
+  PostToolUse: { ...antigravityGeneral, matchField: "toolCall.name" },
+  PreInvocation: deciding(antigravityGeneral),
+  PostInvocation: deciding(antigravityGeneral),
+  Stop: deciding(antigravityGeneral),
+} satisfies Record<string, EventContract>;
+
+const contracts: Record<Harness, Readonly<Record<string, EventContract>>> = { claude, codex, antigravity };
 
 /** Every event the harness documents, in the order of its contract table. */
 export function eventNames(harness: Harness): readonly string[] {

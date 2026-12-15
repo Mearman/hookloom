@@ -11,7 +11,7 @@ import type { Registry } from "../registry/schema.ts";
 import { cached } from "./cache.ts";
 import { type Outcome, type Response, combine } from "./combine.ts";
 import { execute } from "./execute.ts";
-import { type Payload, parsePayload, stringField } from "./payload.ts";
+import { type Payload, eventName, parsePayload, stringField } from "./payload.ts";
 import { dropStalledStop, notePrompt, suppressRepeat } from "./repeat.ts";
 import { type Selection, selectHandlers } from "./select.ts";
 import { withPlaceholders } from "./placeholders.ts";
@@ -44,8 +44,8 @@ async function runOne(occurrence: Occurrence, selection: Selection, raw: string,
  */
 export async function dispatch(harness: Harness, raw: string, env: Environment): Promise<Response> {
   const payload = parsePayload(raw);
-  const event = stringField(payload, "hook_event_name");
-  if (event === undefined) throw new TypeError("hook input has no hook_event_name");
+  const event = eventName(harness, payload);
+  if (event === undefined) throw new TypeError(`hook input has no ${harness === "antigravity" ? "hookEventName" : "hook_event_name"}`);
   const path = registryPath(env);
   if (env["HOOKLOOM_REGISTRY"] === undefined && !existsSync(path)) return nothing;
   const cache = cacheDirectory(env);
@@ -55,6 +55,7 @@ export async function dispatch(harness: Harness, raw: string, env: Environment):
   const outcomes = await Promise.all(selected.map(async (selection) => runOne({ harness, event, registry, cache }, selection, raw, payload)));
   const memory = join(cache, "repeat");
   notePrompt(memory, event, payload);
+  const response = combine(harness, event, outcomes);
 
-  return dropStalledStop(memory, event, payload, combine(harness, event, outcomes));
+  return harness === "antigravity" ? response : dropStalledStop(memory, event, payload, response);
 }

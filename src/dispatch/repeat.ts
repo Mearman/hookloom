@@ -39,8 +39,9 @@ function carriesDecision(text: string): boolean {
   const value = parsed(text);
   if (value === undefined) return false;
   const inner = value["hookSpecificOutput"];
+  const termination = value["terminationBehavior"];
 
-  return "decision" in value || value["continue"] === false || (isRecord(inner) && ("permissionDecision" in inner || "decision" in inner));
+  return "decision" in value || value["continue"] === false || termination === "terminate" || termination === "force_continue" || (isRecord(inner) && ("permissionDecision" in inner || "decision" in inner));
 }
 
 export interface RepeatContext {
@@ -74,8 +75,11 @@ function stopPath(directory: string, session: string): string {
 /** A prompt from the user starts a new stretch of work, so the last Stop block is forgotten. Prompts the harness or another agent wrote keep it. */
 export function notePrompt(directory: string, event: string, payload: Payload): void {
   const session = sessionKey(payload);
-  const prompt = stringField(payload, "prompt");
-  if (event !== "UserPromptSubmit" || session === undefined || prompt === undefined || withoutHarnessMessages(prompt) === "") return;
+  if (session === undefined) return;
+  const isAntigravityPrompt = event === "PreInvocation" && payload["invocationNum"] === 0;
+  if (event !== "UserPromptSubmit" && !isAntigravityPrompt) return;
+  const prompt = isAntigravityPrompt ? stringField(payload, "lastUserInput") : stringField(payload, "prompt");
+  if (prompt === undefined || withoutHarnessMessages(prompt) === "") return;
   rmSync(stopPath(directory, session), { force: true });
 }
 
@@ -118,7 +122,7 @@ function blockReason(response: Response): string | undefined {
 /** Drops a Stop block identical to the previous one when no tool has run since, because the forced turn could only repeat itself. Anything unreadable leaves the response as it was, so a new block is never hidden. */
 export function dropStalledStop(directory: string, event: string, payload: Payload, response: Response): Response {
   const session = sessionKey(payload);
-  if (!STOP_EVENTS.has(event) || session === undefined) return response;
+  if (stringField(payload, "hookEventName") !== undefined || !STOP_EVENTS.has(event) || session === undefined) return response;
   const reason = blockReason(response);
   if (reason === undefined) return response;
   const transcript = stringField(payload, "transcript_path");

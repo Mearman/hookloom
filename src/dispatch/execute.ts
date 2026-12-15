@@ -2,6 +2,7 @@
  * Runs one handler: a command with the event's input on standard input, or an HTTP request carrying it.
  */
 import { spawn } from "node:child_process";
+import { basename } from "node:path";
 import type { Harness } from "../events.ts";
 import { stopTree } from "../process-tree.ts";
 import type { Handler } from "../registry/schema.ts";
@@ -29,9 +30,13 @@ function environment(execution: Execution): NodeJS.ProcessEnv {
   return { ...process.env, ...execution.env };
 }
 
+function verbatimFlag(command: Invocation): { readonly windowsVerbatimArguments?: true } {
+  return process.platform === "win32" && basename(command.program).toLowerCase() === "cmd.exe" ? { windowsVerbatimArguments: true } : {};
+}
+
 async function runInBackground(command: Invocation, execution: Execution): Promise<Result> {
   return new Promise((resolve) => {
-    const child = spawn(command.program, [...command.args], { env: environment(execution), stdio: ["pipe", "ignore", "ignore"], detached: true, windowsHide: true });
+    const child = spawn(command.program, [...command.args], { env: environment(execution), stdio: ["pipe", "ignore", "ignore"], detached: true, windowsHide: true, ...verbatimFlag(command) });
     child.once("error", (error) => {
       resolve({ ...silent, code: NOT_STARTED_CODE, stderr: `${error.message}\n`, failed: true });
     });
@@ -50,7 +55,7 @@ async function runToCompletion(command: Invocation, execution: Execution, descri
   const windows = process.platform === "win32";
 
   return new Promise((resolve) => {
-    const child = spawn(command.program, [...command.args], { env: environment(execution), stdio: "pipe", detached: !windows, windowsHide: true });
+    const child = spawn(command.program, [...command.args], { env: environment(execution), stdio: "pipe", detached: !windows, windowsHide: true, ...verbatimFlag(command) });
     const stdout: Buffer[] = [];
     const stderr: Buffer[] = [];
     let timedOut = false;

@@ -301,5 +301,45 @@
       "senior-code-reviewer"
     ],
     "why": "a hyphen is outside Codex's exact set, so this is a regular expression"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "antigravity",
+    "matcher": "*",
+    "values": [
+      "run_command"
+    ],
+    "why": "an asterisk matches every Antigravity tool"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "antigravity",
+    "matcher": "run_command|view_file",
+    "values": [
+      "view_file"
+    ],
+    "why": "a pipe separates exact Antigravity tool alternatives"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": false,
+    "harness": "antigravity",
+    "matcher": "run_command",
+    "values": [
+      "run_command_extra"
+    ],
+    "why": "an exact Antigravity tool name does not prefix-match"
+  },
+  {
+    "event": "PreToolUse",
+    "expected": true,
+    "harness": "antigravity",
+    "matcher": "browser_.*",
+    "values": [
+      "browser_click"
+    ],
+    "why": "regex metacharacters select Antigravity tools by regular expression"
   }
 ]

@@ -7,7 +7,7 @@ import { type Io, importHooks, manageExamples, rollbackImport, setup, status, va
 import { type Harness, harnesses } from "./events.ts";
 import { version } from "./version.ts";
 
-const USAGE = `hookloom ${version}: one hook registry for Claude Code and Codex
+const USAGE = `hookloom ${version}: one hook registry for Claude Code, Codex and Antigravity
 
 Examples:
   hookloom setup                    install into every harness found
@@ -15,13 +15,13 @@ Examples:
   hookloom status --harness codex   check one harness
 
 Usage:
-  hookloom setup [--harness claude|codex]... [--source <marketplace>]
+  hookloom setup [--harness claude|codex|antigravity]... [--source <marketplace>]
       Install the plugin, create the registry and record where Node is.
-  hookloom status [--harness claude|codex]...
+  hookloom status [--harness claude|codex|antigravity]...
       Report installation, Codex approval and the registry, and run a test hook.
   hookloom validate [<registry file>]
-      Check that both harnesses can run a registry.
-  hookloom import [--harness claude|codex]... [--apply --acknowledge-restart [--acknowledge-codex-review]]
+      Check that every harness can run a registry.
+  hookloom import [--harness claude|codex|antigravity]... [--apply --acknowledge-restart [--acknowledge-codex-review]]
       Move your own hooks into the registry. Without --apply, only report.
   hookloom rollback [<migration>]
       Undo a migration, by default the latest.

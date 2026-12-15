@@ -91,4 +91,61 @@ describe("combining results", () => {
     expect(combine("claude", "PreToolUse", [allowed]).stdout).not.toMatch(/allow|updatedInput/u);
     expect(combine("claude", "PreToolUse", [json(permission("deny", "no"), { restricted: true })]).stdout).toContain('"deny"');
   });
+
+  it.each([
+    ["allow", "ask"],
+    ["ask", "force_ask"],
+    ["force_ask", "deny"],
+  ])("combines Antigravity PreToolUse decisions from %s to %s with exit 0", (weaker, stronger) => {
+    const response = combine("antigravity", "PreToolUse", [
+      json({ decision: weaker, reason: "weaker", permissionOverrides: ["a"], overwrite: { CommandLine: "ls", Cwd: "/a" } }),
+      json({ decision: stronger, reason: "stronger", permissionOverrides: ["a", "b"], overwrite: { CommandLine: "ls -la" } }),
+      outcome({ code: 1, stderr: "boom\n" }),
+    ]);
+    expect(response.code).toBe(0);
+    expect(parsed(response.stdout)).toEqual({
+      decision: stronger,
+      reason: "stronger",
+      permissionOverrides: ["a", "b"],
+      overwrite: { CommandLine: "ls -la", Cwd: "/a" },
+    });
+  });
+
+  it("normalises Antigravity legacy PreToolUse deny fields", () => {
+    const response = combine("antigravity", "PreToolUse", [json({ allowTool: false, denyReason: "legacy block" })]);
+    expect(response.code).toBe(0);
+    expect(parsed(response.stdout)).toEqual({ decision: "deny", reason: "legacy block" });
+  });
+
+  it("uses the last Antigravity PostToolUse overwriteResult and ignores empty outputs", () => {
+    const response = combine("antigravity", "PostToolUse", [json({}), json({ overwriteResult: "first" }), json({ overwriteResult: "" })]);
+    expect(response.code).toBe(0);
+    expect(parsed(response.stdout)).toEqual({ overwriteResult: "" });
+    expect(combine("antigravity", "PostToolUse", [json({})])).toEqual({ code: 0, stdout: "", stderr: "" });
+  });
+
+  it("concatenates injectSteps and takes the strictest terminationBehavior on Antigravity invocations", () => {
+    const step1 = { systemMessage: { systemMessage: "one" } };
+    const step2 = { userMessage: "two" };
+    const pre = combine("antigravity", "PreInvocation", [json({ injectSteps: [step1] }), json({ injectSteps: [step2], terminationBehavior: "terminate" })]);
+    expect(pre.code).toBe(0);
+    expect(parsed(pre.stdout)).toEqual({ injectSteps: [step1, step2], terminationBehavior: "terminate" });
+    const post = combine("antigravity", "PostInvocation", [json({ terminationBehavior: "force_continue" }), json({ terminationBehavior: "terminate" })]);
+    expect(post.code).toBe(0);
+    expect(parsed(post.stdout)).toEqual({ terminationBehavior: "terminate" });
+    const session = combine("antigravity", "SessionStart", [json({ injectSteps: [step1] }), json({ injectSteps: [step2] })]);
+    expect(session.code).toBe(0);
+    expect(parsed(session.stdout)).toEqual({ injectSteps: [step1, step2] });
+  });
+
+  it("combines Antigravity Stop continue decisions and deduplicates reasons", () => {
+    const response = combine("antigravity", "Stop", [
+      json({ decision: "allow" }),
+      json({ decision: "continue", reason: "keep going" }),
+      json({ decision: "continue", reason: "keep going" }),
+      json({ decision: "continue", reason: "check tests" }),
+    ]);
+    expect(response.code).toBe(0);
+    expect(parsed(response.stdout)).toEqual({ decision: "continue", reason: "keep going\ncheck tests" });
+  });
 });

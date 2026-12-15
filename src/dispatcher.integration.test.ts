@@ -19,7 +19,7 @@ describe("the dispatcher program", () => {
   it("rejects an unknown harness", async () => {
     const finished = await run(["pi"], "{}");
     expect(finished.code).toBe(1);
-    expect(finished.stderr).toContain("expected one of claude, codex");
+    expect(finished.stderr).toContain("expected one of claude, codex, antigravity");
   });
 
   it.each([
@@ -30,5 +30,11 @@ describe("the dispatcher program", () => {
     const finished = await run(["claude"], input);
     expect(finished.code).toBe(1);
     expect(finished.stderr).toContain(named);
+  });
+
+  it("names hookEventName when an Antigravity input lacks it", async () => {
+    const finished = await run(["antigravity"], "{}");
+    expect(finished.code).toBe(1);
+    expect(finished.stderr).toContain("hookEventName");
   });
 });

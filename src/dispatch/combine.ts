@@ -149,11 +149,124 @@ function structured(event: string, harness: Harness, successful: readonly (Outco
   return `${JSON.stringify(plain.length > 0 && contract !== undefined ? withText(event, combined, plain.join("\n")) : combined)}\n`;
 }
 
+/* Where several Antigravity handlers decide, the strictest value wins: each list runs from weakest to strictest. */
+const ANTIGRAVITY_PRE_TOOL_ORDER: readonly string[] = ["allow", "ask", "force_ask", "deny"];
+const ANTIGRAVITY_PRE_INVOCATION_ORDER: readonly string[] = ["", "terminate"];
+const ANTIGRAVITY_POST_INVOCATION_ORDER: readonly string[] = ["", "force_continue", "terminate"];
+
+function joinUniqueReasons(reasons: readonly string[]): string | undefined {
+  const unique = [...new Set(reasons.map((reason) => reason.trim()).filter((reason) => reason !== ""))];
+
+  return unique.length === 0 ? undefined : unique.join("\n");
+}
+
+function normalizeAntigravityPreToolUse(output: Json): {
+  readonly decision: string | undefined;
+  readonly reason: string | undefined;
+  readonly permissionOverrides: readonly string[];
+  readonly overwrite: Json | undefined;
+} {
+  const rawDecision = typeof output["decision"] === "string" && ANTIGRAVITY_PRE_TOOL_ORDER.includes(output["decision"]) ? output["decision"] : undefined;
+  const legacyDeny = rawDecision === undefined && (output["allowTool"] === false || (typeof output["denyReason"] === "string" && output["allowTool"] !== true));
+  const decision = legacyDeny ? "deny" : rawDecision;
+  const rawReason = typeof output["reason"] === "string" ? output["reason"] : legacyDeny && typeof output["denyReason"] === "string" ? output["denyReason"] : undefined;
+  const permissionOverrides = Array.isArray(output["permissionOverrides"]) ? output["permissionOverrides"].filter((item): item is string => typeof item === "string") : [];
+  const overwrite = isRecord(output["overwrite"]) ? output["overwrite"] : undefined;
+
+  return { decision, reason: rawReason, permissionOverrides, overwrite };
+}
+
+function mergeAntigravityPreToolUse(outputs: readonly Json[]): Json | undefined {
+  const normalized = outputs.map(normalizeAntigravityPreToolUse);
+  const ranks = normalized.map((entry) => (entry.decision === undefined ? -1 : ANTIGRAVITY_PRE_TOOL_ORDER.indexOf(entry.decision)));
+  const maxRank = Math.max(-1, ...ranks);
+  const decision = maxRank >= 0 ? ANTIGRAVITY_PRE_TOOL_ORDER[maxRank] : undefined;
+  const reason = joinUniqueReasons(normalized.filter((entry, index) => (maxRank >= 0 ? ranks[index] === maxRank : true)).flatMap((entry) => (entry.reason === undefined ? [] : [entry.reason])));
+  const permissionOverrides = [...new Set(normalized.flatMap((entry) => entry.permissionOverrides))];
+  const overwrite: Json = normalized.reduce<Json>((accumulated, entry) => (entry.overwrite === undefined ? accumulated : { ...accumulated, ...entry.overwrite }), {});
+  const merged: Json = {
+    ...(decision === undefined ? {} : { decision }),
+    ...(reason === undefined ? {} : { reason }),
+    ...(permissionOverrides.length === 0 ? {} : { permissionOverrides }),
+    ...(Object.keys(overwrite).length === 0 ? {} : { overwrite }),
+  };
+
+  return Object.keys(merged).length === 0 ? undefined : merged;
+}
+
+function mergeAntigravityPostToolUse(outputs: readonly Json[]): Json | undefined {
+  const winner = outputs.findLast((output) => typeof output["overwriteResult"] === "string");
+
+  return winner === undefined ? undefined : { overwriteResult: winner["overwriteResult"] };
+}
+
+function collectInjectSteps(outputs: readonly Json[]): readonly Json[] {
+  return outputs.flatMap((output) => (Array.isArray(output["injectSteps"]) ? output["injectSteps"].filter(isRecord) : []));
+}
+
+function mergeAntigravityInvocation(outputs: readonly Json[], order: readonly string[]): Json | undefined {
+  const injectSteps = collectInjectSteps(outputs);
+  const maxRank = Math.max(
+    0,
+    ...outputs.map((output) => (typeof output["terminationBehavior"] === "string" ? order.indexOf(output["terminationBehavior"]) : 0)),
+  );
+  const terminationBehavior = order[maxRank] ?? "";
+  const merged: Json = {
+    ...(injectSteps.length === 0 ? {} : { injectSteps }),
+    ...(terminationBehavior === "" ? {} : { terminationBehavior }),
+  };
+
+  return Object.keys(merged).length === 0 ? undefined : merged;
+}
+
+function mergeAntigravityStop(outputs: readonly Json[]): Json | undefined {
+  const continuing = outputs.filter((output) => output["decision"] === "continue");
+  if (continuing.length > 0) {
+    const reason = joinUniqueReasons(continuing.flatMap((output) => (typeof output["reason"] === "string" ? [output["reason"]] : [])));
+
+    return { decision: "continue", ...(reason === undefined ? {} : { reason }) };
+  }
+  const decided = outputs.findLast((output) => typeof output["decision"] === "string");
+  if (decided === undefined) return undefined;
+  const reason = typeof decided["reason"] === "string" && decided["reason"].trim() !== "" ? decided["reason"] : undefined;
+
+  return { decision: decided["decision"], ...(reason === undefined ? {} : { reason }) };
+}
+
+function mergeAntigravityEvent(event: string, outputs: readonly Json[]): Json | undefined {
+  if (event === "PreToolUse") return mergeAntigravityPreToolUse(outputs);
+  if (event === "PostToolUse") return mergeAntigravityPostToolUse(outputs);
+  if (event === "SessionStart") {
+    const injectSteps = collectInjectSteps(outputs);
+
+    return injectSteps.length === 0 ? undefined : { injectSteps };
+  }
+  if (event === "PreInvocation") return mergeAntigravityInvocation(outputs, ANTIGRAVITY_PRE_INVOCATION_ORDER);
+  if (event === "PostInvocation") return mergeAntigravityInvocation(outputs, ANTIGRAVITY_POST_INVOCATION_ORDER);
+  if (event === "Stop") return mergeAntigravityStop(outputs);
+
+  return undefined;
+}
+
+function combineAntigravity(event: string, settled: readonly (Outcome & { readonly result: Result })[]): Response {
+  const outputs = settled.filter(({ result }) => result.code === 0).flatMap(({ result }) => {
+    const object = parseObject(result.stdout.trim());
+
+    return object === undefined ? [] : [object];
+  });
+  const stderr = settled.map(({ result }) => result.stderr).join("");
+  const merged = mergeAntigravityEvent(event, outputs);
+  if (merged !== undefined) return { code: 0, stdout: `${JSON.stringify(merged)}\n`, stderr };
+
+  return { code: settled.find(({ result }) => result.code !== 0)?.result.code ?? 0, stdout: "", stderr };
+}
+
 /**
  * The response for an event. A block (exit 2) wins over everything but a request to stop altogether; a handler that merely failed never discards another's decision.
  */
 export function combine(harness: Harness, event: string, outcomes: readonly Outcome[]): Response {
   const settled = outcomes.map((outcome) => ({ ...outcome, result: applyPolicy(event, outcome) }));
+  if (harness === "antigravity") return combineAntigravity(event, settled);
   const successful = settled.filter(({ result }) => result.code === 0);
   const blocking = settled.filter(({ result }) => result.code === BLOCKING_CODE);
   const stdout = structured(event, harness, successful);

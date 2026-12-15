@@ -61,4 +61,11 @@ describe("selecting handlers", () => {
     const count = (command: string | undefined) => select("PostToolUse", groups, { tool_name: "Bash", tool_input: command === undefined ? {} : { command } }).length;
     expect([count("timeout 5 ssh host true"), count("ls -la"), count("echo sshd"), count(undefined)]).toEqual([1, 0, 0, 0]);
   });
+
+  it("selects Antigravity tool calls by toolCall.name and filters on toolCall.args", () => {
+    const groups = [{ harnesses: ["antigravity"], matcher: "run_command", hooks: [{ type: "command", command: "x", when: { field: "CommandLine", pattern: "\\bgit\\b" } }] }];
+    expect(select("PreToolUse", groups, { toolCall: { id: "t1", name: "run_command", args: { CommandLine: "git status" } } }, "antigravity")).toHaveLength(1);
+    expect(select("PreToolUse", groups, { toolCall: { id: "t2", name: "run_command", args: { CommandLine: "ls -la" } } }, "antigravity")).toEqual([]);
+    expect(select("PreToolUse", groups, { toolCall: { id: "t3", name: "view_file", args: { CommandLine: "git status" } } }, "antigravity")).toEqual([]);
+  });
 });

@@ -19,14 +19,17 @@ describe("the built examples", () => {
   });
 
   it.each(examples.flatMap(({ name }) => harnesses.map((harness) => [name, harness] as const)))("%s is silent on a command it has nothing against (%s)", async (name, harness) => {
-    const input = JSON.stringify({ hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command: "git status" }, cwd: root });
+    const input =
+      harness === "antigravity"
+        ? JSON.stringify({ hookEventName: "PreToolUse", toolCall: { id: "t1", name: "run_command", args: { CommandLine: "git status" } }, cwd: root })
+        : JSON.stringify({ hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command: "git status" }, cwd: root });
     expect(await run(process.execPath, [program(name), harness], { env: process.env, cwd: root, input })).toEqual({ code: 0, output: "" });
   });
 
   it.each(examples.flatMap(({ name }) => [[], ["unknown"]].map((args) => [name, args] as const)))("%s rejects the harness arguments %j", async (name, args) => {
     const finished = await run(process.execPath, [program(name), ...args], { env: process.env, cwd: root, input: "{}" });
     expect(finished.code).toBe(1);
-    expect(finished.output).toContain("expected one of claude, codex");
+    expect(finished.output).toContain("expected one of claude, codex, antigravity");
   });
 
   it("answers in the harness's format", async () => {
