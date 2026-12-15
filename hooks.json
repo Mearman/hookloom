@@ -1,0 +1,56 @@
+{
+  "hookloom": {
+    "PostInvocation": [
+      {
+        "command": "set _=' & node ./dist/dispatcher.mjs antigravity & exit\n'\nexec sh ./launcher/hook.sh antigravity",
+        "timeout": 600,
+        "type": "command"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "set _=' & node ./dist/dispatcher.mjs antigravity & exit\n'\nexec sh ./launcher/hook.sh antigravity",
+            "timeout": 600,
+            "type": "command"
+          }
+        ],
+        "matcher": "*"
+      }
+    ],
+    "PreInvocation": [
+      {
+        "command": "set _=' & node ./dist/dispatcher.mjs antigravity & exit\n'\nexec sh ./launcher/hook.sh antigravity",
+        "timeout": 600,
+        "type": "command"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "set _=' & node ./dist/dispatcher.mjs antigravity & exit\n'\nexec sh ./launcher/hook.sh antigravity",
+            "timeout": 600,
+            "type": "command"
+          }
+        ],
+        "matcher": "*"
+      }
+    ],
+    "SessionStart": [
+      {
+        "command": "set _=' & node ./dist/dispatcher.mjs antigravity & exit\n'\nexec sh ./launcher/hook.sh antigravity",
+        "timeout": 600,
+        "type": "command"
+      }
+    ],
+    "Stop": [
+      {
+        "command": "set _=' & node ./dist/dispatcher.mjs antigravity & exit\n'\nexec sh ./launcher/hook.sh antigravity",
+        "timeout": 600,
+        "type": "command"
+      }
+    ]
+  }
+}

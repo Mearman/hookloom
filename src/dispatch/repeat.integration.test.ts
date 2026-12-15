@@ -70,6 +70,8 @@ describe("the repeat window", () => {
     '{"decision":"block","reason":"x"}',
     '{"continue":false}',
     '{"hookSpecificOutput":{"permissionDecision":"deny"}}',
+    '{"terminationBehavior":"terminate"}',
+    '{"terminationBehavior":"force_continue"}',
   ])("never suppresses a decision: %s", (output) => {
     const { say } = speaker();
     expect([say(output), say(output)]).toEqual([output, output]);
@@ -207,6 +209,15 @@ describe("a Stop block repeated with no progress", () => {
     const { send, directory } = stop();
     send();
     for (const name of readdirSync(directory)) writeFileSync(join(directory, name), "{");
+    expect(send()).toEqual(block);
+  });
+
+  it("leaves Antigravity Stop continuations untouched and clears state on PreInvocation invocation 0", () => {
+    const { send, directory } = stop();
+    const cont: Response = { code: 0, stdout: '{"decision":"continue","reason":"finish"}', stderr: "" };
+    expect(dropStalledStop(directory, "Stop", { hookEventName: "Stop", conversationId: "c1" }, cont)).toEqual(cont);
+    send();
+    notePrompt(directory, "PreInvocation", { conversationId: "s", invocationNum: 0, lastUserInput: "carry on" });
     expect(send()).toEqual(block);
   });
 });

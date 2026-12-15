@@ -9,10 +9,11 @@ import { type Group, type Handler, type Registry, handlersOf } from "./schema.ts
 const UNSUPPORTED_FIELDS: Record<Harness, readonly string[]> = {
   claude: ["additionalContextLimit", "commandWindows"],
   codex: ["args", "asyncRewake", "if", "onFailure", "shell"],
+  antigravity: ["additionalContextLimit", "args", "async", "asyncRewake", "commandWindows", "if", "onFailure", "shell"],
 };
 
-/* The one deciding event whose advisory context repeat suppression exists for; the dispatcher never drops output that carries a decision. */
-const ADVISORY_DECIDING_EVENT = "UserPromptSubmit";
+/* The deciding events whose advisory context repeat suppression exists for; the dispatcher never drops output that carries a decision. */
+const ADVISORY_DECIDING_EVENTS: ReadonlySet<string> = new Set(["UserPromptSubmit", "PreInvocation"]);
 
 export interface Problem {
   readonly harness: Harness;
@@ -38,7 +39,7 @@ function handlerProblems(harness: Harness, event: string, contract: EventContrac
     if (background) problems.push("a background handler has no result to cache");
   }
   if (handler.repeat !== undefined) {
-    if (contract.decides && event !== ADVISORY_DECIDING_EVENT) problems.push("a deciding event cannot suppress repeats, because a dropped block would skip the decision");
+    if (contract.decides && !ADVISORY_DECIDING_EVENTS.has(event)) problems.push("a deciding event cannot suppress repeats, because a dropped block would skip the decision");
     if (background) problems.push("a background handler has no output to suppress");
   }
 

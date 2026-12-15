@@ -8,3 +8,4 @@ coverage/
 .env
 .claude-plugin/plugin.json
 .codex-plugin/
+.antigravity-plugin/

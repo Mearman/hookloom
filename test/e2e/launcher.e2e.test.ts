@@ -24,7 +24,28 @@ function entry(file: string, field: string): string {
   return command;
 }
 
+function antigravityEntry(): string {
+  const document: unknown = JSON.parse(readFileSync(join(repository, "hooks.json"), "utf8"));
+  const hookloom: unknown = isRecord(document) ? document["hookloom"] : undefined;
+  const groups: unknown = isRecord(hookloom) ? hookloom["PreToolUse"] : undefined;
+  const group: unknown = Array.isArray(groups) ? groups[0] : undefined;
+  const handlers: unknown = isRecord(group) ? group["hooks"] : undefined;
+  const handler: unknown = Array.isArray(handlers) ? handlers[0] : undefined;
+  const command = isRecord(handler) ? handler["command"] : undefined;
+  if (typeof command !== "string") throw new Error("hooks.json has no Antigravity PreToolUse command");
+
+  return command;
+}
+
+function writeAntigravityDeny(someone: ReturnType<typeof user>, registryPath: string, withNodePath: boolean): void {
+  const script = join(someone.home, "deny-agy.mjs");
+  writeFileSync(script, `import { writeFileSync } from "node:fs";\nwriteFileSync(${JSON.stringify(someone.marker)}, "ran");\nprocess.stdout.write(JSON.stringify({ decision: "deny", reason: "blocked by the test hook" }));\n`);
+  const node = withNodePath ? JSON.stringify(process.execPath.replaceAll("\\", "/")) : "node";
+  writeFileSync(registryPath, JSON.stringify({ PreToolUse: [{ harnesses: ["antigravity"], matcher: "run_command", hooks: [{ type: "command", command: `${node} ${JSON.stringify(script.replaceAll("\\", "/"))}` }] }] }));
+}
+
 const input = JSON.stringify({ hook_event_name: "UserPromptSubmit", prompt: "hello" });
+const antigravityInput = JSON.stringify({ hookEventName: "PreToolUse", toolCall: { id: "t1", name: "run_command", args: { CommandLine: "echo hi" } } });
 
 describe.runIf(!windows)("on a system with Node off the PATH", () => {
   it.each([
@@ -58,6 +79,29 @@ describe.runIf(!windows)("on a system with Node off the PATH", () => {
     const env = { ...someone.env, CLAUDE_PLUGIN_ROOT: repository };
     const finished = await run("/bin/sh", ["-c", entry("hooks.json", "command")], { env, cwd: someone.work, input });
     expect(finished.code, finished.output).toBe(2);
+  });
+
+  it("runs the Antigravity entry with Node off PATH and passes a denial through", async () => {
+    const someone = user(root, "unix-antigravity", "http://127.0.0.1:9");
+    const shim = join(someone.home, "recorded node");
+    const used = join(someone.home, "recorded-used");
+    writeFileSync(shim, `#!/bin/sh\n: >"${used}"\nexec "${process.execPath}" "$@"\n`, { mode: EXECUTABLE });
+    writeFileSync(join(someone.home, ".config", "hookloom", "node"), `${shim}\n`);
+    const registryPath = join(someone.home, ".config", "hookloom", "registry.json");
+    writeAntigravityDeny(someone, registryPath, true);
+    const tools = join(someone.home, "tools");
+    mkdirSync(tools);
+    await Promise.all(
+      ["sh", "dirname"].map(async (tool) => {
+        const found = (await run("/bin/sh", ["-c", `command -v ${tool}`], { env: process.env, cwd: root })).output.trim();
+        const path = found.startsWith("/") ? found : `/bin/${tool}`;
+        writeFileSync(join(tools, tool), `#!/bin/sh\nexec ${path} "$@"\n`, { mode: EXECUTABLE });
+      }),
+    );
+    const finished = await run("/bin/sh", ["-c", antigravityEntry()], { env: { ...someone.env, PATH: tools }, cwd: repository, input: antigravityInput });
+    expect(finished.code, finished.output).toBe(0);
+    expect(JSON.parse(finished.output)).toEqual({ decision: "deny", reason: "blocked by the test hook" });
+    expect(existsSync(used)).toBe(true);
   });
 });
 
@@ -105,5 +149,14 @@ describe.runIf(windows)("on Windows", () => {
     const command = entry("codex.json", "commandWindows").replaceAll("${PLUGIN_ROOT}", repository.replaceAll("\\", "/"));
     const finished = await run(shell, [...flags, command], { env: { ...someone.env, PLUGIN_ROOT: repository }, cwd: someone.work, input, verbatim: shell === "cmd.exe" });
     expect(finished.code, finished.output).toBe(2);
+  });
+
+  it("cmd.exe runs the Antigravity entry and passes a denial through", async () => {
+    const someone = user(root, "windows-antigravity-cmd", "http://127.0.0.1:9");
+    const registryPath = join(someone.home, "AppData", "Roaming", "hookloom", "registry.json");
+    writeAntigravityDeny(someone, registryPath, false);
+    const finished = await run("cmd.exe", ["/d", "/c", antigravityEntry()], { env: someone.env, cwd: repository, input: antigravityInput, verbatim: true });
+    expect(finished.code, finished.output).toBe(0);
+    expect(JSON.parse(finished.output)).toEqual({ decision: "deny", reason: "blocked by the test hook" });
   });
 });

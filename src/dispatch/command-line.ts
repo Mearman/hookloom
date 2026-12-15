@@ -2,6 +2,7 @@
  * The program and arguments with which each harness runs a command hook on each platform.
  */
 import { existsSync } from "node:fs";
+import { homedir } from "node:os";
 import { delimiter, join } from "node:path";
 import type { Harness } from "../events.ts";
 
@@ -41,13 +42,24 @@ function powershell(platform: Platform, command: string): Invocation {
   return { program: onPath(platform, "pwsh.exe") ? "pwsh.exe" : "powershell.exe", args: ["-NoProfile", "-Command", command] };
 }
 
+function expandHome(command: string, platform: Platform): string {
+  const home = platform.env["USERPROFILE"] ?? platform.env["HOME"] ?? homedir();
+
+  return command.startsWith("~/") ? `${home}${command.slice(1)}` : command;
+}
+
 /**
- * Claude Code runs a command with `sh -c`, or on Windows with Git Bash and otherwise PowerShell. Codex runs it with the session's shell and no login: the user's shell, or PowerShell on Windows (`build_hooks_config` in `codex-rs/core/src/session/mod.rs`).
+ * Claude Code runs a command with `sh -c`, or on Windows with Git Bash and otherwise PowerShell. Codex runs it with the session's shell and no login: the user's shell, or PowerShell on Windows (`build_hooks_config` in `codex-rs/core/src/session/mod.rs`). Antigravity runs it with `sh -c` on Unix or `cmd /d /c` on Windows, expanding a leading `~/`.
  * @throws Error when the handler asks for PowerShell outside Windows.
  */
 export function invocation(harness: Harness, handler: CommandHandler, platform: Platform): Invocation {
   if (handler.args !== undefined) return { program: handler.command, args: handler.args };
   const command = platform.windows ? (handler.commandWindows ?? handler.command) : handler.command;
+  if (harness === "antigravity") {
+    if (!platform.windows) return { program: "/bin/sh", args: ["-c", command] };
+
+    return { program: platform.env["COMSPEC"] ?? "cmd.exe", args: ["/d", "/c", expandHome(command, platform)] };
+  }
   if (handler.shell === "powershell") {
     if (!platform.windows) throw new Error("PowerShell command hooks require Windows");
 

@@ -10,7 +10,7 @@ const CODEX_EXACT = /^[A-Za-z0-9_|]*$/u;
 const CLAUDE_NARROW_EVENTS: ReadonlySet<string> = new Set(["FileChanged", "StopFailure"]);
 
 function alternatives(harness: Harness, event: string, matcher: string): readonly string[] | undefined {
-  if (harness === "codex") return CODEX_EXACT.test(matcher) ? matcher.split("|") : undefined;
+  if (harness === "codex" || harness === "antigravity") return CODEX_EXACT.test(matcher) ? matcher.split("|") : undefined;
   if (CLAUDE_NARROW_EVENTS.has(event)) return CLAUDE_NARROW_EXACT.test(matcher) ? matcher.split("|") : undefined;
 
   return CLAUDE_EXACT.test(matcher) ? matcher.split(/[|,]/u).map((name) => name.trim()) : undefined;

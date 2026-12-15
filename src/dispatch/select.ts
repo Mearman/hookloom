@@ -4,7 +4,7 @@
 import { type EventContract, type Harness, eventContract } from "../events.ts";
 import { matchesEverything, matchesMatcher } from "../matcher.ts";
 import { type Group, type Handler, type Registry, handlersOf } from "../registry/schema.ts";
-import { type Payload, namedField, stringField, toolInput } from "./payload.ts";
+import { type Payload, namedField, nestedStringField, stringField, toolInput } from "./payload.ts";
 import { type Directories, parsePermissionRule, permissionRuleMatches } from "./permission-rule.ts";
 
 export interface Selection {
@@ -39,7 +39,7 @@ interface Context extends Occurrence {
 }
 
 function matchValues({ harness, event }: Context, field: string, payload: Payload): readonly string[] {
-  const value = stringField(payload, field);
+  const value = nestedStringField(payload, field);
   if (value === undefined) throw new TypeError(`${event} has a matcher but its input has no ${field}`);
   /* Claude Code ignores a context-window suffix when it compares a model. */
   const compared = MODEL_EVENTS.has(event) ? value.replace(/\[1m\]$/u, "") : value;

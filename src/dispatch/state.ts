@@ -51,7 +51,7 @@ export function removeOlderThan(directory: string, milliseconds: number): void {
 
 /** Identifies the session, and the subagent within it, that an input belongs to; `undefined` when the harness gave no session id. */
 export function sessionKey(payload: Payload): string | undefined {
-  const session = stringField(payload, "session_id");
+  const session = stringField(payload, "session_id") ?? stringField(payload, "conversationId");
   if (session === undefined || session === "") return undefined;
   const agent = stringField(payload, "agent_id");
 

@@ -1,6 +1,6 @@
 {
   "name": "hookloom",
-  "description": "One hook registry for Claude Code and Codex: a plugin that dispatches every lifecycle event to your hooks, with a CLI to set up, migrate and roll back",
+  "description": "One hook registry for Claude Code, Codex and Antigravity: a plugin that dispatches every lifecycle event to your hooks, with a CLI to set up, migrate and roll back",
   "version": "0.0.0-development",
   "author": "Joseph Mearman <joseph@mearman.co.uk>",
   "bin": {
@@ -36,11 +36,14 @@
   "files": [
     "dist",
     "hooks",
+    "hooks.json",
     "launcher",
+    ".antigravity-plugin",
     ".claude-plugin/plugin.json",
     ".codex-plugin"
   ],
   "keywords": [
+    "antigravity",
     "claude-code",
     "codex",
     "hooks",

@@ -73,10 +73,10 @@ export interface Tarball {
 export async function pack(version: string, directory: string): Promise<Tarball> {
   const staged = join(directory, `package-${version}`);
   mkdirSync(staged, { recursive: true });
-  for (const folder of ["dist", "hooks", "launcher", ".claude-plugin", ".codex-plugin"]) cpSync(join(repository, folder), join(staged, folder), { recursive: true });
+  for (const folder of ["dist", "hooks", "launcher", ".antigravity-plugin", ".claude-plugin", ".codex-plugin"]) cpSync(join(repository, folder), join(staged, folder), { recursive: true });
   rmSync(join(staged, ".claude-plugin", "marketplace.json"));
-  for (const file of ["LICENSE", "README.md"]) copyFileSync(join(repository, file), join(staged, file));
-  for (const file of ["package.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"]) {
+  for (const file of ["LICENSE", "README.md", "hooks.json"]) copyFileSync(join(repository, file), join(staged, file));
+  for (const file of ["package.json", ".antigravity-plugin/plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"]) {
     const source = file === "package.json" ? join(repository, file) : join(staged, file);
     const manifest = Object.fromEntries(Object.entries(readJson(source)).filter(([key]) => !SOURCE_ONLY.has(key)));
     writeFileSync(join(staged, file), JSON.stringify({ ...manifest, version }));
@@ -178,7 +178,7 @@ export interface User {
 }
 
 /* Settings of the machine running the tests that would reach into the throwaway user. */
-const INHERITED = /^(npm_|pnpm_|CLAUDE|ANTHROPIC|CODEX|OPENAI|XDG_|HOOKLOOM)/iu;
+const INHERITED = /^(npm_|pnpm_|CLAUDE|ANTHROPIC|CODEX|OPENAI|XDG_|HOOKLOOM|ANTIGRAVITY|GEMINI)/iu;
 
 /** A user with an empty home whose package registry is `registry`, and whose hookloom registry blocks every prompt. */
 export function user(root: string, name: string, registry: string, extra: NodeJS.ProcessEnv = {}): User {

@@ -88,7 +88,7 @@ describe("registry checks", () => {
 
   it("holds the shutdown limits the harnesses publish", () => {
     const published = { claude: ["SessionEnd"], codex: ["SessionEnd", "Interrupt"] } as const;
-    const limits = harnesses.flatMap((harness) => published[harness].map((event) => eventContract(harness, event)?.maxTimeoutSeconds));
+    const limits = (["claude", "codex"] as const).flatMap((harness) => published[harness].map((event) => eventContract(harness, event)?.maxTimeoutSeconds));
     expect(limits.join(" ")).toBe("1.5 3 3");
   });
 
@@ -102,6 +102,12 @@ describe("registry checks", () => {
 
   it("allows repeat suppression on prompt context", () => {
     expect(problems("UserPromptSubmit", "claude", { repeat: { window_seconds: 60.5, ignore_digits: true } })).toEqual([]);
+    expect(problems("PreInvocation", "antigravity", { repeat: { window_seconds: 60.5, ignore_digits: true } })).toEqual([]);
+  });
+
+  it.each(["args", "async", "asyncRewake", "commandWindows", "if", "onFailure", "shell"])("rejects the %s field for Antigravity", (field) => {
+    const values: Record<string, unknown> = { args: [], async: true, asyncRewake: true, commandWindows: "x", if: "Bash", onFailure: "block", shell: "bash" };
+    expect(problems("PreToolUse", "antigravity", { [field]: values[field] }).join()).toContain(field);
   });
 
   it.each([{ cache: { ttl: 5 } }, { repeat: { window_seconds: 5 } }])("refuses %o on a background handler", (feature) => {
