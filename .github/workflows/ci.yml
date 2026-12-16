@@ -149,10 +149,34 @@ jobs:
       - name: Audit every workflow
         run: uvx zizmor@1.30.1 --offline --no-progress .
 
+  rust:
+    name: Rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        working-directory: rust
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: rust
+      - name: Check formatting, clippy, tests, and schema freshness
+        run: |
+          cargo fmt --manifest-path rust/Cargo.toml --all -- --check
+          cargo clippy --manifest-path rust/Cargo.toml --locked --all-targets -- -D warnings
+          cargo test --manifest-path rust/Cargo.toml --locked
+          cargo run --manifest-path rust/Cargo.toml --locked --package hookloom-xtask -- schema --check
+          git diff --exit-code schemas/
+
   # Publishes to npm through trusted publishing, with no stored token, and records the release as a tag and a GitHub release. Nothing is committed back: the version exists only in the tag and the published package.
   release:
     name: Release
-    needs: [commitlint, lint, test, end-to-end, actionlint, zizmor]
+    needs: [commitlint, lint, test, end-to-end, rust, actionlint, zizmor]
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -182,7 +206,7 @@ jobs:
 
   required-checks:
     name: Required Checks
-    needs: [commitlint, lint, test, end-to-end, actionlint, zizmor, release]
+    needs: [commitlint, lint, test, end-to-end, rust, actionlint, zizmor, release]
     # Runs whatever happened before it, so a failure is reported here and never leaves the check absent.
     if: always()
     runs-on: ubuntu-latest

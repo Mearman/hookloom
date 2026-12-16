@@ -1,0 +1,15 @@
+[package]
+name = "hookloom-xtask"
+description = "Pure-Rust xtask emitter and verifier for hookloom's canonical Draft 2020-12 registry JSON Schema."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true
