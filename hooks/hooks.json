@@ -4,7 +4,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -15,7 +15,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -26,7 +26,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -37,7 +37,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -48,7 +48,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -59,7 +59,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -70,7 +70,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -81,7 +81,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -92,7 +92,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -103,7 +103,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -114,7 +114,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -125,7 +125,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -136,7 +136,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -147,7 +147,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -158,7 +158,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -169,7 +169,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -180,7 +180,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -191,7 +191,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -202,7 +202,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -213,7 +213,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -224,7 +224,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -235,7 +235,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -246,7 +246,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -257,7 +257,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -268,7 +268,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -279,7 +279,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -290,7 +290,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -301,7 +301,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -312,7 +312,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -323,7 +323,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -334,7 +334,7 @@
       {
         "hooks": [
           {
-            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nexec sh \"${CLAUDE_PLUGIN_ROOT}/launcher/hook.sh\" claude\n#>\nnode \"${CLAUDE_PLUGIN_ROOT}/dist/dispatcher.mjs\" claude; exit $LASTEXITCODE",
+            "command": "echo --% >/dev/null;: ' | out-null\n<#'\nb=\"${HOOKLOOM_BIN:-}\"\nif [ -z \"$b\" ] && [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ]; then IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" || true; fi\nif [ -z \"$b\" ] && [ -x \"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${CLAUDE_PLUGIN_ROOT}/bin/hookloom\"; fi\nexec \"${b:-hookloom}\" dispatch claude\n#>\n$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${CLAUDE_PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch claude; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }

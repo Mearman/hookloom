@@ -4,8 +4,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 3,
             "type": "command"
           }
@@ -16,8 +16,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -28,8 +28,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -40,8 +40,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -52,8 +52,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -64,8 +64,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -76,8 +76,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -88,8 +88,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -100,8 +100,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 3,
             "type": "command"
           }
@@ -112,8 +112,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -124,8 +124,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -136,8 +136,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -148,8 +148,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
@@ -160,8 +160,8 @@
       {
         "hooks": [
           {
-            "command": "sh \"$PLUGIN_ROOT/launcher/hook.sh\" codex",
-            "commandWindows": "node \"${PLUGIN_ROOT}/dist/dispatcher.mjs\" codex ; exit $LASTEXITCODE",
+            "command": "if [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x \"${PLUGIN_ROOT}/bin/hookloom\" ]; then b=\"${PLUGIN_ROOT}/bin/hookloom\"; else b=hookloom; fi; exec \"$b\" dispatch codex",
+            "commandWindows": "$b = $env:HOOKLOOM_BIN; if (-not $b -and (Test-Path \"${PLUGIN_ROOT}\\bin\\hookloom.exe\")) { $b = \"${PLUGIN_ROOT}\\bin\\hookloom.exe\" }; if (-not $b) { $b = \"hookloom\" }; & $b dispatch codex; exit $LASTEXITCODE",
             "timeout": 600,
             "type": "command"
           }
