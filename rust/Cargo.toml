@@ -1,6 +1,9 @@
 [workspace]
 resolver = "2"
-members = ["crates/hookloom-xtask"]
+members = [
+    "crates/hookloom-core",
+    "crates/hookloom-xtask",
+]
 
 [workspace.package]
 version = "0.0.0"
@@ -10,7 +13,16 @@ license = "MIT"
 repository = "https://github.com/Mearman/hookloom"
 
 [workspace.dependencies]
-serde_json = { version = "1", features = ["float_roundtrip", "raw_value"] }
+agent-session = { git = "https://github.com/ExaDev/agent-session.git", rev = "879f35105a2bd2e289110d68004415c8b83aaeea", default-features = false }
+fluent-uri = "0.4"
+glob = "0.3"
+jsonschema = { version = "0.66.1", default-features = false }
+regex = "1"
+serde = { version = "1", default-features = false, features = ["derive", "std"] }
+serde_json = { version = "1.0.157", features = ["float_roundtrip", "raw_value"] }
+sha2 = "0.10"
+thiserror = "2"
+ureq = { version = "3.6", default-features = false, features = ["native-tls"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
