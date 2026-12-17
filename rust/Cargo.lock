@@ -540,6 +540,7 @@ dependencies = [
 name = "hookloom-xtask"
 version = "0.0.0"
 dependencies = [
+ "hookloom-core",
  "serde_json",
 ]
 

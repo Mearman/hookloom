@@ -128,13 +128,13 @@ pub fn prepare_antigravity_source(
     let _ = fs::remove_dir_all(&staged);
     fs::create_dir_all(&staged)?;
 
-    for folder in [".antigravity-plugin", "hooks", "dist", "launcher"] {
+    for folder in [".antigravity-plugin", "hooks", "bin"] {
         let src_dir = package_root.join(folder);
         if src_dir.exists() {
             copy_dir_recursive(&src_dir, &staged.join(folder))?;
         }
     }
-    for file in ["hooks.json", "LICENSE", "README.md", "package.json"] {
+    for file in ["hooks.json", "LICENSE", "README.md"] {
         let src_file = package_root.join(file);
         if src_file.is_file() {
             fs::copy(&src_file, staged.join(file))?;

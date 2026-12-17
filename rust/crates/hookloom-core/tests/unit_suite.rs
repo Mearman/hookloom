@@ -210,12 +210,12 @@ fn paths_resolution_and_tilde() -> TestResult {
     )?;
 
     check_eq(
-        &expand_tilde("~/hooks/a.json", Path::new("/home/u")),
-        &PathBuf::from("/home/u/hooks/a.json"),
+        &expand_tilde("~/hooks/a.json", Path::new("/home/user")),
+        &PathBuf::from("/home/user/hooks/a.json"),
         "expand ~/ prefix",
     )?;
     check_eq(
-        &expand_tilde("~other/hooks/a.json", Path::new("/home/u")),
+        &expand_tilde("~other/hooks/a.json", Path::new("/home/user")),
         &PathBuf::from("~other/hooks/a.json"),
         "leave ~other untouched",
     )?;
@@ -411,7 +411,7 @@ fn registry_schema_validation_and_checking() -> TestResult {
 #[test]
 fn command_line_invocations_match_harness_rules() -> TestResult {
     let mut env = EnvMap::new();
-    env.insert("HOME".to_owned(), "/home/dev".to_owned());
+    env.insert("HOME".to_owned(), "/home/user".to_owned());
     env.insert("SHELL".to_owned(), "/bin/zsh".to_owned());
     env.insert(
         "COMSPEC".to_owned(),
@@ -546,7 +546,7 @@ fn command_line_invocations_match_harness_rules() -> TestResult {
             args: vec![
                 "/d".to_owned(),
                 "/c".to_owned(),
-                "/home/dev/bin/run".to_owned(),
+                "/home/user/bin/run".to_owned(),
             ],
         },
         "antigravity windows COMSPEC + tilde",
@@ -658,8 +658,8 @@ fn permission_rules_parsing_problems_and_matching() -> TestResult {
 
     let dirs = Directories {
         cwd: "/work/repo".to_owned(),
-        home: "/home/dev".to_owned(),
-        settings: "/home/dev/.claude".to_owned(),
+        home: "/home/user".to_owned(),
+        settings: "/home/user/.claude".to_owned(),
     };
 
     let bash_payload = parse_payload(
@@ -687,7 +687,7 @@ fn permission_rules_parsing_problems_and_matching() -> TestResult {
     )?;
 
     let read_settings = parse_payload(
-        r#"{"tool_name":"Read","tool_input":{"file_path":"/home/dev/.claude/settings.json"}}"#,
+        r#"{"tool_name":"Read","tool_input":{"file_path":"/home/user/.claude/settings.json"}}"#,
     )?;
     let settings_rule = parse_permission_rule("Read(/settings.json)").ok_or("settings anchor")?;
     check(
@@ -695,8 +695,9 @@ fn permission_rules_parsing_problems_and_matching() -> TestResult {
         "single leading slash anchors at settings directory",
     )?;
 
-    let read_home =
-        parse_payload(r#"{"tool_name":"Read","tool_input":{"file_path":"/home/dev/notes/a.md"}}"#)?;
+    let read_home = parse_payload(
+        r#"{"tool_name":"Read","tool_input":{"file_path":"/home/user/notes/a.md"}}"#,
+    )?;
     let home_rule = parse_permission_rule("Read(~/notes/*.md)").ok_or("home rule")?;
     check(
         permission_rule_matches(&home_rule, &read_home, &dirs),
@@ -754,8 +755,8 @@ fn select_handlers_aliases_monitor_if_and_when() -> TestResult {
     }))?;
     let dirs = Directories {
         cwd: "/work".to_owned(),
-        home: "/home/dev".to_owned(),
-        settings: "/home/dev/.claude".to_owned(),
+        home: "/home/user".to_owned(),
+        settings: "/home/user/.claude".to_owned(),
     };
 
     // Codex apply_patch aliases to Write

@@ -1,0 +1,38 @@
+[graph]
+all-features = true
+
+[advisories]
+ignore = []
+
+[licenses]
+unused-allowed-license = "deny"
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CDLA-Permissive-2.0",
+    "MIT",
+    "MIT-0",
+    "Unicode-3.0",
+    "Zlib",
+]
+
+[bans]
+multiple-versions = "deny"
+wildcards = "deny"
+allow-wildcard-paths = true
+skip = [
+    { crate = "base64@0.22.1", reason = "Required by agent-session core/codecs/store while ureq 3.6 uses base64 0.23.1" },
+    { crate = "hashbrown@0.16.1", reason = "Required by hashlink/rusqlite while referencing uses hashbrown 0.17" },
+    { crate = "syn@2.0.119", reason = "Required by strum_macros via jsonschema while serde_derive/ref-cast-impl use syn 3" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = [
+    "https://github.com/ExaDev/agent-session.git",
+    "https://github.com/ExaDev/crossmap.git",
+]

@@ -2,7 +2,7 @@
   "hookloom": {
     "PostInvocation": [
       {
-        "command": "set _=' & node ./dist/dispatcher.mjs antigravity & exit\n'\nexec sh ./launcher/hook.sh antigravity",
+        "command": "set _=' & (if defined HOOKLOOM_BIN (\"%HOOKLOOM_BIN%\" dispatch antigravity) else if exist \".\\bin\\hookloom.exe\" (\".\\bin\\hookloom.exe\" dispatch antigravity) else (hookloom dispatch antigravity)) & exit\n'\nif [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x ./bin/hookloom ]; then b=./bin/hookloom; else b=hookloom; fi; exec \"$b\" dispatch antigravity",
         "timeout": 600,
         "type": "command"
       }
@@ -11,7 +11,7 @@
       {
         "hooks": [
           {
-            "command": "set _=' & node ./dist/dispatcher.mjs antigravity & exit\n'\nexec sh ./launcher/hook.sh antigravity",
+            "command": "set _=' & (if defined HOOKLOOM_BIN (\"%HOOKLOOM_BIN%\" dispatch antigravity) else if exist \".\\bin\\hookloom.exe\" (\".\\bin\\hookloom.exe\" dispatch antigravity) else (hookloom dispatch antigravity)) & exit\n'\nif [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x ./bin/hookloom ]; then b=./bin/hookloom; else b=hookloom; fi; exec \"$b\" dispatch antigravity",
             "timeout": 600,
             "type": "command"
           }
@@ -21,7 +21,7 @@
     ],
     "PreInvocation": [
       {
-        "command": "set _=' & node ./dist/dispatcher.mjs antigravity & exit\n'\nexec sh ./launcher/hook.sh antigravity",
+        "command": "set _=' & (if defined HOOKLOOM_BIN (\"%HOOKLOOM_BIN%\" dispatch antigravity) else if exist \".\\bin\\hookloom.exe\" (\".\\bin\\hookloom.exe\" dispatch antigravity) else (hookloom dispatch antigravity)) & exit\n'\nif [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x ./bin/hookloom ]; then b=./bin/hookloom; else b=hookloom; fi; exec \"$b\" dispatch antigravity",
         "timeout": 600,
         "type": "command"
       }
@@ -30,7 +30,7 @@
       {
         "hooks": [
           {
-            "command": "set _=' & node ./dist/dispatcher.mjs antigravity & exit\n'\nexec sh ./launcher/hook.sh antigravity",
+            "command": "set _=' & (if defined HOOKLOOM_BIN (\"%HOOKLOOM_BIN%\" dispatch antigravity) else if exist \".\\bin\\hookloom.exe\" (\".\\bin\\hookloom.exe\" dispatch antigravity) else (hookloom dispatch antigravity)) & exit\n'\nif [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x ./bin/hookloom ]; then b=./bin/hookloom; else b=hookloom; fi; exec \"$b\" dispatch antigravity",
             "timeout": 600,
             "type": "command"
           }
@@ -40,14 +40,14 @@
     ],
     "SessionStart": [
       {
-        "command": "set _=' & node ./dist/dispatcher.mjs antigravity & exit\n'\nexec sh ./launcher/hook.sh antigravity",
+        "command": "set _=' & (if defined HOOKLOOM_BIN (\"%HOOKLOOM_BIN%\" dispatch antigravity) else if exist \".\\bin\\hookloom.exe\" (\".\\bin\\hookloom.exe\" dispatch antigravity) else (hookloom dispatch antigravity)) & exit\n'\nif [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x ./bin/hookloom ]; then b=./bin/hookloom; else b=hookloom; fi; exec \"$b\" dispatch antigravity",
         "timeout": 600,
         "type": "command"
       }
     ],
     "Stop": [
       {
-        "command": "set _=' & node ./dist/dispatcher.mjs antigravity & exit\n'\nexec sh ./launcher/hook.sh antigravity",
+        "command": "set _=' & (if defined HOOKLOOM_BIN (\"%HOOKLOOM_BIN%\" dispatch antigravity) else if exist \".\\bin\\hookloom.exe\" (\".\\bin\\hookloom.exe\" dispatch antigravity) else (hookloom dispatch antigravity)) & exit\n'\nif [ -n \"${HOOKLOOM_BIN:-}\" ]; then b=\"$HOOKLOOM_BIN\"; elif [ -r \"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" ] && IFS= read -r b <\"${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin\" && [ -n \"$b\" ]; then :; elif [ -x ./bin/hookloom ]; then b=./bin/hookloom; else b=hookloom; fi; exec \"$b\" dispatch antigravity",
         "timeout": 600,
         "type": "command"
       }
