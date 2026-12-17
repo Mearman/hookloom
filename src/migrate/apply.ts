@@ -41,7 +41,7 @@ const record = z.strictObject({
 
 type Backup = z.infer<typeof record>;
 
-const REGISTRY_SCHEMA_URL = "https://unpkg.com/hookloom/dist/registry.schema.json";
+const REGISTRY_SCHEMA_URL = "https://raw.githubusercontent.com/Mearman/hookloom/main/schemas/registry.schema.json";
 
 export const emptyRegistry = `${JSON.stringify({ $schema: REGISTRY_SCHEMA_URL, hooks: {} }, null, 2)}\n`;
 

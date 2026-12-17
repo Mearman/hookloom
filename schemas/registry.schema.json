@@ -1,0 +1,605 @@
+{
+  "$defs": {
+    "Environment": {
+      "additionalProperties": {
+        "pattern": "^[^\\u0000]*$",
+        "type": "string"
+      },
+      "propertyNames": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "type": "object"
+    },
+    "Group": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "env": {
+              "$ref": "#/$defs/Environment"
+            },
+            "harnesses": {
+              "$ref": "#/$defs/Harnesses"
+            },
+            "hooks": {
+              "items": {
+                "$ref": "#/$defs/Handler"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "matcher": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "harnesses",
+            "hooks"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "command": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "env": {
+              "$ref": "#/$defs/Environment"
+            },
+            "harnesses": {
+              "$ref": "#/$defs/Harnesses"
+            },
+            "matcher": {
+              "type": "string"
+            },
+            "timeout": {
+              "$ref": "#/$defs/PositiveNumber"
+            }
+          },
+          "required": [
+            "harnesses",
+            "command"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Groups": {
+      "items": {
+        "$ref": "#/$defs/Group"
+      },
+      "type": "array"
+    },
+    "Handler": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "additionalContextLimit": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "args": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "async": {
+              "type": "boolean"
+            },
+            "asyncRewake": {
+              "type": "boolean"
+            },
+            "cache": {
+              "additionalProperties": false,
+              "properties": {
+                "inputs": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "key": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "replay": {
+                  "type": "boolean"
+                },
+                "ttl": {
+                  "$ref": "#/$defs/PositiveNumber"
+                }
+              },
+              "required": [
+                "ttl"
+              ],
+              "type": "object"
+            },
+            "command": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "commandWindows": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "env": {
+              "$ref": "#/$defs/Environment"
+            },
+            "if": {
+              "type": "string"
+            },
+            "onFailure": {
+              "enum": [
+                "block",
+                "continue"
+              ],
+              "type": "string"
+            },
+            "repeat": {
+              "additionalProperties": false,
+              "properties": {
+                "ignore_digits": {
+                  "type": "boolean"
+                },
+                "window_seconds": {
+                  "$ref": "#/$defs/PositiveNumber"
+                }
+              },
+              "required": [
+                "window_seconds"
+              ],
+              "type": "object"
+            },
+            "shell": {
+              "enum": [
+                "bash",
+                "powershell"
+              ],
+              "type": "string"
+            },
+            "statusMessage": {
+              "type": "string"
+            },
+            "timeout": {
+              "$ref": "#/$defs/PositiveNumber"
+            },
+            "type": {
+              "const": "command"
+            },
+            "when": {
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "pattern": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "field",
+                "pattern"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "command"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "allowedEnvVars": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "cache": {
+              "additionalProperties": false,
+              "properties": {
+                "inputs": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "key": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "replay": {
+                  "type": "boolean"
+                },
+                "ttl": {
+                  "$ref": "#/$defs/PositiveNumber"
+                }
+              },
+              "required": [
+                "ttl"
+              ],
+              "type": "object"
+            },
+            "env": {
+              "$ref": "#/$defs/Environment"
+            },
+            "headers": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "if": {
+              "type": "string"
+            },
+            "onFailure": {
+              "enum": [
+                "block",
+                "continue"
+              ],
+              "type": "string"
+            },
+            "repeat": {
+              "additionalProperties": false,
+              "properties": {
+                "ignore_digits": {
+                  "type": "boolean"
+                },
+                "window_seconds": {
+                  "$ref": "#/$defs/PositiveNumber"
+                }
+              },
+              "required": [
+                "window_seconds"
+              ],
+              "type": "object"
+            },
+            "statusMessage": {
+              "type": "string"
+            },
+            "timeout": {
+              "$ref": "#/$defs/PositiveNumber"
+            },
+            "type": {
+              "const": "http"
+            },
+            "url": {
+              "format": "uri",
+              "pattern": "^https?://",
+              "type": "string"
+            },
+            "when": {
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "pattern": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "field",
+                "pattern"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "url"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Harnesses": {
+      "items": {
+        "enum": [
+          "claude",
+          "codex",
+          "antigravity"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "PositiveNumber": {
+      "exclusiveMinimum": 0,
+      "type": "number"
+    }
+  },
+  "$id": "https://raw.githubusercontent.com/Mearman/hookloom/main/schemas/registry.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Configuration schema for Mearman/hookloom multi-harness hook registries covering Claude Code, Codex, and Antigravity.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "env": {
+              "$ref": "#/$defs/Environment"
+            }
+          },
+          "type": "object"
+        },
+        "hooks": {
+          "additionalProperties": false,
+          "properties": {
+            "ConfigChange": {
+              "$ref": "#/$defs/Groups"
+            },
+            "CwdChanged": {
+              "$ref": "#/$defs/Groups"
+            },
+            "DirectoryAdded": {
+              "$ref": "#/$defs/Groups"
+            },
+            "Elicitation": {
+              "$ref": "#/$defs/Groups"
+            },
+            "ElicitationResult": {
+              "$ref": "#/$defs/Groups"
+            },
+            "FileChanged": {
+              "$ref": "#/$defs/Groups"
+            },
+            "InstructionsLoaded": {
+              "$ref": "#/$defs/Groups"
+            },
+            "Interrupt": {
+              "$ref": "#/$defs/Groups"
+            },
+            "MessageDisplay": {
+              "$ref": "#/$defs/Groups"
+            },
+            "Notification": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PermissionDenied": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PermissionRequest": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PostCompact": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PostInvocation": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PostModelRequest": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PostModelSwitch": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PostToolBatch": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PostToolUse": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PostToolUseFailure": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PreCompact": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PreInvocation": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PreModelRequest": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PreModelSwitch": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PreSkillShellCommand": {
+              "$ref": "#/$defs/Groups"
+            },
+            "PreToolUse": {
+              "$ref": "#/$defs/Groups"
+            },
+            "SessionEnd": {
+              "$ref": "#/$defs/Groups"
+            },
+            "SessionStart": {
+              "$ref": "#/$defs/Groups"
+            },
+            "Setup": {
+              "$ref": "#/$defs/Groups"
+            },
+            "Stop": {
+              "$ref": "#/$defs/Groups"
+            },
+            "StopFailure": {
+              "$ref": "#/$defs/Groups"
+            },
+            "SubagentStart": {
+              "$ref": "#/$defs/Groups"
+            },
+            "SubagentStop": {
+              "$ref": "#/$defs/Groups"
+            },
+            "TaskCompleted": {
+              "$ref": "#/$defs/Groups"
+            },
+            "TaskCreated": {
+              "$ref": "#/$defs/Groups"
+            },
+            "TeammateIdle": {
+              "$ref": "#/$defs/Groups"
+            },
+            "UserPromptExpansion": {
+              "$ref": "#/$defs/Groups"
+            },
+            "UserPromptSubmit": {
+              "$ref": "#/$defs/Groups"
+            },
+            "WorktreeCreate": {
+              "$ref": "#/$defs/Groups"
+            },
+            "WorktreeRemove": {
+              "$ref": "#/$defs/Groups"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "hooks"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "ConfigChange": {
+          "$ref": "#/$defs/Groups"
+        },
+        "CwdChanged": {
+          "$ref": "#/$defs/Groups"
+        },
+        "DirectoryAdded": {
+          "$ref": "#/$defs/Groups"
+        },
+        "Elicitation": {
+          "$ref": "#/$defs/Groups"
+        },
+        "ElicitationResult": {
+          "$ref": "#/$defs/Groups"
+        },
+        "FileChanged": {
+          "$ref": "#/$defs/Groups"
+        },
+        "InstructionsLoaded": {
+          "$ref": "#/$defs/Groups"
+        },
+        "Interrupt": {
+          "$ref": "#/$defs/Groups"
+        },
+        "MessageDisplay": {
+          "$ref": "#/$defs/Groups"
+        },
+        "Notification": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PermissionDenied": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PermissionRequest": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PostCompact": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PostInvocation": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PostModelRequest": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PostModelSwitch": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PostToolBatch": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PostToolUse": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PostToolUseFailure": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PreCompact": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PreInvocation": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PreModelRequest": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PreModelSwitch": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PreSkillShellCommand": {
+          "$ref": "#/$defs/Groups"
+        },
+        "PreToolUse": {
+          "$ref": "#/$defs/Groups"
+        },
+        "SessionEnd": {
+          "$ref": "#/$defs/Groups"
+        },
+        "SessionStart": {
+          "$ref": "#/$defs/Groups"
+        },
+        "Setup": {
+          "$ref": "#/$defs/Groups"
+        },
+        "Stop": {
+          "$ref": "#/$defs/Groups"
+        },
+        "StopFailure": {
+          "$ref": "#/$defs/Groups"
+        },
+        "SubagentStart": {
+          "$ref": "#/$defs/Groups"
+        },
+        "SubagentStop": {
+          "$ref": "#/$defs/Groups"
+        },
+        "TaskCompleted": {
+          "$ref": "#/$defs/Groups"
+        },
+        "TaskCreated": {
+          "$ref": "#/$defs/Groups"
+        },
+        "TeammateIdle": {
+          "$ref": "#/$defs/Groups"
+        },
+        "UserPromptExpansion": {
+          "$ref": "#/$defs/Groups"
+        },
+        "UserPromptSubmit": {
+          "$ref": "#/$defs/Groups"
+        },
+        "WorktreeCreate": {
+          "$ref": "#/$defs/Groups"
+        },
+        "WorktreeRemove": {
+          "$ref": "#/$defs/Groups"
+        },
+        "env": {
+          "$ref": "#/$defs/Environment"
+        }
+      },
+      "type": "object"
+    }
+  ],
+  "title": "hookloom Registry"
+}

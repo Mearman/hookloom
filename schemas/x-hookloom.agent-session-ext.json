@@ -1,0 +1,165 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ExaDev/agent-session/main/schema/agent-session-extension.schema.json",
+  "capabilities": {
+    "destructive_compaction": false,
+    "supports_append_only_tail": true,
+    "supports_checkpoints": false,
+    "supports_reasoning_blocks": false,
+    "supports_subagents": true,
+    "supports_tunneling": false,
+    "topology": "linear",
+    "tunnel_mechanism": null
+  },
+  "degradation_codes": [
+    {
+      "code": "X_HOOKLOOM_REPEAT_STATE_RESET",
+      "default_severity": "info",
+      "description": "Local repeat suppression window expired or could not be mapped to the target harness."
+    },
+    {
+      "code": "X_HOOKLOOM_SYNC_DEFERRED_TIMEOUT",
+      "default_severity": "warning",
+      "description": "Synchronous hook budget elapsed; delta synchronization was handed off to background worker."
+    }
+  ],
+  "description": "User-defined Agent Session extension for hookloom dispatcher telemetry, repeat suppression state, stalled-stop guards, and cross-harness sync triggers.",
+  "display_name": "hookloom Lifecycle Dispatcher",
+  "harness_id": "x-hookloom",
+  "homepage": "https://github.com/Mearman/hookloom",
+  "manifest_version": "1.0.0",
+  "schemas": {
+    "custom_entries": {
+      "x-hookloom.event.v1": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "enum": [
+              "allow",
+              "deny",
+              "block",
+              "continue",
+              "silent"
+            ],
+            "type": "string"
+          },
+          "dropped_stalled_stop": {
+            "type": "boolean"
+          },
+          "duration_ms": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "event": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "handler_type": {
+            "enum": [
+              "command",
+              "http"
+            ],
+            "type": "string"
+          },
+          "harness": {
+            "enum": [
+              "claude",
+              "codex",
+              "antigravity"
+            ],
+            "type": "string"
+          },
+          "suppressed_repeat": {
+            "type": "boolean"
+          },
+          "sync_dispatched": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "harness",
+          "event",
+          "handler_type",
+          "decision"
+        ],
+        "title": "hookloom Lifecycle Dispatch Event",
+        "type": "object"
+      }
+    },
+    "harness_state": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "canonical_session_id": {
+          "description": "Canonical agent-session ID binding repeat, pressure, and stalled-stop state across harnesses.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "drop_stalled_stop": {
+          "type": "boolean"
+        },
+        "last_stop_block_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_tool_call_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pressure_counters": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "repeat_windows": {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "at": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "digest": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "digest",
+              "at"
+            ],
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "sync_cursor_epoch": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "canonical_session_id"
+      ],
+      "title": "hookloom Dispatcher State",
+      "type": "object"
+    }
+  },
+  "spec_version": "1.0.0",
+  "storage": {
+    "discovery_paths": [
+      "~/.config/hookloom/registry.json",
+      "~/.local/state/hookloom/*.json"
+    ],
+    "file_extensions": [
+      ".json"
+    ],
+    "kind": "multi_file"
+  },
+  "version": "1.0.0"
+}

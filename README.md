@@ -37,7 +37,7 @@ The registry is `hookloom/registry.json` in your configuration directory (`~/.co
 
 ```json
 {
-  "$schema": "https://unpkg.com/hookloom/dist/registry.schema.json",
+  "$schema": "https://raw.githubusercontent.com/Mearman/hookloom/main/schemas/registry.schema.json",
   "hooks": {
     "PreToolUse": [
       {

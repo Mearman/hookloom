@@ -9,3 +9,4 @@ coverage/
 .claude-plugin/plugin.json
 .codex-plugin/
 .antigravity-plugin/
+rust/target/
