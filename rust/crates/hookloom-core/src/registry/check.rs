@@ -2,6 +2,7 @@
 
 use crate::dispatch::permission_rule::permission_rule_problem;
 use crate::events::{EventContract, Harness, event_contract};
+use crate::matcher::matches_everything;
 use crate::registry::schema::{Group, Handler, Registry, handlers_of};
 use regex::Regex;
 
@@ -168,7 +169,7 @@ fn group_problems(harness: Harness, event: &str, group: &Group) -> Vec<String> {
         if contract.match_field.is_none() {
             problems.push(format!("{harness} does not support matchers on this event"));
         }
-        if Regex::new(matcher).is_err() {
+        if !matches_everything(matcher) && Regex::new(matcher).is_err() {
             let quoted = serde_json::to_string(matcher).unwrap_or_else(|_| format!("{matcher:?}"));
             problems.push(format!(
                 "matcher {quoted} is not a valid regular expression"

@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "crates/hookloom-core",
+    "crates/hookloom-cli",
     "crates/hookloom-xtask",
 ]
 
@@ -16,6 +17,7 @@ repository = "https://github.com/Mearman/hookloom"
 agent-session = { git = "https://github.com/ExaDev/agent-session.git", rev = "879f35105a2bd2e289110d68004415c8b83aaeea", default-features = false }
 fluent-uri = "0.4"
 glob = "0.3"
+hookloom-core = { path = "crates/hookloom-core", default-features = false }
 jsonschema = { version = "0.66.1", default-features = false }
 regex = "1"
 serde = { version = "1", default-features = false, features = ["derive", "std"] }

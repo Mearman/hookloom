@@ -1132,3 +1132,28 @@ fn combine_policies_precedence_and_antigravity_merges() -> TestResult {
     check(empty_resp.stdout.is_empty(), "empty combine empty stdout")?;
     Ok(())
 }
+
+#[test]
+fn wildcard_star_matcher_is_valid_when_event_supports_matchers() -> TestResult {
+    let reg = parse_reg(json!({
+        "PreToolUse": [
+            { "harnesses": ["antigravity"], "matcher": "*", "command": "echo pre-agy" },
+            { "harnesses": ["claude"], "matcher": "*", "command": "echo pre-claude" },
+            { "harnesses": ["codex"], "matcher": "*", "command": "echo pre-codex" }
+        ]
+    }))?;
+    let problems = check_registry(&reg, &Harness::ALL);
+    check(
+        problems.is_empty(),
+        &format!("expected '*' matcher on PreToolUse to be valid, got: {problems:?}"),
+    )?;
+
+    let stop_reg = parse_reg(json!({
+        "Stop": [
+            { "harnesses": ["claude"], "matcher": "*", "command": "echo stop" }
+        ]
+    }))?;
+    let stop_problems = check_registry(&stop_reg, &[Harness::Claude]);
+    check_eq(&stop_problems.len(), &1, "'*' on Stop still rejected")?;
+    Ok(())
+}
