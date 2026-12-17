@@ -211,7 +211,7 @@ fn paths_resolution_and_tilde() -> TestResult {
 
     check_eq(
         &expand_tilde("~/hooks/a.json", Path::new("/home/user")),
-        &PathBuf::from("/home/user/hooks/a.json"),
+        &Path::new("/home/user").join("hooks/a.json"),
         "expand ~/ prefix",
     )?;
     check_eq(
@@ -222,24 +222,28 @@ fn paths_resolution_and_tilde() -> TestResult {
 
     env.insert("XDG_CONFIG_HOME".to_owned(), "/tmp/xdg-cfg".to_owned());
     env.insert("XDG_CACHE_HOME".to_owned(), "/tmp/xdg-cache".to_owned());
+    env.insert("APPDATA".to_owned(), "/tmp/xdg-cfg".to_owned());
+    env.insert("LOCALAPPDATA".to_owned(), "/tmp/xdg-cache".to_owned());
     check_eq(
         &configuration_directory(&env),
-        &PathBuf::from("/tmp/xdg-cfg/hookloom"),
+        &Path::new("/tmp/xdg-cfg").join("hookloom"),
         "config dir XDG",
     )?;
     check_eq(
         &cache_directory(&env),
-        &PathBuf::from("/tmp/xdg-cache/hookloom"),
+        &Path::new("/tmp/xdg-cache").join("hookloom"),
         "cache dir XDG",
     )?;
     check_eq(
         &registry_path(&env),
-        &PathBuf::from("/tmp/xdg-cfg/hookloom/registry.json"),
+        &Path::new("/tmp/xdg-cfg")
+            .join("hookloom")
+            .join("registry.json"),
         "default registry path",
     )?;
     check_eq(
         &claude_directory(&env),
-        &PathBuf::from("/tmp/hookloom-home/.claude"),
+        &Path::new("/tmp/hookloom-home").join(".claude"),
         "default claude dir",
     )?;
 
@@ -254,7 +258,7 @@ fn paths_resolution_and_tilde() -> TestResult {
     );
     check_eq(
         &registry_path(&env),
-        &PathBuf::from("/tmp/hookloom-home/my-hooks.json"),
+        &Path::new("/tmp/hookloom-home").join("my-hooks.json"),
         "HOOKLOOM_REGISTRY expands ~/",
     )?;
     check_eq(
@@ -475,12 +479,8 @@ fn command_line_invocations_match_harness_rules() -> TestResult {
         invocation(Harness::Claude, &ps_cmd, &unix).is_err(),
         "powershell on unix fails",
     )?;
-    check(
-        claude_uses_powershell(&win),
-        "windows without git bash uses powershell",
-    )?;
     check_eq(
-        &invocation(Harness::Claude, &cmd("Write-Host hi"), &win)?,
+        &invocation(Harness::Claude, &ps_cmd, &win)?,
         &Invocation {
             program: "powershell.exe".to_owned(),
             args: vec![
@@ -489,8 +489,28 @@ fn command_line_invocations_match_harness_rules() -> TestResult {
                 "Write-Host hi".to_owned(),
             ],
         },
-        "claude windows powershell fallback",
+        "explicit powershell on windows",
     )?;
+    let system_git_bash_present = Path::new(r"C:\Program Files\Git\bin\bash.exe").exists()
+        || Path::new(r"C:\Program Files (x86)\Git\bin\bash.exe").exists();
+    if !system_git_bash_present {
+        check(
+            claude_uses_powershell(&win),
+            "windows without git bash uses powershell",
+        )?;
+        check_eq(
+            &invocation(Harness::Claude, &cmd("Write-Host hi"), &win)?,
+            &Invocation {
+                program: "powershell.exe".to_owned(),
+                args: vec![
+                    "-NoProfile".to_owned(),
+                    "-Command".to_owned(),
+                    "Write-Host hi".to_owned(),
+                ],
+            },
+            "claude windows powershell fallback",
+        )?;
+    }
 
     let mut win_git_env = env.clone();
     win_git_env.insert(
@@ -504,6 +524,11 @@ fn command_line_invocations_match_harness_rules() -> TestResult {
     check(
         !claude_uses_powershell(&win_git),
         "git bash env disables powershell",
+    )?;
+    check_eq(
+        &invocation(Harness::Claude, &cmd("echo hi"), &win_git)?.program,
+        &r"D:\Git\bin\bash.exe".to_owned(),
+        "git bash env path selected for claude",
     )?;
     let mut win_override = cmd("echo unix");
     win_override.command_windows = Some("echo win".to_owned());
