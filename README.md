@@ -1,5 +1,7 @@
 # hookloom
 
+[![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)](https://github.com/Mearman/hookloom) [![Release](https://img.shields.io/github/v/release/Mearman/hookloom)](https://github.com/Mearman/hookloom/releases/latest) [![CI](https://img.shields.io/github/actions/workflow/status/Mearman/hookloom/ci.yml?branch=main)](https://github.com/Mearman/hookloom/actions) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 One hook registry for Claude Code, Codex and Antigravity.
 
 It is for people who keep their own hooks and use any of these harnesses on one machine or several. Each harness installs hookloom as a plugin. The plugin registers a single pure-Rust dispatcher on its lifecycle events, and the dispatcher runs whatever your registry lists for the event, so a hook is written once and applies across harnesses.
