@@ -368,7 +368,8 @@ jobs:
           VERSION: ${{ needs.version.outputs.version || '0.0.0' }}
         run: |
           set -euo pipefail
-          tar -xzf "$RUNNER_TEMP/dist/hookloom.tgz" -C "$RUNNER_TEMP"
+          # A relative archive path, because GNU tar on Windows reads the drive letter of an absolute one as a remote host.
+          (cd "$RUNNER_TEMP" && tar -xzf dist/hookloom.tgz)
           cargo run --manifest-path rust/Cargo.toml --locked -p hookloom-xtask -- smoke "$RUNNER_TEMP/package" "$VERSION"
 
   # Publishes the proven tarball to npm through trusted publishing, with no stored token, then records the release as a tag and a GitHub release at this commit. Nothing is committed back: the version exists only in the tag and the published package. Each step skips what an earlier attempt already did, so a failed run is re-run as it is.
