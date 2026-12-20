@@ -31,7 +31,9 @@ pub struct Response {
 
 type JsonMap = Map<String, Value>;
 
-fn is_policy_exempt(event: &str) -> bool {
+/// Whether `event` ignores `onFailure: "block"` and keeps a failing handler's own result (`continue` still applies).
+#[must_use]
+pub fn is_policy_exempt(event: &str) -> bool {
     matches!(
         event,
         "Stop" | "SubagentStop" | "TaskCompleted" | "TeammateIdle"
@@ -79,7 +81,27 @@ fn invalid_json(text: &str) -> bool {
     text.starts_with('{') && parse_object(text).is_none()
 }
 
-fn apply_policy(event: &str, outcome: &Outcome) -> HookResult {
+/// Antigravity's refusal for `event`, as the protojson its strict parser accepts, or `None` when the event has no way to refuse.
+fn antigravity_refusal(event: &str, message: &str) -> Option<Value> {
+    match event {
+        "PreToolUse" => Some(json!({ "decision": "deny", "reason": message })),
+        "PreInvocation" | "PostInvocation" => Some(json!({
+            "injectSteps": [{ "errorMessage": { "userMessage": message } }],
+            "terminationBehavior": "terminate",
+        })),
+        _ => None,
+    }
+}
+
+/// Whether `onFailure: "block"` can turn a failing handler into a refusal on `harness`'s `event`.
+///
+/// For Claude Code and Codex the refusal is exit status 2 (or a `PermissionRequest` denial), passed on any event just as a handler's own exit 2 is; Antigravity ignores exit status and has a refusal shape only on `PreToolUse`, `PreInvocation` and `PostInvocation`.
+#[must_use]
+pub fn failure_can_block(harness: Harness, event: &str) -> bool {
+    harness != Harness::Antigravity || antigravity_refusal(event, "").is_some()
+}
+
+fn apply_policy(harness: Harness, event: &str, outcome: &Outcome) -> HookResult {
     let result = &outcome.result;
     let failure = result.failed
         || (result.code != 0 && result.code != BLOCKING_CODE)
@@ -112,6 +134,18 @@ fn apply_policy(event: &str, outcome: &Outcome) -> HookResult {
     } else {
         result.stderr.clone()
     };
+    if harness == Harness::Antigravity {
+        // `check_registry` rejects `block` wherever `failure_can_block` is false, so a loaded registry never reaches this arm.
+        let Some(refusal) = antigravity_refusal(event, message.trim()) else {
+            return result.clone();
+        };
+        return HookResult {
+            code: 0,
+            stdout: refusal.to_string(),
+            stderr: String::new(),
+            ..result.clone()
+        };
+    }
     if event == "PermissionRequest" {
         let denial = json!({
             "hookSpecificOutput": {
@@ -556,7 +590,7 @@ pub fn combine(harness: Harness, event: &str, outcomes: &[Outcome]) -> Response 
     let settled: Vec<Outcome> = outcomes
         .iter()
         .map(|o| Outcome {
-            result: apply_policy(event, o),
+            result: apply_policy(harness, event, o),
             ..o.clone()
         })
         .collect();

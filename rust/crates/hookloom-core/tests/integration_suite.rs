@@ -1130,3 +1130,137 @@ fn cross_harness_transcript_continuity_ext_schema_and_sync_worker() -> TestResul
     )?;
     Ok(())
 }
+
+#[test]
+fn on_failure_end_to_end_on_codex_and_antigravity() -> TestResult {
+    let tmp = TempDir::new("on-failure")?;
+    let cache_dir = tmp.path.join("cache");
+    fs::create_dir_all(&cache_dir)?;
+    let reg_path = tmp.path.join("registry.json");
+    let guard = |policy: Option<&str>, command: &str| {
+        let mut handler = json!({ "type": "command", "command": command, "timeout": 0.2 });
+        if let Some(policy) = policy {
+            handler["onFailure"] = json!(policy);
+        }
+        handler
+    };
+    let mut events = serde_json::Map::new();
+    let mut pre_tool = Vec::new();
+    for (harness, prefix) in [("codex", "Codex"), ("antigravity", "Agy")] {
+        for (policy, suffix) in [
+            (Some("block"), "Block"),
+            (Some("continue"), "Continue"),
+            (None, "Unset"),
+        ] {
+            pre_tool.push(json!({
+                "harnesses": [harness],
+                "matcher": format!("{prefix}Timeout{suffix}"),
+                "hooks": [guard(policy, "sleep 5")]
+            }));
+            pre_tool.push(json!({
+                "harnesses": [harness],
+                "matcher": format!("{prefix}Exit1{suffix}"),
+                "hooks": [guard(policy, "echo broken >&2; exit 1")]
+            }));
+        }
+    }
+    events.insert("PreToolUse".to_owned(), Value::Array(pre_tool));
+    fs::write(&reg_path, Value::Object(events).to_string())?;
+
+    let mut env = EnvMap::new();
+    env.insert("PATH".to_owned(), std::env::var("PATH").unwrap_or_default());
+    env.insert("HOME".to_owned(), tmp.path.to_string_lossy().into_owned());
+    env.insert(
+        "HOOKLOOM_CACHE_DIR".to_owned(),
+        cache_dir.to_string_lossy().into_owned(),
+    );
+    env.insert(
+        "HOOKLOOM_REGISTRY".to_owned(),
+        reg_path.to_string_lossy().into_owned(),
+    );
+    let engine = Engine::builder().state_root(&cache_dir).build();
+    let run = |harness: Harness, tool: &str| -> Result<Response, Box<dyn std::error::Error>> {
+        let raw = if harness == Harness::Antigravity {
+            json!({ "hookEventName": "PreToolUse", "conversationId": "c-onf", "toolCall": { "id": "t1", "name": tool, "args": {} } })
+        } else {
+            json!({ "hook_event_name": "PreToolUse", "session_id": "s-onf", "tool_name": tool, "tool_input": {} })
+        };
+        Ok(dispatch_with(
+            harness,
+            &raw.to_string(),
+            &env,
+            Some(&engine),
+            None,
+        )?)
+    };
+
+    let timeout_note = "Hook command timed out after 0.2 seconds: sleep 5\n";
+
+    let codex_timeout = run(Harness::Codex, "CodexTimeoutBlock")?;
+    check_eq(
+        &codex_timeout,
+        &Response {
+            code: BLOCKING_CODE,
+            stdout: String::new(),
+            stderr: timeout_note.to_owned(),
+        },
+        "codex timeout under block exits 2 with the reason on stderr",
+    )?;
+    let codex_exit1 = run(Harness::Codex, "CodexExit1Block")?;
+    check_eq(
+        &codex_exit1.code,
+        &BLOCKING_CODE,
+        "codex exit 1 under block exits 2",
+    )?;
+    check_eq(
+        &codex_exit1.stderr,
+        &"broken\n".to_owned(),
+        "codex block keeps the handler's stderr",
+    )?;
+
+    let agy_timeout = run(Harness::Antigravity, "AgyTimeoutBlock")?;
+    check_eq(
+        &agy_timeout.code,
+        &0,
+        "antigravity timeout under block exits 0",
+    )?;
+    check_eq(
+        &serde_json::from_str::<Value>(&agy_timeout.stdout)?,
+        &json!({ "decision": "deny", "reason": timeout_note.trim() }),
+        "antigravity timeout under block denies the tool call",
+    )?;
+    let agy_exit1 = run(Harness::Antigravity, "AgyExit1Block")?;
+    check_eq(
+        &serde_json::from_str::<Value>(&agy_exit1.stdout)?,
+        &json!({ "decision": "deny", "reason": "broken" }),
+        "antigravity exit 1 under block denies the tool call",
+    )?;
+
+    for (harness, prefix) in [(Harness::Codex, "Codex"), (Harness::Antigravity, "Agy")] {
+        for kind in ["Timeout", "Exit1"] {
+            let passed = run(harness, &format!("{prefix}{kind}Continue"))?;
+            check_eq(
+                &passed.code,
+                &0,
+                &format!("{harness} {kind} under continue exits 0"),
+            )?;
+            check(
+                passed.stdout.is_empty(),
+                &format!("{harness} {kind} under continue writes no decision"),
+            )?;
+        }
+        let unset_timeout = run(harness, &format!("{prefix}TimeoutUnset"))?;
+        check_eq(
+            &unset_timeout.code,
+            &124,
+            &format!("{harness} timeout without onFailure passes 124 through"),
+        )?;
+        let unset_exit1 = run(harness, &format!("{prefix}Exit1Unset"))?;
+        check_eq(
+            &unset_exit1.code,
+            &1,
+            &format!("{harness} exit 1 without onFailure passes 1 through"),
+        )?;
+    }
+    Ok(())
+}

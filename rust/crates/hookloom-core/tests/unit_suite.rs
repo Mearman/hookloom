@@ -1183,3 +1183,193 @@ fn wildcard_star_matcher_is_valid_when_event_supports_matchers() -> TestResult {
     check_eq(&stop_problems.len(), &1, "'*' on Stop still rejected")?;
     Ok(())
 }
+
+fn failed_outcome(code: i32, timed_out: bool, on_failure: Option<OnFailure>) -> Outcome {
+    Outcome {
+        result: HookResult {
+            code,
+            stderr: "guard timed out\n".to_owned(),
+            failed: timed_out,
+            timed_out,
+            ..HookResult::silent()
+        },
+        on_failure,
+        background: false,
+        restricted: false,
+    }
+}
+
+fn allowing_outcome(stdout: &str) -> Outcome {
+    Outcome {
+        result: HookResult {
+            stdout: stdout.to_owned(),
+            ..HookResult::silent()
+        },
+        on_failure: None,
+        background: false,
+        restricted: false,
+    }
+}
+
+#[test]
+fn on_failure_passes_registry_validation_on_codex_and_antigravity() -> TestResult {
+    let reg = parse_reg(json!({
+        "PreToolUse": [
+            { "harnesses": ["codex"], "matcher": "Bash", "hooks": [{ "type": "command", "command": "guard", "onFailure": "block" }] },
+            { "harnesses": ["antigravity"], "matcher": "run_command", "hooks": [{ "type": "command", "command": "guard", "onFailure": "block" }] },
+            { "harnesses": ["codex", "antigravity"], "hooks": [{ "type": "command", "command": "audit", "onFailure": "continue" }] }
+        ],
+        "PreInvocation": [{ "harnesses": ["antigravity"], "hooks": [{ "type": "command", "command": "gate", "onFailure": "block" }] }],
+        "PostInvocation": [{ "harnesses": ["antigravity"], "hooks": [{ "type": "command", "command": "gate", "onFailure": "block" }] }],
+        "Stop": [{ "harnesses": ["codex", "antigravity"], "hooks": [{ "type": "command", "command": "gate", "onFailure": "block" }] }],
+        "SessionStart": [{ "harnesses": ["codex", "antigravity"], "hooks": [{ "type": "command", "command": "context", "onFailure": "continue" }] }],
+        "PostToolUse": [
+            { "harnesses": ["codex"], "hooks": [{ "type": "command", "command": "lint", "onFailure": "block" }] },
+            { "harnesses": ["antigravity"], "hooks": [{ "type": "command", "command": "lint", "onFailure": "continue" }] }
+        ]
+    }))?;
+    let problems = check_registry(&reg, &Harness::ALL);
+    check(
+        problems.is_empty(),
+        &format!("onFailure must validate on codex and antigravity, got: {problems:?}"),
+    )
+}
+
+#[test]
+fn on_failure_block_is_rejected_where_antigravity_cannot_refuse() -> TestResult {
+    let reg = parse_reg(json!({
+        "SessionStart": [{ "harnesses": ["antigravity"], "hooks": [{ "type": "command", "command": "context", "onFailure": "block" }] }],
+        "PostToolUse": [{ "harnesses": ["antigravity"], "hooks": [{ "type": "command", "command": "lint", "onFailure": "block" }] }]
+    }))?;
+    let problems = check_registry(&reg, &Harness::ALL);
+    let events: Vec<&str> = problems.iter().map(|p| p.event.as_str()).collect();
+    check_eq(
+        &events,
+        &vec!["PostToolUse", "SessionStart"],
+        "one problem per event Antigravity cannot refuse",
+    )?;
+    for problem in &problems {
+        check_eq(
+            &problem.message,
+            &format!(
+                "antigravity cannot refuse {}, so onFailure must be continue",
+                problem.event
+            ),
+            "refusal problem message",
+        )?;
+    }
+    Ok(())
+}
+
+#[test]
+fn on_failure_block_refuses_in_codex_protocol() -> TestResult {
+    for (code, timed_out) in [(124, true), (1, false)] {
+        let resp = combine(
+            Harness::Codex,
+            "PreToolUse",
+            &[
+                allowing_outcome(""),
+                failed_outcome(code, timed_out, Some(OnFailure::Block)),
+            ],
+        );
+        check_eq(
+            &resp,
+            &Response {
+                code: BLOCKING_CODE,
+                stdout: String::new(),
+                stderr: "guard timed out\n".to_owned(),
+            },
+            &format!("codex PreToolUse exit {code} under block refuses with exit 2"),
+        )?;
+    }
+    let permission = combine(
+        Harness::Codex,
+        "PermissionRequest",
+        &[failed_outcome(124, true, Some(OnFailure::Block))],
+    );
+    check_eq(
+        &permission.code,
+        &0,
+        "codex PermissionRequest denial exits 0",
+    )?;
+    check_eq(
+        &serde_json::from_str::<Value>(&permission.stdout)?,
+        &json!({ "hookSpecificOutput": { "hookEventName": "PermissionRequest", "decision": { "behavior": "deny", "message": "guard timed out" } } }),
+        "codex PermissionRequest denial shape",
+    )
+}
+
+#[test]
+fn on_failure_block_refuses_in_antigravity_protocol() -> TestResult {
+    for (code, timed_out) in [(124, true), (1, false)] {
+        let resp = combine(
+            Harness::Antigravity,
+            "PreToolUse",
+            &[
+                allowing_outcome(r#"{"decision":"allow"}"#),
+                failed_outcome(code, timed_out, Some(OnFailure::Block)),
+            ],
+        );
+        check_eq(
+            &resp,
+            &Response {
+                code: 0,
+                stdout: "{\"decision\":\"deny\",\"reason\":\"guard timed out\"}\n".to_owned(),
+                stderr: String::new(),
+            },
+            &format!("antigravity PreToolUse exit {code} under block denies over allow"),
+        )?;
+    }
+    for event in ["PreInvocation", "PostInvocation"] {
+        let resp = combine(
+            Harness::Antigravity,
+            event,
+            &[failed_outcome(124, true, Some(OnFailure::Block))],
+        );
+        check_eq(
+            &resp.code,
+            &0,
+            &format!("antigravity {event} refusal exits 0"),
+        )?;
+        check_eq(
+            &serde_json::from_str::<Value>(&resp.stdout)?,
+            &json!({ "injectSteps": [{ "errorMessage": { "userMessage": "guard timed out" } }], "terminationBehavior": "terminate" }),
+            &format!("antigravity {event} refusal terminates with an error message"),
+        )?;
+    }
+    let stop = combine(
+        Harness::Antigravity,
+        "Stop",
+        &[failed_outcome(124, true, Some(OnFailure::Block))],
+    );
+    check_eq(&stop.code, &124, "antigravity Stop stays exempt from block")?;
+    check(stop.stdout.is_empty(), "antigravity Stop writes no refusal")
+}
+
+#[test]
+fn on_failure_continue_and_unset_on_codex_and_antigravity() -> TestResult {
+    for harness in [Harness::Codex, Harness::Antigravity] {
+        let passed = combine(
+            harness,
+            "PreToolUse",
+            &[failed_outcome(124, true, Some(OnFailure::Continue))],
+        );
+        check_eq(&passed.code, &0, &format!("{harness} continue exits 0"))?;
+        check(
+            passed.stdout.is_empty(),
+            &format!("{harness} continue writes no decision"),
+        )?;
+
+        let unset = combine(harness, "PreToolUse", &[failed_outcome(124, true, None)]);
+        check_eq(
+            &unset,
+            &Response {
+                code: 124,
+                stdout: String::new(),
+                stderr: "guard timed out\n".to_owned(),
+            },
+            &format!("{harness} without onFailure passes the failure through"),
+        )?;
+    }
+    Ok(())
+}

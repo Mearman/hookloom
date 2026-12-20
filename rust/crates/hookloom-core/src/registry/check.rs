@@ -1,9 +1,10 @@
 //! Semantic validation of parsed registries against per-harness event contracts.
 
+use crate::dispatch::combine::{failure_can_block, is_policy_exempt};
 use crate::dispatch::permission_rule::permission_rule_problem;
 use crate::events::{EventContract, Harness, event_contract};
 use crate::matcher::matches_everything;
-use crate::registry::schema::{Group, Handler, Registry, handlers_of};
+use crate::registry::schema::{Group, Handler, OnFailure, Registry, handlers_of};
 use regex::Regex;
 
 /// Validation problem reporting why a harness cannot run an event group or handler.
@@ -27,7 +28,7 @@ fn unsupported_fields(harness: Harness, handler: &Handler) -> Vec<&'static str> 
         };
     let forbidden: &[&str] = match harness {
         Harness::Claude => &["additionalContextLimit", "commandWindows"],
-        Harness::Codex => &["args", "asyncRewake", "if", "onFailure", "shell"],
+        Harness::Codex => &["args", "asyncRewake", "if", "shell"],
         Harness::Antigravity => &[
             "additionalContextLimit",
             "args",
@@ -35,7 +36,6 @@ fn unsupported_fields(harness: Harness, handler: &Handler) -> Vec<&'static str> 
             "asyncRewake",
             "commandWindows",
             "if",
-            "onFailure",
             "shell",
         ],
     };
@@ -113,6 +113,14 @@ fn handler_problems(
         problems.push("async and asyncRewake cannot be combined".to_owned());
     }
     let common = handler.common();
+    if common.on_failure == Some(OnFailure::Block)
+        && !is_policy_exempt(event)
+        && !failure_can_block(harness, event)
+    {
+        problems.push(format!(
+            "{harness} cannot refuse {event}, so onFailure must be continue"
+        ));
+    }
     if let Some(ref rule) = common.if_rule {
         if !contract.evaluates_if {
             problems.push(format!("{harness} ignores if on this event"));
