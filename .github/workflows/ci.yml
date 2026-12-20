@@ -187,9 +187,245 @@ jobs:
         shell: bash
         run: uvx zizmor@1.30.1 --offline --no-progress .
 
+  # The version a release from this commit would carry, or nothing when no commit since the last release calls for one. On a pull request it is the version merging would release, so the package below is built and proven exactly as a release would be.
+  version:
+    name: Release version
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install cocogitto
+        shell: bash
+        env:
+          COG_VERSION: 7.0.0
+          COG_SHA256: e03938ff2c4c86d71c00c0f3284dbbe95c5ca76fe34a51f33e945c23010d59bb
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive="cocogitto-${COG_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSLo "$archive" "https://github.com/cocogitto/cocogitto/releases/download/${COG_VERSION}/${archive}"
+          printf '%s  %s\n' "$COG_SHA256" "$archive" | sha256sum --check --strict
+          tar -xzf "$archive" --strip-components=1 x86_64-unknown-linux-musl/cog
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      # cog proposes a bump even when nothing since the last tag is releasable, so a feat, fix, perf, revert or breaking commit is required first; documentation and chores release nothing.
+      - name: Compute the next version
+        id: next
+        shell: bash
+        run: |
+          set -euo pipefail
+          last=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD)
+          if git log --format='%s%n%b' "${last}..HEAD" | grep -qE '^(feat|fix|perf|revert)(\([^)]*\))?!?: |^[a-z]+(\([^)]*\))?!: |^BREAKING[ -]CHANGE: '; then
+            next=$(cog bump --auto --dry-run)
+            echo "version=${next#v}" >> "$GITHUB_OUTPUT"
+            echo "Next release: ${next#v} (after ${last})"
+          else
+            echo "Nothing releasable since ${last}"
+          fi
+
+  # One hookloom binary per platform the npm package carries, each built natively on that platform. No build cache: these binaries are published.
+  build:
+    name: Build (${{ matrix.target }})
+    needs: [version]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: aarch64-apple-darwin, os: macos-latest, file: hookloom-darwin-arm64 }
+          - { target: x86_64-apple-darwin, os: macos-15-intel, file: hookloom-darwin-x64 }
+          # The oldest supported Ubuntu, so the binaries need no newer glibc than it has. They link the system's libssl.so.3.
+          - { target: aarch64-unknown-linux-gnu, os: ubuntu-22.04-arm, file: hookloom-linux-arm64 }
+          - { target: x86_64-unknown-linux-gnu, os: ubuntu-22.04, file: hookloom-linux-x64 }
+          - { target: x86_64-pc-windows-msvc, os: windows-latest, file: hookloom.exe }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Rust toolchain
+        working-directory: rust
+        shell: bash
+        run: rustup toolchain install
+
+      - name: Stamp the release version
+        shell: bash
+        env:
+          VERSION: ${{ needs.version.outputs.version || '0.0.0' }}
+        run: cargo run --manifest-path rust/Cargo.toml --locked -p hookloom-xtask -- set-version "$VERSION"
+
+      - name: Build the release binary
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          FILE: ${{ matrix.file }}
+        run: |
+          set -euo pipefail
+          cargo build --manifest-path rust/Cargo.toml --locked --release -p hookloom-cli --target "$TARGET"
+          mkdir -p "$RUNNER_TEMP/binaries"
+          ext=""
+          if [ "$RUNNER_OS" = Windows ]; then ext=.exe; fi
+          cp "rust/target/${TARGET}/release/hookloom${ext}" "$RUNNER_TEMP/binaries/${FILE}"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: binary-${{ matrix.file }}
+          path: ${{ runner.temp }}/binaries/${{ matrix.file }}
+          if-no-files-found: error
+          retention-days: 7
+
+  # Assembles the npm package from every binary. npm pack keeps the executable bits the artefact upload dropped.
+  package:
+    name: Package
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: binary-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/binaries
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install the pinned Rust toolchain
+        working-directory: rust
+        shell: bash
+        run: rustup toolchain install
+
+      - name: Assemble and pack the npm package
+        shell: bash
+        env:
+          VERSION: ${{ needs.version.outputs.version || '0.0.0' }}
+        run: |
+          set -euo pipefail
+          cargo run --manifest-path rust/Cargo.toml --locked -p hookloom-xtask -- set-version "$VERSION"
+          cargo run --manifest-path rust/Cargo.toml --locked -p hookloom-xtask -- package "$RUNNER_TEMP/binaries" "$RUNNER_TEMP/package"
+          mkdir -p "$RUNNER_TEMP/dist"
+          npm pack "$RUNNER_TEMP/package" --pack-destination "$RUNNER_TEMP/dist"
+          mv "$RUNNER_TEMP/dist/hookloom-${VERSION}.tgz" "$RUNNER_TEMP/dist/hookloom.tgz"
+          tar -tzvf "$RUNNER_TEMP/dist/hookloom.tgz"
+          npm publish --dry-run "$RUNNER_TEMP/dist/hookloom.tgz"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/dist/hookloom.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  # Proves the packed tarball on every platform it serves: the binary reports the version, and a guard that times out under onFailure block refuses through each harness's own hook command, with no binary recorded, so the plugin-root fallback is what runs.
+  smoke:
+    name: Package smoke (${{ matrix.os }})
+    needs: [version, package]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel, ubuntu-22.04-arm, ubuntu-22.04, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/dist
+
+      - name: Install the pinned Rust toolchain
+        working-directory: rust
+        shell: bash
+        run: rustup toolchain install
+
+      - name: Prove the package on this platform
+        shell: bash
+        env:
+          VERSION: ${{ needs.version.outputs.version || '0.0.0' }}
+        run: |
+          set -euo pipefail
+          # A relative archive path, because GNU tar on Windows reads the drive letter of an absolute one as a remote host.
+          (cd "$RUNNER_TEMP" && tar -xzf dist/hookloom.tgz)
+          cargo run --manifest-path rust/Cargo.toml --locked -p hookloom-xtask -- smoke "$RUNNER_TEMP/package" "$VERSION"
+
+  # Publishes the proven tarball to npm through trusted publishing, with no stored token, then records the release as a tag and a GitHub release at this commit. Nothing is committed back: the version exists only in the tag and the published package. Each step skips what an earlier attempt already did, so a failed run is re-run as it is.
+  release:
+    name: Release
+    needs: [commits, rust, cargo-deny, actionlint, zizmor, version, smoke]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.version.outputs.version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # to create the release tag and the GitHub release
+      id-token: write # the identity npm trusted publishing and provenance use
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/dist
+
+      # npm 11.5.1 or later on Node 22.14 or later performs the trusted-publishing exchange. registry-url is left out so no token line takes precedence over it, and no cache reaches a job that can publish.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Publish to npm
+        shell: bash
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          NPM_TOKEN: ''
+          NODE_AUTH_TOKEN: ''
+        run: |
+          set -euo pipefail
+          npm --version
+          if npm view "hookloom@${VERSION}" version >/dev/null 2>&1; then
+            echo "hookloom@${VERSION} is already published"
+          else
+            npm publish "$RUNNER_TEMP/dist/hookloom.tgz" --access public --provenance
+          fi
+
+      - name: Create the tag and GitHub release
+        shell: bash
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view "v${VERSION}" >/dev/null 2>&1; then
+            echo "v${VERSION} is already released"
+          else
+            gh release create "v${VERSION}" --target "$GITHUB_SHA" --title "v${VERSION}" --generate-notes "$RUNNER_TEMP/dist/hookloom.tgz"
+          fi
+
   required-checks:
     name: Required Checks
-    needs: [commits, rust, cargo-deny, actionlint, zizmor]
+    needs: [commits, rust, cargo-deny, actionlint, zizmor, version, build, package, smoke, release]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

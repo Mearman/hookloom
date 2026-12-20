@@ -5,6 +5,9 @@
 //!   `cargo run --package hookloom-xtask -- schema [--check]`
 //!   `cargo run --package hookloom-xtask -- manifests [--check | --stamp]`
 //!   `cargo run --package hookloom-xtask -- hygiene`
+//!   `cargo run --package hookloom-xtask -- set-version <version>`
+//!   `cargo run --package hookloom-xtask -- package <binaries-dir> <out-dir>`
+//!   `cargo run --package hookloom-xtask -- smoke <package-dir> <version>`
 
 #![forbid(unsafe_code)]
 
@@ -15,6 +18,8 @@ use std::process::ExitCode;
 
 use hookloom_core::events::{Harness, all_known_events, event_contract, event_names};
 use serde_json::{Map, Value, json};
+
+mod release;
 
 const CANONICAL_REGISTRY_SCHEMA_ID: &str =
     "https://raw.githubusercontent.com/Mearman/hookloom/main/schemas/registry.schema.json";
@@ -462,6 +467,12 @@ fn read_workspace_version(root: &Path) -> Result<String, String> {
 
 fn stamp_plugin_manifests(root: &Path) -> Result<(), String> {
     let version = read_workspace_version(root)?;
+    stamp_plugin_manifests_into(root, root, &version)
+}
+
+/// Writes each harness's `.<harness>-plugin/plugin.json` under `dest`, from the templates in `root/plugin/`
+/// stamped with `version`.
+fn stamp_plugin_manifests_into(root: &Path, dest: &Path, version: &str) -> Result<(), String> {
     for harness in Harness::ALL {
         let h = harness.as_str();
         let template_path = root.join("plugin").join(format!("{h}.json"));
@@ -469,14 +480,14 @@ fn stamp_plugin_manifests(root: &Path) -> Result<(), String> {
             .map_err(|err| format!("failed to read {}: {err}", template_path.display()))?;
         let mut obj: Map<String, Value> = serde_json::from_str(&raw)
             .map_err(|err| format!("invalid {}: {err}", template_path.display()))?;
-        obj.insert("version".to_owned(), Value::String(version.clone()));
+        obj.insert("version".to_owned(), Value::String(version.to_owned()));
         let rendered = render_pretty(&Value::Object(obj))?;
-        let dest = root.join(format!(".{h}-plugin")).join("plugin.json");
-        if let Some(parent) = dest.parent() {
+        let manifest = dest.join(format!(".{h}-plugin")).join("plugin.json");
+        if let Some(parent) = manifest.parent() {
             fs::create_dir_all(parent).map_err(|err| err.to_string())?;
         }
-        fs::write(&dest, rendered)
-            .map_err(|err| format!("failed to write {}: {err}", dest.display()))?;
+        fs::write(&manifest, rendered)
+            .map_err(|err| format!("failed to write {}: {err}", manifest.display()))?;
     }
     Ok(())
 }
@@ -663,8 +674,15 @@ fn run(args: &[String]) -> Result<(), String> {
         [sub, flag] if sub == "manifests" && flag == "--check" => run_manifests(true, false),
         [sub, flag] if sub == "manifests" && flag == "--stamp" => run_manifests(false, true),
         [sub] if sub == "hygiene" => run_hygiene(),
+        [sub, version] if sub == "set-version" => release::set_version(&repo_root(), version),
+        [sub, binaries, out] if sub == "package" => {
+            let root = repo_root();
+            let version = read_workspace_version(&root)?;
+            release::assemble(&root, Path::new(binaries), Path::new(out), &version)
+        }
+        [sub, package, version] if sub == "smoke" => release::smoke(Path::new(package), version),
         _ => Err(
-            "usage: hookloom-xtask <schema [--check] | manifests [--check | --stamp] | hygiene>"
+            "usage: hookloom-xtask <schema [--check] | manifests [--check | --stamp] | hygiene | set-version <version> | package <binaries-dir> <out-dir> | smoke <package-dir> <version>>"
                 .to_owned(),
         ),
     }
