@@ -35,3 +35,7 @@ dbg_macro = "deny"
 unwrap_used = "deny"
 expect_used = "deny"
 panic = "deny"
+
+[profile.release]
+# Published binaries carry no symbol tables, which hold most of their size.
+strip = "symbols"

@@ -8,14 +8,16 @@ It is for people who keep their own hooks and use any of these harnesses on one 
 
 ## Requirements
 
-The `hookloom` binary on `PATH` (or bundled under the installed plugin), and Claude Code, Codex, Antigravity (`agy`), or any combination.
+The `hookloom` binary on `PATH` (or bundled under the installed plugin), and Claude Code, Codex, Antigravity (`agy`), or any combination. The npm package carries binaries for macOS (Apple silicon and Intel), Linux (x86-64 and arm64, with glibc 2.35 or later and OpenSSL 3) and Windows (x86-64); elsewhere, build it from source.
 
 ## Install
 
 ```sh
-cargo install --git https://github.com/Mearman/hookloom.git hookloom-cli
+npm install -g hookloom
 hookloom setup
 ```
+
+To build from source instead: `cargo install --git https://github.com/Mearman/hookloom.git hookloom-cli`.
 
 `setup` installs the plugin into each harness it finds, creates an empty registry and records the `hookloom` executable location (`${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin`), so hooks also start in applications opened from the desktop. Then:
 
@@ -110,7 +112,7 @@ reports installation, Codex approval, the registry and the recorded `hookloom` b
 
 ## Updating
 
-Update your `hookloom` binary and run `claude plugin update hookloom@hookloom`, `codex plugin add hookloom@hookloom`, or `hookloom setup --harness antigravity`. Codex asks you to approve the hooks again after an update when plugin manifest contents change.
+Update your `hookloom` binary (`npm install -g hookloom@latest`) and run `claude plugin update hookloom@hookloom`, `codex plugin add hookloom@hookloom`, or `hookloom setup --harness antigravity`. Codex asks you to approve the hooks again after an update when plugin manifest contents change.
 
 ## How it differs from native hooks
 
@@ -131,6 +133,8 @@ cargo run --manifest-path rust/Cargo.toml -p hookloom-xtask -- manifests --check
 cargo run --manifest-path rust/Cargo.toml -p hookloom-xtask -- hygiene
 cargo deny --manifest-path rust/Cargo.toml check bans licenses sources
 ```
+
+Every push to `main` with a `feat`, `fix`, `perf`, `revert` or breaking commit since the last tag releases: CI computes the next version with cocogitto, builds a binary per platform, packs them into the npm package (`hookloom-xtask package`), proves the tarball on each platform (`hookloom-xtask smoke`), publishes it through npm trusted publishing and tags the commit. Nothing is committed back.
 
 ## Help
 
