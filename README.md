@@ -8,7 +8,7 @@ It is for people who keep their own hooks and use any of these harnesses on one 
 
 ## Requirements
 
-The `hookloom` binary on `PATH` (or bundled under the installed plugin), and Claude Code, Codex, Antigravity (`agy`), or any combination. The npm package carries binaries for macOS (Apple silicon and Intel), Linux (x86-64 and arm64, with glibc 2.35 or later and OpenSSL 3) and Windows (x86-64); elsewhere, build it from source.
+The `hookloom` binary on `PATH` (or bundled under the installed plugin), and Claude Code, Codex, Antigravity (`agy`), or any combination. The npm package carries binaries for macOS (Apple silicon and Intel), Linux (x86-64 and arm64, static, so any distribution) and Windows (x86-64); elsewhere, build it from source.
 
 ## Install
 
