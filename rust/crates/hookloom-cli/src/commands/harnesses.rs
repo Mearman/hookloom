@@ -147,7 +147,46 @@ pub fn prepare_antigravity_source(
     })
 }
 
-/// Builds the CLI subcommand sequences installing `hookloom` from `source` on `harness`.
+/// The file, relative to a package root, that makes a released `hookloom` package a plugin marketplace of its own.
+pub const LOCAL_MARKETPLACE: &str = ".claude-plugin/marketplace.json";
+
+/// The marketplace `setup` installs Claude Code's and Codex's plugin from: `explicit` when given; else the package
+/// root of the running release when it carries [`LOCAL_MARKETPLACE`], so each harness runs exactly the release that
+/// ran `setup`; else `fallback`. A local marketplace is what keeps Codex on that release: Codex re-fetches Git
+/// marketplaces on its own and then reinstalls the plugin from whatever npm resolves, which revokes the hooks' trust
+/// and can install an older release under a minimum release age.
+#[must_use]
+pub fn marketplace_source(explicit: Option<&str>, package_root: &Path, fallback: &str) -> String {
+    if let Some(source) = explicit {
+        return source.to_owned();
+    }
+    if package_root.join(LOCAL_MARKETPLACE).is_file() {
+        return package_root.to_string_lossy().into_owned();
+    }
+    fallback.to_owned()
+}
+
+/// Whether Codex's `plugin marketplace list --json` output names a `hookloom` marketplace added from a source other
+/// than `source`. Codex refuses to add the marketplace again from another source until that one is removed; removing
+/// it keeps the installed plugin. Paths compare after resolving symlinks, as Codex records them resolved.
+#[must_use]
+pub fn codex_marketplace_elsewhere(listing: &Value, source: &str) -> bool {
+    let resolved = |text: &str| fs::canonicalize(text).unwrap_or_else(|_| PathBuf::from(text));
+    listing
+        .get("marketplaces")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter(|m| m.get("name").and_then(Value::as_str) == Some("hookloom"))
+        .filter_map(|m| {
+            m.pointer("/marketplaceSource/source")
+                .and_then(Value::as_str)
+        })
+        .any(|recorded| resolved(recorded) != resolved(source))
+}
+
+/// Builds the CLI subcommand sequences installing `hookloom` from `source` on `harness`. Claude Code's ends with an
+/// update, because installing a plugin that is already installed keeps its recorded version.
 #[must_use]
 pub fn install_commands(harness: Harness, source: &str, package_root: &Path) -> Vec<Vec<String>> {
     match harness {
@@ -161,6 +200,11 @@ pub fn install_commands(harness: Harness, source: &str, package_root: &Path) -> 
             vec![
                 "plugin".to_owned(),
                 "install".to_owned(),
+                PLUGIN_ID.to_owned(),
+            ],
+            vec![
+                "plugin".to_owned(),
+                "update".to_owned(),
                 PLUGIN_ID.to_owned(),
             ],
         ],
@@ -318,4 +362,67 @@ pub fn installed_plugin(
         HookloomError::InvalidPayload(format!("{binary} returned invalid plugin JSON: {err}"))
     })?;
     listed_plugin(harness, &val, env)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn a_release_with_its_own_marketplace_installs_from_itself() {
+        let root = std::env::temp_dir().join(format!("hookloom-market-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        assert_eq!(
+            marketplace_source(None, &root, "Mearman/hookloom"),
+            "Mearman/hookloom"
+        );
+        assert!(fs::create_dir_all(root.join(".claude-plugin")).is_ok());
+        assert!(fs::write(root.join(LOCAL_MARKETPLACE), "{}").is_ok());
+        assert_eq!(
+            marketplace_source(None, &root, "Mearman/hookloom"),
+            root.to_string_lossy()
+        );
+        assert_eq!(
+            marketplace_source(Some("me/fork"), &root, "Mearman/hookloom"),
+            "me/fork"
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn codex_must_drop_a_hookloom_marketplace_from_another_source() {
+        let listing = |source: &str| {
+            json!({ "marketplaces": [
+                { "name": "other", "marketplaceSource": { "sourceType": "git", "source": "https://example.com/x.git" } },
+                { "name": "hookloom", "marketplaceSource": { "sourceType": "git", "source": source } }
+            ] })
+        };
+        assert!(codex_marketplace_elsewhere(
+            &listing("https://github.com/Mearman/hookloom.git"),
+            "/opt/hookloom"
+        ));
+        assert!(!codex_marketplace_elsewhere(
+            &listing("/opt/hookloom"),
+            "/opt/hookloom"
+        ));
+        assert!(!codex_marketplace_elsewhere(
+            &json!({ "marketplaces": [] }),
+            "/opt/hookloom"
+        ));
+    }
+
+    #[test]
+    fn claude_code_updates_an_install_it_already_has() {
+        let commands =
+            install_commands(Harness::Claude, "/opt/hookloom", Path::new("/opt/hookloom"));
+        assert_eq!(
+            commands.last(),
+            Some(&vec![
+                "plugin".to_owned(),
+                "update".to_owned(),
+                PLUGIN_ID.to_owned()
+            ])
+        );
+    }
 }
