@@ -2,8 +2,8 @@
 
 use crate::commands::codex::{CodexHook, list_hooks};
 use crate::commands::harnesses::{
-    InstalledPlugin, PLUGIN_ID, install_commands, installed_plugin, native_hook_files,
-    prepare_antigravity_source, program_name,
+    InstalledPlugin, PLUGIN_ID, codex_marketplace_elsewhere, install_commands, installed_plugin,
+    marketplace_source, native_hook_files, prepare_antigravity_source, program_name,
 };
 use crate::commands::programs::{find_program, run_program};
 use crate::commands::round_trip::round_trip;
@@ -149,32 +149,71 @@ fn install_harness(
         None
     };
     let effective_source = prepared.as_ref().map_or(source, |p| p.target.as_str());
+    if harness == Harness::Codex {
+        let listed = run_program(
+            &program,
+            &["plugin", "marketplace", "list", "--json"],
+            &io.env,
+            None,
+        )?;
+        let listing: Value = serde_json::from_str(&listed.stdout).map_err(|err| {
+            HookloomError::InvalidPayload(format!(
+                "unexpected codex plugin marketplace list output: {err}"
+            ))
+        })?;
+        if codex_marketplace_elsewhere(&listing, effective_source) {
+            run_checked(
+                &program,
+                binary,
+                &["plugin", "marketplace", "remove", "hookloom"],
+                &io.env,
+            )?;
+        }
+    }
     for cmd_args in install_commands(harness, effective_source, package_root) {
         let refs: Vec<&str> = cmd_args.iter().map(String::as_str).collect();
-        let finished = run_program(&program, &refs, &io.env, None)?;
-        if finished.code != 0 {
-            let err_text = if finished.stderr.trim().is_empty() {
-                finished.stdout.trim()
-            } else {
-                finished.stderr.trim()
-            };
-            return Err(HookloomError::Registry(format!(
-                "{binary} {} failed: {err_text}",
-                refs.join(" ")
-            )));
-        }
+        run_checked(&program, binary, &refs, &io.env)?;
     }
     io.say(format!("{harness}: installed {PLUGIN_ID} from {source}"));
     Ok(())
 }
 
+/// Runs `program` (named `binary` in errors) with `args`, failing with its output when it exits non-zero.
+fn run_checked(
+    program: &Path,
+    binary: &str,
+    args: &[&str],
+    env: &EnvMap,
+) -> Result<(), HookloomError> {
+    let finished = run_program(program, args, env, None)?;
+    if finished.code == 0 {
+        return Ok(());
+    }
+    let err_text = if finished.stderr.trim().is_empty() {
+        finished.stdout.trim()
+    } else {
+        finished.stderr.trim()
+    };
+    Err(HookloomError::Registry(format!(
+        "{binary} {} failed: {err_text}",
+        args.join(" ")
+    )))
+}
+
 /// Runs `hookloom setup`.
 pub fn setup(io: &mut Io, options: &SetupOptions) -> Result<i32, HookloomError> {
-    let source = options.source.as_deref().unwrap_or(DEFAULT_SOURCE);
     let selected = chosen(io, &options.harnesses)?;
     let pkg_root = resolve_package_root(options.package_root.as_deref());
     for &harness in &selected {
-        install_harness(io, harness, source, &pkg_root)?;
+        let source = if harness == Harness::Antigravity {
+            options
+                .source
+                .clone()
+                .unwrap_or_else(|| DEFAULT_SOURCE.to_owned())
+        } else {
+            marketplace_source(options.source.as_deref(), &pkg_root, DEFAULT_SOURCE)
+        };
+        install_harness(io, harness, &source, &pkg_root)?;
     }
 
     let reg_path = registry_path(&io.env);

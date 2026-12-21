@@ -19,15 +19,15 @@ hookloom setup
 
 To build from source instead: `cargo install --git https://github.com/Mearman/hookloom.git hookloom-cli`.
 
-`setup` installs the plugin into each harness it finds, creates an empty registry and records the `hookloom` executable location (`${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin`), so hooks also start in applications opened from the desktop. Then:
+`setup` installs the plugin into each harness it finds from the release that runs it (the npm package is a plugin marketplace of its own), creates an empty registry and records the `hookloom` executable location (`${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/bin`), so hooks also start in applications opened from the desktop. Then:
 
 - In Claude Code, restart open sessions or run `/reload-plugins`.
-- In Codex, start `codex`, enter `/hooks` and trust the hookloom entries. Codex skips them until you do.
+- In Codex, start `codex`, enter `/hooks` and trust the hookloom entries. Codex skips them until you do, and asks again whenever the plugin's contents change.
 - In Antigravity, restart open sessions to load the plugin.
 
 Each machine needs its own `setup`. `--harness claude`, `--harness codex` or `--harness antigravity` limits a command to one harness, and `--source` installs from another marketplace or local plugin directory.
 
-To install the plugin manifests by hand instead:
+Every harness then runs that one release until the next `setup`. Codex re-fetches Git marketplaces on its own and reinstalls the plugin from whatever npm resolves, which revokes the hooks' trust until someone approves them again, so `setup` replaces a `Mearman/hookloom` marketplace in Codex with the package's own. To install from the Git marketplace by hand instead, accepting that:
 
 ```sh
 claude plugin marketplace add Mearman/hookloom
@@ -112,7 +112,7 @@ reports installation, Codex approval, the registry and the recorded `hookloom` b
 
 ## Updating
 
-Update your `hookloom` binary (`npm install -g hookloom@latest`) and run `claude plugin update hookloom@hookloom`, `codex plugin add hookloom@hookloom`, or `hookloom setup --harness antigravity`. Codex asks you to approve the hooks again after an update when plugin manifest contents change.
+Update your `hookloom` binary (`npm install -g hookloom@latest`) and run `hookloom setup` again, which moves every harness to the new release. Then approve the hooks in Codex again (`/hooks`), since their contents changed.
 
 ## How it differs from native hooks
 

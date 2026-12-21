@@ -174,6 +174,22 @@ pub fn set_version(root: &Path, version: &str) -> Result<(), String> {
     fs::write(&lock_path, set_lock_version(&lock, version)?).map_err(|e| e.to_string())
 }
 
+/// The marketplace manifest that makes the package root a plugin marketplace of its own, whose one plugin is the
+/// package root itself. `hookloom setup` installs Claude Code's and Codex's plugin from it, so each harness runs the
+/// release that ran `setup`, and Codex, which re-fetches only Git marketplaces, never replaces it on its own.
+#[must_use]
+pub fn local_marketplace() -> Value {
+    json!({
+        "name": "hookloom",
+        "owner": { "name": "Joseph Mearman" },
+        "plugins": [{
+            "name": "hookloom",
+            "description": "Runs the hooks in your hookloom registry on every lifecycle event",
+            "source": "./"
+        }]
+    })
+}
+
 /// The distinct values of one [`Target`] field, sorted, for npm's `os` and `cpu` fields.
 fn distinct(field: fn(&Target) -> &'static str) -> Vec<&'static str> {
     let mut values: Vec<&'static str> = TARGETS.iter().map(field).collect();
@@ -201,6 +217,7 @@ pub fn package_json(version: &str) -> Value {
             "hooks",
             "hooks.json",
             ".claude-plugin/plugin.json",
+            ".claude-plugin/marketplace.json",
             ".codex-plugin",
             ".antigravity-plugin",
             "schemas",
@@ -285,6 +302,11 @@ pub fn assemble(root: &Path, binaries: &Path, out: &Path, version: &str) -> Resu
         fs::copy(root.join(file), out.join(file)).map_err(|e| format!("{file}: {e}"))?;
     }
     crate::stamp_plugin_manifests_into(root, out, version)?;
+    fs::write(
+        out.join(".claude-plugin").join("marketplace.json"),
+        crate::render_pretty(&local_marketplace())?,
+    )
+    .map_err(|e| e.to_string())?;
     let rendered = crate::render_pretty(&package_json(version))?;
     fs::write(out.join("package.json"), rendered).map_err(|e| e.to_string())
 }
@@ -659,6 +681,7 @@ mod tests {
             "hooks",
             "hooks.json",
             ".claude-plugin/plugin.json",
+            ".claude-plugin/marketplace.json",
             ".codex-plugin",
             ".antigravity-plugin",
             "schemas",
@@ -768,9 +791,16 @@ mod tests {
             "README.md",
             "schemas/registry.schema.json",
             "dist/registry.schema.json",
+            ".claude-plugin/marketplace.json",
         ] {
             assert!(out.join(path).is_file(), "{path} missing");
         }
+        let marketplace: Option<Value> =
+            fs::read_to_string(out.join(".claude-plugin").join("marketplace.json"))
+                .ok()
+                .and_then(|text| serde_json::from_str(&text).ok());
+        assert_eq!(marketplace, Some(local_marketplace()));
+        assert_eq!(local_marketplace()["plugins"][0]["source"], "./");
         let schema = fs::read(
             crate::repo_root()
                 .join("schemas")
