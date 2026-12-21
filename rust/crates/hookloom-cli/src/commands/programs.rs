@@ -82,6 +82,17 @@ pub fn run_program(
     env: &EnvMap,
     limit_ms: Option<u64>,
 ) -> Result<Finished, HookloomError> {
+    run_program_in(program, args, env, limit_ms, None)
+}
+
+/// [`run_program`] with the working directory set to `cwd` when given, else inherited.
+pub fn run_program_in(
+    program: &Path,
+    args: &[&str],
+    env: &EnvMap,
+    limit_ms: Option<u64>,
+    cwd: Option<&Path>,
+) -> Result<Finished, HookloomError> {
     let timeout_ms = limit_ms.unwrap_or(COMMAND_TIMEOUT_MS).max(1);
     let ext_lower = program
         .extension()
@@ -110,6 +121,9 @@ pub fn run_program(
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
+    if let Some(dir) = cwd {
+        cmd.current_dir(dir);
+    }
 
     #[cfg(unix)]
     {

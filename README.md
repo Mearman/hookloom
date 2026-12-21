@@ -25,6 +25,8 @@ To build from source instead: `cargo install --git https://github.com/Mearman/ho
 - In Codex, start `codex`, enter `/hooks` and trust the hookloom entries. Codex skips them until you do, and asks again whenever the plugin's contents change.
 - In Antigravity, restart open sessions to load the plugin.
 
+Claude Code records a marketplace in a settings file, and its user `settings.json` is often synced between machines, so `setup` declares the package's marketplace in local scope, in `${XDG_CONFIG_HOME:-$HOME/.config}/hookloom/.claude/settings.local.json`, and enables the plugin in user scope, which names no path. A declaration an earlier release left in the user settings is removed first.
+
 Each machine needs its own `setup`. `--harness claude`, `--harness codex` or `--harness antigravity` limits a command to one harness, and `--source` installs from another marketplace or local plugin directory.
 
 Every harness then runs that one release until the next `setup`. Codex re-fetches Git marketplaces on its own and reinstalls the plugin from whatever npm resolves, which revokes the hooks' trust until someone approves them again, so `setup` replaces a `Mearman/hookloom` marketplace in Codex with the package's own. To install from the Git marketplace by hand instead, accepting that:
