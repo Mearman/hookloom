@@ -78,40 +78,45 @@ jobs:
           workspaces: rust
 
       - name: Check formatting
+        working-directory: rust
         if: runner.os == 'Linux'
         shell: bash
-        run: cargo fmt --manifest-path rust/Cargo.toml --all -- --check
+        run: cargo fmt --all -- --check
 
       - name: Clippy and sans-I/O portable check
+        working-directory: rust
         shell: bash
         run: |
           set -euo pipefail
-          cargo clippy --manifest-path rust/Cargo.toml --locked --workspace --all-targets --all-features -- -D warnings
-          cargo check --manifest-path rust/Cargo.toml --locked --no-default-features -p hookloom-core
-          cargo test --manifest-path rust/Cargo.toml --locked --no-default-features -p hookloom-core
+          cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+          cargo check --locked --no-default-features -p hookloom-core
+          cargo test --locked --no-default-features -p hookloom-core
 
       - name: Workspace tests (Unix)
+        working-directory: rust
         if: runner.os != 'Windows'
         shell: bash
-        run: cargo test --manifest-path rust/Cargo.toml --locked --workspace --all-features
+        run: cargo test --locked --workspace --all-features
 
       - name: Core, conformance, and xtask tests (Windows)
+        working-directory: rust
         if: runner.os == 'Windows'
         shell: bash
         run: |
           set -euo pipefail
-          cargo test --manifest-path rust/Cargo.toml --locked -p hookloom-core --test conformance_matchers --test unit_suite
-          cargo test --manifest-path rust/Cargo.toml --locked -p hookloom-cli --test conformance_examples --test conformance_dewrap
-          cargo test --manifest-path rust/Cargo.toml --locked -p hookloom-xtask
+          cargo test --locked -p hookloom-core --test conformance_matchers --test unit_suite
+          cargo test --locked -p hookloom-cli --test conformance_examples --test conformance_dewrap
+          cargo test --locked -p hookloom-xtask
 
       - name: Verify schema, plugin manifests, and repo hygiene
+        working-directory: rust
         shell: bash
         run: |
           set -euo pipefail
-          cargo run --manifest-path rust/Cargo.toml --locked -p hookloom-xtask -- schema --check
-          cargo run --manifest-path rust/Cargo.toml --locked -p hookloom-xtask -- manifests --check
-          cargo run --manifest-path rust/Cargo.toml --locked -p hookloom-xtask -- hygiene
-          git diff --exit-code schemas/ hooks.json hooks/
+          cargo run --locked -p hookloom-xtask -- schema --check
+          cargo run --locked -p hookloom-xtask -- manifests --check
+          cargo run --locked -p hookloom-xtask -- hygiene
+          git -C .. diff --exit-code schemas/ hooks.json hooks/
 
   cargo-deny:
     name: cargo-deny
@@ -273,23 +278,25 @@ jobs:
           echo "CC_${TARGET//-/_}=musl-gcc" >> "$GITHUB_ENV"
 
       - name: Stamp the release version
+        working-directory: rust
         shell: bash
         env:
           VERSION: ${{ needs.version.outputs.version || '0.0.0' }}
-        run: cargo run --manifest-path rust/Cargo.toml --locked -p hookloom-xtask -- set-version "$VERSION"
+        run: cargo run --locked -p hookloom-xtask -- set-version "$VERSION"
 
       - name: Build the release binary
+        working-directory: rust
         shell: bash
         env:
           TARGET: ${{ matrix.target }}
           FILE: ${{ matrix.file }}
         run: |
           set -euo pipefail
-          cargo build --manifest-path rust/Cargo.toml --locked --release -p hookloom-cli --target "$TARGET"
+          cargo build --locked --release -p hookloom-cli --target "$TARGET"
           mkdir -p "$RUNNER_TEMP/binaries"
           ext=""
           if [ "$RUNNER_OS" = Windows ]; then ext=.exe; fi
-          cp "rust/target/${TARGET}/release/hookloom${ext}" "$RUNNER_TEMP/binaries/${FILE}"
+          cp "target/${TARGET}/release/hookloom${ext}" "$RUNNER_TEMP/binaries/${FILE}"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -328,13 +335,14 @@ jobs:
         run: rustup toolchain install
 
       - name: Assemble and pack the npm package
+        working-directory: rust
         shell: bash
         env:
           VERSION: ${{ needs.version.outputs.version || '0.0.0' }}
         run: |
           set -euo pipefail
-          cargo run --manifest-path rust/Cargo.toml --locked -p hookloom-xtask -- set-version "$VERSION"
-          cargo run --manifest-path rust/Cargo.toml --locked -p hookloom-xtask -- package "$RUNNER_TEMP/binaries" "$RUNNER_TEMP/package"
+          cargo run --locked -p hookloom-xtask -- set-version "$VERSION"
+          cargo run --locked -p hookloom-xtask -- package "$RUNNER_TEMP/binaries" "$RUNNER_TEMP/package"
           mkdir -p "$RUNNER_TEMP/dist"
           npm pack "$RUNNER_TEMP/package" --pack-destination "$RUNNER_TEMP/dist"
           mv "$RUNNER_TEMP/dist/hookloom-${VERSION}.tgz" "$RUNNER_TEMP/dist/hookloom.tgz"
@@ -376,6 +384,7 @@ jobs:
         run: rustup toolchain install
 
       - name: Prove the package on this platform
+        working-directory: rust
         shell: bash
         env:
           VERSION: ${{ needs.version.outputs.version || '0.0.0' }}
@@ -383,7 +392,7 @@ jobs:
           set -euo pipefail
           # A relative archive path, because GNU tar on Windows reads the drive letter of an absolute one as a remote host.
           (cd "$RUNNER_TEMP" && tar -xzf dist/hookloom.tgz)
-          cargo run --manifest-path rust/Cargo.toml --locked -p hookloom-xtask -- smoke "$RUNNER_TEMP/package" "$VERSION"
+          cargo run --locked -p hookloom-xtask -- smoke "$RUNNER_TEMP/package" "$VERSION"
 
   # Publishes the proven tarball to npm through trusted publishing, with no stored token, then records the release as a tag and a GitHub release at this commit. Nothing is committed back: the version exists only in the tag and the published package. Each step skips what an earlier attempt already did, so a failed run is re-run as it is.
   release:

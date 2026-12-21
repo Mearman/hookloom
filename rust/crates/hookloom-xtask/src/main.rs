@@ -622,6 +622,15 @@ fn walk_repo_files(dir: &Path, root: &Path, out: &mut Vec<PathBuf>) -> Result<()
     Ok(())
 }
 
+/// The 1-based line of the first `cargo` command in workflow `text` that names its manifest with
+/// `--manifest-path`, which signals it runs outside `rust/` and so on the runner's default toolchain instead of
+/// the one `rust/rust-toolchain.toml` pins. `None` when there is none.
+fn toolchain_bypass_line(text: &str) -> Option<usize> {
+    text.lines()
+        .position(|line| line.contains("cargo ") && line.contains("--manifest-path"))
+        .map(|index| index + 1)
+}
+
 fn run_hygiene() -> Result<(), String> {
     let root = repo_root();
     verify_event_table_alignment()?;
@@ -646,6 +655,18 @@ fn run_hygiene() -> Result<(), String> {
             return Err(format!(
                 "personal home directory pattern `{hit}` found in {}",
                 rel.display()
+            ));
+        }
+    }
+
+    let workflows = root.join(".github").join("workflows");
+    for entry in fs::read_dir(&workflows).map_err(|e| format!("{}: {e}", workflows.display()))? {
+        let path = entry.map_err(|e| e.to_string())?.path();
+        let text = fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        if let Some(line) = toolchain_bypass_line(&text) {
+            return Err(format!(
+                "{}:{line} runs cargo with --manifest-path; run it with working-directory: rust instead, because rustup applies rust/rust-toolchain.toml only to commands run inside rust/",
+                path.display()
             ));
         }
     }
@@ -702,6 +723,20 @@ fn main() -> ExitCode {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_cargo_command_naming_its_manifest_bypasses_the_pinned_toolchain() {
+        assert_eq!(
+            toolchain_bypass_line("steps:\n  run: cargo build --manifest-path rust/Cargo.toml\n"),
+            Some(2)
+        );
+        assert_eq!(
+            toolchain_bypass_line(
+                "steps:\n  working-directory: rust\n  run: cargo build --locked\n"
+            ),
+            None
+        );
+    }
 
     const COMMITTED_REGISTRY_SCHEMA: &str =
         include_str!("../../../../schemas/registry.schema.json");
