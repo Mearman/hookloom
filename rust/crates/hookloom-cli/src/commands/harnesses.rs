@@ -59,13 +59,16 @@ pub fn codex_directory(env: &EnvMap) -> PathBuf {
     }
 }
 
-/// Antigravity config directory (`ANTIGRAVITY_CONFIG_DIR` or `~/.gemini/config`).
+/// Antigravity config directory (`ANTIGRAVITY_CONFIG_DIR`, `$GEMINI_HOME/config`, or `~/.gemini/config`).
 #[must_use]
 pub fn antigravity_directory(env: &EnvMap) -> PathBuf {
-    match env.get("ANTIGRAVITY_CONFIG_DIR").filter(|s| !s.is_empty()) {
-        Some(dir) => PathBuf::from(dir),
-        None => home_dir(env).join(".gemini").join("config"),
+    if let Some(dir) = env.get("ANTIGRAVITY_CONFIG_DIR").filter(|s| !s.is_empty()) {
+        return PathBuf::from(dir);
     }
+    if let Some(home) = env.get("GEMINI_HOME").filter(|s| !s.is_empty()) {
+        return PathBuf::from(home).join("config");
+    }
+    home_dir(env).join(".gemini").join("config")
 }
 
 /// Native user hook configuration file path for every supported harness.
@@ -423,6 +426,41 @@ mod tests {
                 "update".to_owned(),
                 PLUGIN_ID.to_owned()
             ])
+        );
+    }
+
+    #[test]
+    fn antigravity_directory_honours_config_dir_then_gemini_home_then_home() {
+        let mut env = EnvMap::new();
+        env.insert("HOME".to_owned(), "/tmp/hookloom-home".to_owned());
+        assert_eq!(
+            antigravity_directory(&env),
+            PathBuf::from("/tmp/hookloom-home")
+                .join(".gemini")
+                .join("config")
+        );
+
+        env.insert("GEMINI_HOME".to_owned(), String::new());
+        assert_eq!(
+            antigravity_directory(&env),
+            PathBuf::from("/tmp/hookloom-home")
+                .join(".gemini")
+                .join("config")
+        );
+
+        env.insert("GEMINI_HOME".to_owned(), "/tmp/t3-agy".to_owned());
+        assert_eq!(
+            antigravity_directory(&env),
+            PathBuf::from("/tmp/t3-agy").join("config")
+        );
+
+        env.insert(
+            "ANTIGRAVITY_CONFIG_DIR".to_owned(),
+            "/tmp/custom-agy-config".to_owned(),
+        );
+        assert_eq!(
+            antigravity_directory(&env),
+            PathBuf::from("/tmp/custom-agy-config")
         );
     }
 }
