@@ -763,3 +763,71 @@ fn cli_round_trip_and_binary_end_to_end_smoke() -> TestResult {
     )?;
     Ok(())
 }
+
+/// Stands in for `claude plugin marketplace ...` as Claude Code records declarations: a user-scope add writes the
+/// source path into `$CLAUDE_CONFIG_DIR/settings.json`, a local-scope add into `$PWD/.claude/settings.local.json`,
+/// and a user-scope remove clears the user declaration.
+#[cfg(unix)]
+const CLAUDE_STAND_IN: &str = r#"#!/bin/sh
+printf '%s\n' "$*" >> "$CLAUDE_CONFIG_DIR/calls.log"
+if [ "$1 $2 $3" = "plugin marketplace add" ]; then
+  if [ "$5 $6" = "--scope local" ]; then
+    mkdir -p .claude
+    printf '{"extraKnownMarketplaces":{"hookloom":{"source":{"source":"directory","path":"%s"}}}}\n' "$4" > .claude/settings.local.json
+  else
+    printf '{"extraKnownMarketplaces":{"hookloom":{"source":{"source":"directory","path":"%s"}}}}\n' "$4" > "$CLAUDE_CONFIG_DIR/settings.json"
+  fi
+elif [ "$1 $2 $3 $4 $5 $6" = "plugin marketplace remove hookloom --scope user" ]; then
+  printf '{"enabledPlugins":{},"extraKnownMarketplaces":{}}\n' > "$CLAUDE_CONFIG_DIR/settings.json"
+fi
+exit 0
+"#;
+
+/// `~/.claude/settings.json` is shared between machines, so `setup` must never leave the local marketplace's
+/// machine-specific path in it, whether the file held one from an earlier release or not.
+#[cfg(unix)]
+#[test]
+fn setup_keeps_a_local_marketplace_path_out_of_the_synced_claude_settings() -> TestResult {
+    use std::os::unix::fs::PermissionsExt;
+    let tmp = TempDir::new("claude-local-scope")?;
+    let bin = tmp.path.join("bin");
+    fs::create_dir_all(&bin)?;
+    let claude = bin.join("claude");
+    fs::write(&claude, CLAUDE_STAND_IN)?;
+    fs::set_permissions(&claude, fs::Permissions::from_mode(0o755))?;
+    let package = tmp.path.join("package");
+    fs::create_dir_all(package.join(".claude-plugin"))?;
+    fs::write(package.join(".claude-plugin/marketplace.json"), "{}")?;
+    let source = package.to_string_lossy().into_owned();
+    let claude_dir = tmp.path.join("claude");
+    fs::create_dir_all(&claude_dir)?;
+    let xdg = tmp.path.join("xdg");
+    for earlier in [false, true] {
+        let settings = claude_dir.join("settings.json");
+        fs::write(
+            &settings,
+            if earlier {
+                format!("{{\"extraKnownMarketplaces\":{{\"hookloom\":{{\"source\":{{\"source\":\"directory\",\"path\":\"{source}\"}}}}}}}}\n")
+            } else {
+                "{}\n".to_owned()
+            },
+        )?;
+        let env = vec![
+            ("PATH".to_owned(), format!("{}:/usr/bin:/bin", bin.display())),
+            ("HOME".to_owned(), tmp.path.to_string_lossy().into_owned()),
+            ("CLAUDE_CONFIG_DIR".to_owned(), claude_dir.to_string_lossy().into_owned()),
+            ("XDG_CONFIG_HOME".to_owned(), xdg.to_string_lossy().into_owned()),
+            ("HOOKLOOM_REGISTRY".to_owned(), tmp.path.join("registry.json").to_string_lossy().into_owned()),
+        ];
+        let (code, out, err) = run_bin(&["setup", "--harness", "claude", "--source", &source], &env, None)?;
+        check_eq(&code, &0, &format!("setup exit (earlier declaration: {earlier}): {out}{err}"))?;
+        let synced = fs::read_to_string(&settings)?;
+        check(
+            !synced.contains(&source),
+            &format!("synced settings.json still names {source} (earlier declaration: {earlier}): {synced}"),
+        )?;
+        let local = fs::read_to_string(xdg.join("hookloom/.claude/settings.local.json"))?;
+        check(local.contains(&source), "the declaration lives in hookloom's own local settings")?;
+    }
+    Ok(())
+}

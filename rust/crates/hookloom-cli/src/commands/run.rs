@@ -2,10 +2,11 @@
 
 use crate::commands::codex::{CodexHook, list_hooks};
 use crate::commands::harnesses::{
-    InstalledPlugin, PLUGIN_ID, codex_marketplace_elsewhere, install_commands, installed_plugin,
-    marketplace_source, native_hook_files, prepare_antigravity_source, program_name,
+    InstalledPlugin, PLUGIN_ID, claude_user_declares_hookloom, codex_marketplace_elsewhere,
+    install_commands, installed_plugin, is_local_source, marketplace_source, native_hook_files,
+    prepare_antigravity_source, program_name,
 };
-use crate::commands::programs::{find_program, run_program};
+use crate::commands::programs::{find_program, run_program, run_program_in};
 use crate::commands::round_trip::round_trip;
 use crate::examples::catalogue::{examples, find_example};
 use crate::examples::install::{add_example, remove_example};
@@ -14,7 +15,9 @@ use hookloom_core::dispatch::state::now_millis;
 use hookloom_core::error::HookloomError;
 use hookloom_core::events::Harness;
 use hookloom_core::files::atomic_write;
-use hookloom_core::paths::{EnvMap, configuration_directory, current_env, registry_path};
+use hookloom_core::paths::{
+    EnvMap, claude_directory, configuration_directory, current_env, registry_path,
+};
 use hookloom_core::registry::check::check_registry;
 use hookloom_core::registry::schema::{Group, parse_registry};
 use serde_json::Value;
@@ -167,25 +170,51 @@ fn install_harness(
                 binary,
                 &["plugin", "marketplace", "remove", "hookloom"],
                 &io.env,
+                None,
             )?;
         }
     }
+    // A local Claude Code marketplace is declared in hookloom's own configuration directory, never in the user
+    // settings Claude Code shares between machines; an earlier release's user declaration is removed first, which
+    // also uninstalls the plugin until the commands below install it again.
+    let working_directory = if harness == Harness::Claude && is_local_source(effective_source) {
+        let settings = claude_directory(&io.env).join("settings.json");
+        let declared = fs::read_to_string(&settings)
+            .ok()
+            .and_then(|text| serde_json::from_str::<Value>(&text).ok())
+            .is_some_and(|value| claude_user_declares_hookloom(&value));
+        if declared {
+            run_checked(
+                &program,
+                binary,
+                &["plugin", "marketplace", "remove", "hookloom", "--scope", "user"],
+                &io.env,
+                None,
+            )?;
+        }
+        let directory = configuration_directory(&io.env);
+        fs::create_dir_all(&directory)?;
+        Some(directory)
+    } else {
+        None
+    };
     for cmd_args in install_commands(harness, effective_source, package_root) {
         let refs: Vec<&str> = cmd_args.iter().map(String::as_str).collect();
-        run_checked(&program, binary, &refs, &io.env)?;
+        run_checked(&program, binary, &refs, &io.env, working_directory.as_deref())?;
     }
     io.say(format!("{harness}: installed {PLUGIN_ID} from {source}"));
     Ok(())
 }
 
-/// Runs `program` (named `binary` in errors) with `args`, failing with its output when it exits non-zero.
+/// Runs `program` (named `binary` in errors) with `args`, in `cwd` when given, failing with its output when it exits non-zero.
 fn run_checked(
     program: &Path,
     binary: &str,
     args: &[&str],
     env: &EnvMap,
+    cwd: Option<&Path>,
 ) -> Result<(), HookloomError> {
-    let finished = run_program(program, args, env, None)?;
+    let finished = run_program_in(program, args, env, None, cwd)?;
     if finished.code == 0 {
         return Ok(());
     }
