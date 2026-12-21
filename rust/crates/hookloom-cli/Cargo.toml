@@ -28,3 +28,8 @@ thiserror.workspace = true
 
 [lints]
 workspace = true
+
+# The released Linux binaries are static musl builds, so OpenSSL is compiled in rather than linked from the system,
+# which lets them run on any distribution whatever libssl it ships.
+[target.'cfg(target_env = "musl")'.dependencies]
+native-tls = { version = "0.2.18", features = ["vendored"] }

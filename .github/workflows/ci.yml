@@ -245,9 +245,9 @@ jobs:
         include:
           - { target: aarch64-apple-darwin, os: macos-latest, file: hookloom-darwin-arm64 }
           - { target: x86_64-apple-darwin, os: macos-15-intel, file: hookloom-darwin-x64 }
-          # The oldest supported Ubuntu, so the binaries need no newer glibc than it has. They link the system's libssl.so.3.
-          - { target: aarch64-unknown-linux-gnu, os: ubuntu-22.04-arm, file: hookloom-linux-arm64 }
-          - { target: x86_64-unknown-linux-gnu, os: ubuntu-22.04, file: hookloom-linux-x64 }
+          # Static musl builds with OpenSSL vendored, so they run on any Linux whatever C library and libssl it has.
+          - { target: aarch64-unknown-linux-musl, os: ubuntu-24.04-arm, file: hookloom-linux-arm64 }
+          - { target: x86_64-unknown-linux-musl, os: ubuntu-24.04, file: hookloom-linux-x64 }
           - { target: x86_64-pc-windows-msvc, os: windows-latest, file: hookloom.exe }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -258,6 +258,19 @@ jobs:
         working-directory: rust
         shell: bash
         run: rustup toolchain install
+
+      # musl-gcc compiles the vendored OpenSSL and any other C for the musl targets.
+      - name: Add the musl target and its C compiler
+        if: endsWith(matrix.target, '-musl')
+        working-directory: rust
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          rustup target add "$TARGET"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq musl-tools
+          echo "CC_${TARGET//-/_}=musl-gcc" >> "$GITHUB_ENV"
 
       - name: Stamp the release version
         shell: bash

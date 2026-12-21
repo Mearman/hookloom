@@ -19,32 +19,47 @@ pub struct Target {
     pub triple: &'static str,
     /// The file name the binary has under the package's `bin/` directory.
     pub file: &'static str,
+    /// The platform as npm's `os` field names it.
+    pub os: &'static str,
+    /// The architecture as npm's `cpu` field names it.
+    pub cpu: &'static str,
 }
 
 /// Every platform the npm package carries a binary for. The Unix binaries sit beside the `bin/hookloom` launcher,
 /// which picks one by `uname`; the Windows binary is `bin/hookloom.exe` itself, the name the generated Windows
 /// hook commands look for. All of them sit directly in `bin/` because `hookloom setup` takes the package root to
-/// be the parent of the directory holding the running binary.
+/// be the parent of the directory holding the running binary. The Linux binaries are static musl builds with
+/// OpenSSL vendored, so they run on any Linux kernel without a particular glibc or a system libssl.
 pub const TARGETS: [Target; 5] = [
     Target {
         triple: "aarch64-apple-darwin",
         file: "hookloom-darwin-arm64",
+        os: "darwin",
+        cpu: "arm64",
     },
     Target {
         triple: "x86_64-apple-darwin",
         file: "hookloom-darwin-x64",
+        os: "darwin",
+        cpu: "x64",
     },
     Target {
-        triple: "aarch64-unknown-linux-gnu",
+        triple: "aarch64-unknown-linux-musl",
         file: "hookloom-linux-arm64",
+        os: "linux",
+        cpu: "arm64",
     },
     Target {
-        triple: "x86_64-unknown-linux-gnu",
+        triple: "x86_64-unknown-linux-musl",
         file: "hookloom-linux-x64",
+        os: "linux",
+        cpu: "x64",
     },
     Target {
         triple: "x86_64-pc-windows-msvc",
         file: "hookloom.exe",
+        os: "win32",
+        cpu: "x64",
     },
 ];
 
@@ -159,7 +174,16 @@ pub fn set_version(root: &Path, version: &str) -> Result<(), String> {
     fs::write(&lock_path, set_lock_version(&lock, version)?).map_err(|e| e.to_string())
 }
 
-/// The `package.json` of the npm package for `version`.
+/// The distinct values of one [`Target`] field, sorted, for npm's `os` and `cpu` fields.
+fn distinct(field: fn(&Target) -> &'static str) -> Vec<&'static str> {
+    let mut values: Vec<&'static str> = TARGETS.iter().map(field).collect();
+    values.sort_unstable();
+    values.dedup();
+    values
+}
+
+/// The `package.json` of the npm package for `version`. Its `os` and `cpu` fields make npm refuse to install the
+/// package on a platform no binary covers, instead of the launcher failing on first run.
 #[must_use]
 pub fn package_json(version: &str) -> Value {
     json!({
@@ -178,8 +202,12 @@ pub fn package_json(version: &str) -> Value {
             "hooks.json",
             ".claude-plugin/plugin.json",
             ".codex-plugin",
-            ".antigravity-plugin"
+            ".antigravity-plugin",
+            "schemas",
+            "dist/registry.schema.json"
         ],
+        "os": distinct(|t| t.os),
+        "cpu": distinct(|t| t.cpu),
         "publishConfig": { "access": "public", "provenance": true }
     })
 }
@@ -243,12 +271,70 @@ pub fn assemble(root: &Path, binaries: &Path, out: &Path, version: &str) -> Resu
     make_executable(&launcher)?;
 
     copy_dir(&root.join("hooks"), &out.join("hooks"))?;
+    copy_dir(&root.join("schemas"), &out.join("schemas"))?;
+    // Releases up to 1.6.0 published the registry schema at dist/registry.schema.json, and the registries they
+    // wrote name it there through unpkg, which serves the latest release's copy.
+    let dist = out.join("dist");
+    fs::create_dir_all(&dist).map_err(|e| e.to_string())?;
+    fs::copy(
+        root.join("schemas").join("registry.schema.json"),
+        dist.join("registry.schema.json"),
+    )
+    .map_err(|e| format!("registry.schema.json: {e}"))?;
     for file in ["hooks.json", "LICENSE", "README.md"] {
         fs::copy(root.join(file), out.join(file)).map_err(|e| format!("{file}: {e}"))?;
     }
     crate::stamp_plugin_manifests_into(root, out, version)?;
     let rendered = crate::render_pretty(&package_json(version))?;
     fs::write(out.join("package.json"), rendered).map_err(|e| e.to_string())
+}
+
+/// `PT_INTERP`, the program header naming the dynamic loader a binary needs.
+const PT_INTERP: u32 = 3;
+
+/// Whether the 64-bit little-endian ELF image `bytes` runs without a dynamic loader, that is carries no
+/// `PT_INTERP` program header, so it starts on any Linux whatever C library and shared libraries are installed.
+///
+/// # Errors
+/// Fails when `bytes` is not a 64-bit little-endian ELF image or its program headers lie outside it.
+fn needs_no_loader(bytes: &[u8]) -> Result<bool, String> {
+    let field = |at: usize, len: usize| -> Result<u64, String> {
+        let slice = bytes
+            .get(at..at + len)
+            .ok_or_else(|| format!("ELF image ends before offset {}", at + len))?;
+        Ok(slice
+            .iter()
+            .rev()
+            .fold(0, |acc, b| (acc << 8) | u64::from(*b)))
+    };
+    if bytes.get(..6) != Some(b"\x7fELF\x02\x01".as_slice()) {
+        return Err("not a 64-bit little-endian ELF image".to_owned());
+    }
+    let offset = usize::try_from(field(0x20, 8)?).map_err(|e| e.to_string())?;
+    let size = usize::try_from(field(0x36, 2)?).map_err(|e| e.to_string())?;
+    let count = usize::try_from(field(0x38, 2)?).map_err(|e| e.to_string())?;
+    for index in 0..count {
+        if field(offset + index * size, 4)? == u64::from(PT_INTERP) {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
+/// Fails unless every Linux binary in the package at `package` needs no dynamic loader.
+fn check_linux_binaries_are_static(package: &Path) -> Result<(), String> {
+    for target in TARGETS.iter().filter(|t| t.os == "linux") {
+        let path = package.join("bin").join(target.file);
+        let bytes = fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        if !needs_no_loader(&bytes).map_err(|e| format!("{}: {e}", path.display()))? {
+            return Err(format!(
+                "{} needs a dynamic loader, so it only runs where its C library and shared libraries are installed",
+                path.display()
+            ));
+        }
+        println!("ok: {} needs no dynamic loader", path.display());
+    }
+    Ok(())
 }
 
 /// What a proof run of one hook command must answer.
@@ -394,6 +480,7 @@ pub fn smoke(package: &Path, version: &str) -> Result<(), String> {
         ));
     }
     println!("ok: {} --version is {version}", binary.display());
+    check_linux_binaries_are_static(&package)?;
 
     let scratch = std::env::temp_dir().join(format!("hookloom-smoke-{}", std::process::id()));
     if scratch.exists() {
@@ -574,9 +661,44 @@ mod tests {
             ".claude-plugin/plugin.json",
             ".codex-plugin",
             ".antigravity-plugin",
+            "schemas",
+            "dist/registry.schema.json",
         ] {
             assert!(files.contains(&needed), "{needed} missing from files");
         }
+        assert_eq!(pkg["os"], json!(["darwin", "linux", "win32"]));
+        assert_eq!(pkg["cpu"], json!(["arm64", "x64"]));
+    }
+
+    #[test]
+    fn every_linux_target_is_a_static_musl_build() {
+        for target in TARGETS.iter().filter(|t| t.os == "linux") {
+            assert!(target.triple.ends_with("-linux-musl"), "{}", target.triple);
+        }
+    }
+
+    /// A minimal 64-bit little-endian ELF header followed by one program header of type `kind`.
+    fn elf_with_program_header(kind: u32) -> Vec<u8> {
+        let mut image = vec![0u8; 0x40 + 0x38];
+        image[..6].copy_from_slice(b"\x7fELF\x02\x01");
+        image[0x20..0x28].copy_from_slice(&0x40u64.to_le_bytes());
+        image[0x36..0x38].copy_from_slice(&0x38u16.to_le_bytes());
+        image[0x38..0x3a].copy_from_slice(&1u16.to_le_bytes());
+        image[0x40..0x44].copy_from_slice(&kind.to_le_bytes());
+        image
+    }
+
+    #[test]
+    fn a_binary_with_an_interpreter_needs_a_loader() {
+        assert_eq!(
+            needs_no_loader(&elf_with_program_header(PT_INTERP)),
+            Ok(false)
+        );
+        assert_eq!(needs_no_loader(&elf_with_program_header(1)), Ok(true));
+        assert!(needs_no_loader(b"MZ not an ELF image").is_err());
+        let mut truncated = elf_with_program_header(1);
+        truncated.truncate(0x42);
+        assert!(needs_no_loader(&truncated).is_err());
     }
 
     #[test]
@@ -597,6 +719,7 @@ mod tests {
                 "x64"
             };
             assert_eq!(target.file, format!("hookloom-{os}-{arch}"));
+            assert_eq!((target.os, target.cpu), (os, arch));
             assert!(LAUNCHER.contains(&format!("os={os} ;;")));
             assert!(LAUNCHER.contains(&format!("arch={arch} ;;")));
         }
@@ -643,9 +766,22 @@ mod tests {
             "package.json",
             "LICENSE",
             "README.md",
+            "schemas/registry.schema.json",
+            "dist/registry.schema.json",
         ] {
             assert!(out.join(path).is_file(), "{path} missing");
         }
+        let schema = fs::read(
+            crate::repo_root()
+                .join("schemas")
+                .join("registry.schema.json"),
+        )
+        .ok();
+        assert!(schema.is_some());
+        assert_eq!(
+            fs::read(out.join("dist").join("registry.schema.json")).ok(),
+            schema
+        );
         for harness in Harness::ALL {
             let manifest = fs::read_to_string(
                 out.join(format!(".{}-plugin", harness.as_str()))
