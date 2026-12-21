@@ -187,7 +187,14 @@ fn install_harness(
             run_checked(
                 &program,
                 binary,
-                &["plugin", "marketplace", "remove", "hookloom", "--scope", "user"],
+                &[
+                    "plugin",
+                    "marketplace",
+                    "remove",
+                    "hookloom",
+                    "--scope",
+                    "user",
+                ],
                 &io.env,
                 None,
             )?;
@@ -200,7 +207,13 @@ fn install_harness(
     };
     for cmd_args in install_commands(harness, effective_source, package_root) {
         let refs: Vec<&str> = cmd_args.iter().map(String::as_str).collect();
-        run_checked(&program, binary, &refs, &io.env, working_directory.as_deref())?;
+        run_checked(
+            &program,
+            binary,
+            &refs,
+            &io.env,
+            working_directory.as_deref(),
+        )?;
     }
     io.say(format!("{harness}: installed {PLUGIN_ID} from {source}"));
     Ok(())

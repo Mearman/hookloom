@@ -807,27 +807,57 @@ fn setup_keeps_a_local_marketplace_path_out_of_the_synced_claude_settings() -> T
         fs::write(
             &settings,
             if earlier {
-                format!("{{\"extraKnownMarketplaces\":{{\"hookloom\":{{\"source\":{{\"source\":\"directory\",\"path\":\"{source}\"}}}}}}}}\n")
+                format!(
+                    "{{\"extraKnownMarketplaces\":{{\"hookloom\":{{\"source\":{{\"source\":\"directory\",\"path\":\"{source}\"}}}}}}}}\n"
+                )
             } else {
                 "{}\n".to_owned()
             },
         )?;
         let env = vec![
-            ("PATH".to_owned(), format!("{}:/usr/bin:/bin", bin.display())),
+            (
+                "PATH".to_owned(),
+                format!("{}:/usr/bin:/bin", bin.display()),
+            ),
             ("HOME".to_owned(), tmp.path.to_string_lossy().into_owned()),
-            ("CLAUDE_CONFIG_DIR".to_owned(), claude_dir.to_string_lossy().into_owned()),
-            ("XDG_CONFIG_HOME".to_owned(), xdg.to_string_lossy().into_owned()),
-            ("HOOKLOOM_REGISTRY".to_owned(), tmp.path.join("registry.json").to_string_lossy().into_owned()),
+            (
+                "CLAUDE_CONFIG_DIR".to_owned(),
+                claude_dir.to_string_lossy().into_owned(),
+            ),
+            (
+                "XDG_CONFIG_HOME".to_owned(),
+                xdg.to_string_lossy().into_owned(),
+            ),
+            (
+                "HOOKLOOM_REGISTRY".to_owned(),
+                tmp.path
+                    .join("registry.json")
+                    .to_string_lossy()
+                    .into_owned(),
+            ),
         ];
-        let (code, out, err) = run_bin(&["setup", "--harness", "claude", "--source", &source], &env, None)?;
-        check_eq(&code, &0, &format!("setup exit (earlier declaration: {earlier}): {out}{err}"))?;
+        let (code, out, err) = run_bin(
+            &["setup", "--harness", "claude", "--source", &source],
+            &env,
+            None,
+        )?;
+        check_eq(
+            &code,
+            &0,
+            &format!("setup exit (earlier declaration: {earlier}): {out}{err}"),
+        )?;
         let synced = fs::read_to_string(&settings)?;
         check(
             !synced.contains(&source),
-            &format!("synced settings.json still names {source} (earlier declaration: {earlier}): {synced}"),
+            &format!(
+                "synced settings.json still names {source} (earlier declaration: {earlier}): {synced}"
+            ),
         )?;
         let local = fs::read_to_string(xdg.join("hookloom/.claude/settings.local.json"))?;
-        check(local.contains(&source), "the declaration lives in hookloom's own local settings")?;
+        check(
+            local.contains(&source),
+            "the declaration lives in hookloom's own local settings",
+        )?;
     }
     Ok(())
 }

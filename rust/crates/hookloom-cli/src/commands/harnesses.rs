@@ -191,7 +191,9 @@ pub fn codex_marketplace_elsewhere(listing: &Value, source: &str) -> bool {
 /// Whether `settings` (Claude Code's user `settings.json`) declares a `hookloom` marketplace.
 #[must_use]
 pub fn claude_user_declares_hookloom(settings: &Value) -> bool {
-    settings.pointer("/extraKnownMarketplaces/hookloom").is_some()
+    settings
+        .pointer("/extraKnownMarketplaces/hookloom")
+        .is_some()
 }
 
 /// Whether `source` names a marketplace on this machine's disk, whose path differs between machines.
@@ -210,14 +212,20 @@ pub fn is_local_source(source: &str) -> bool {
 pub fn install_commands(harness: Harness, source: &str, package_root: &Path) -> Vec<Vec<String>> {
     match harness {
         Harness::Claude => {
-            let mut add = ["plugin", "marketplace", "add", source].map(str::to_owned).to_vec();
+            let mut add = ["plugin", "marketplace", "add", source]
+                .map(str::to_owned)
+                .to_vec();
             if is_local_source(source) {
                 add.extend(["--scope", "local"].map(str::to_owned));
             }
             vec![
                 add,
-                ["plugin", "install", PLUGIN_ID, "--scope", "user"].map(str::to_owned).to_vec(),
-                ["plugin", "update", PLUGIN_ID, "--scope", "user"].map(str::to_owned).to_vec(),
+                ["plugin", "install", PLUGIN_ID, "--scope", "user"]
+                    .map(str::to_owned)
+                    .to_vec(),
+                ["plugin", "update", PLUGIN_ID, "--scope", "user"]
+                    .map(str::to_owned)
+                    .to_vec(),
             ]
         }
         Harness::Codex => vec![
@@ -426,27 +434,54 @@ mod tests {
 
     #[test]
     fn claude_code_updates_an_install_it_already_has() {
-        let commands = install_commands(Harness::Claude, "Mearman/hookloom", Path::new("/opt/hookloom"));
+        let commands = install_commands(
+            Harness::Claude,
+            "Mearman/hookloom",
+            Path::new("/opt/hookloom"),
+        );
         assert_eq!(
             commands.last(),
-            Some(&["plugin", "update", PLUGIN_ID, "--scope", "user"].map(str::to_owned).to_vec())
+            Some(
+                &["plugin", "update", PLUGIN_ID, "--scope", "user"]
+                    .map(str::to_owned)
+                    .to_vec()
+            )
         );
     }
 
     #[test]
     fn claude_code_declares_a_local_marketplace_outside_its_shared_user_settings() {
-        let root = std::env::temp_dir().join(format!("hookloom-local-scope-{}", std::process::id()));
+        let root =
+            std::env::temp_dir().join(format!("hookloom-local-scope-{}", std::process::id()));
         assert!(fs::create_dir_all(&root).is_ok());
         let source = root.to_string_lossy().into_owned();
         let local = install_commands(Harness::Claude, &source, &root);
         assert_eq!(
             local[0],
-            ["plugin", "marketplace", "add", source.as_str(), "--scope", "local"].map(str::to_owned).to_vec()
+            [
+                "plugin",
+                "marketplace",
+                "add",
+                source.as_str(),
+                "--scope",
+                "local"
+            ]
+            .map(str::to_owned)
+            .to_vec()
         );
         let remote = install_commands(Harness::Claude, "Mearman/hookloom", &root);
-        assert_eq!(remote[0], ["plugin", "marketplace", "add", "Mearman/hookloom"].map(str::to_owned).to_vec());
-        assert!(claude_user_declares_hookloom(&json!({ "extraKnownMarketplaces": { "hookloom": {} } })));
-        assert!(!claude_user_declares_hookloom(&json!({ "extraKnownMarketplaces": {} })));
+        assert_eq!(
+            remote[0],
+            ["plugin", "marketplace", "add", "Mearman/hookloom"]
+                .map(str::to_owned)
+                .to_vec()
+        );
+        assert!(claude_user_declares_hookloom(
+            &json!({ "extraKnownMarketplaces": { "hookloom": {} } })
+        ));
+        assert!(!claude_user_declares_hookloom(
+            &json!({ "extraKnownMarketplaces": {} })
+        ));
         let _ = fs::remove_dir_all(&root);
     }
 
