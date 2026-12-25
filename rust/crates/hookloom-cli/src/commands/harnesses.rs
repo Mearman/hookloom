@@ -519,4 +519,37 @@ mod tests {
             PathBuf::from("/tmp/custom-agy-config")
         );
     }
+
+    #[cfg(unix)]
+    #[test]
+    fn codex_is_asked_only_for_the_hookloom_marketplace() {
+        use std::os::unix::fs::PermissionsExt;
+        let root = std::env::temp_dir().join(format!("hookloom-listing-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        assert!(fs::create_dir_all(&root).is_ok());
+        // Stands in for Codex, whose unfiltered listing also waits on remote marketplaces.
+        let script = root.join("codex");
+        assert!(
+            fs::write(
+                &script,
+                r#"#!/bin/sh
+[ "$*" = "plugin list --json --marketplace hookloom" ] || { echo "would query remote marketplaces: $*" >&2; exit 1; }
+echo '{"installed":[{"pluginId":"hookloom@hookloom","version":"1.0.0","enabled":true}]}'
+"#,
+            )
+            .is_ok()
+        );
+        assert!(fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).is_ok());
+        let env = EnvMap::from([("PATH".to_owned(), root.display().to_string())]);
+
+        let found = installed_plugin(Harness::Codex, &env);
+        let _ = fs::remove_dir_all(&root);
+
+        assert_eq!(
+            found
+                .map(|plugin| plugin.map(|p| p.version))
+                .map_err(|err| err.to_string()),
+            Ok(Some("1.0.0".to_owned()))
+        );
+    }
 }
