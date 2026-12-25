@@ -13,6 +13,9 @@ use std::sync::atomic::{AtomicU64, Ordering};
 /// Canonical marketplace identifier for the `hookloom` plugin.
 pub const PLUGIN_ID: &str = "hookloom@hookloom";
 
+/// The marketplace half of [`PLUGIN_ID`].
+const MARKETPLACE: &str = "hookloom";
+
 static STAGE_SEQ: AtomicU64 = AtomicU64::new(0);
 
 /// Metadata for an installed & enabled `hookloom` plugin reported by a harness CLI.
@@ -371,7 +374,12 @@ pub fn installed_plugin(
     let binary = program_name(harness);
     let program = find_program(binary, env)
         .ok_or_else(|| HookloomError::Registry(format!("{binary} is not on the PATH")))?;
-    let listed = run_program(&program, &["plugin", "list", "--json"], env, None)?;
+    let mut args = vec!["plugin", "list", "--json"];
+    if harness == Harness::Codex {
+        // Unfiltered, Codex also queries its remote marketplaces, so the listing waits on the network.
+        args.extend(["--marketplace", MARKETPLACE]);
+    }
+    let listed = run_program(&program, &args, env, None)?;
     if listed.code != 0 {
         return Err(HookloomError::Registry(format!(
             "{binary} could not list its plugins: {}",
