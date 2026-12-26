@@ -1,5 +1,6 @@
 //! Folds multiple handler execution outcomes into one harness-specific response.
 
+use crate::dispatch::bounded::head_and_tail;
 use crate::dispatch::result::{BLOCKING_CODE, HookResult};
 use crate::events::{Harness, event_contract};
 use crate::registry::schema::OnFailure;
@@ -106,6 +107,18 @@ fn apply_policy(harness: Harness, event: &str, outcome: &Outcome) -> HookResult 
     let failure = result.failed
         || (result.code != 0 && result.code != BLOCKING_CODE)
         || (result.code == 0 && invalid_json(result.stdout.trim()));
+
+    // A failure's text is a diagnostic, unlike the reason a handler gives when it blocks deliberately, which stays whole.
+    let bounded;
+    let result = if failure {
+        bounded = HookResult {
+            stderr: head_and_tail(&result.stderr),
+            ..result.clone()
+        };
+        &bounded
+    } else {
+        result
+    };
 
     if result.timed_out && event == "PreModelSwitch" {
         return HookResult {
