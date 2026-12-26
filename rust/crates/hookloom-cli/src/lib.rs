@@ -11,6 +11,7 @@ use commands::{
     ImportOptions, Io, SetupOptions, import_hooks, manage_examples, rollback_import, setup, status,
     validate,
 };
+use hookloom_core::dispatch::bounded::head_and_tail;
 use hookloom_core::dispatch::payload::parse_payload;
 use hookloom_core::dispatch::sync::{SyncWorkerPayload, run_sync_worker};
 use hookloom_core::error::HookloomError;
@@ -223,8 +224,15 @@ pub fn run_cli(
                 )
             })?;
             let harness = parse_harness(harness_name)?;
-            let resp = hookloom_core::dispatch(harness, stdin_text, &io.env)?;
-            Ok((resp.code, resp.stdout, resp.stderr))
+            // Reported here rather than by `main`, which prints other commands' errors whole.
+            match hookloom_core::dispatch(harness, stdin_text, &io.env) {
+                Ok(resp) => Ok((resp.code, resp.stdout, resp.stderr)),
+                Err(error) => Ok((
+                    1,
+                    String::new(),
+                    head_and_tail(&format!("hookloom: {error}\n")),
+                )),
+            }
         }
         "_sync-worker" => {
             let payload: SyncWorkerPayload = serde_json::from_str(stdin_text).map_err(|err| {
