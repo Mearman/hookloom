@@ -6,7 +6,9 @@ use crate::dispatch::execute::{Execution, execute};
 use crate::dispatch::payload::{Payload, event_name, parse_payload, string_field};
 use crate::dispatch::permission_rule::Directories;
 use crate::dispatch::placeholders::with_placeholders;
-use crate::dispatch::repeat::{RepeatContext, drop_stalled_stop, note_prompt, suppress_repeat};
+use crate::dispatch::repeat::{
+    RepeatContext, drop_stalled_stop, note_prompt, registry_error_already_reported, suppress_repeat,
+};
 use crate::dispatch::result::HookResult;
 use crate::dispatch::select::{Occurrence, Selection, select_handlers};
 use crate::error::HookloomError;
@@ -104,7 +106,8 @@ fn run_one(ctx: &RunOneCtx<'_>, selection: &Selection) -> Outcome {
 /// Dispatches one hook event with explicit `Engine` and optional `package_root` override.
 /// Matches `src/dispatch/run.ts`: when `HOOKLOOM_REGISTRY` is unset and no default registry file
 /// exists, every event answers silently (`code: 0, stdout: "", stderr: ""`); when `HOOKLOOM_REGISTRY`
-/// is explicitly set, a missing file fails cleanly with an I/O error.
+/// is explicitly set, a missing file fails cleanly with an I/O error. A registry that cannot be loaded
+/// fails once per session for each distinct error; later events of that session answer silently.
 pub fn dispatch_with(
     harness: Harness,
     raw: &str,
@@ -134,7 +137,28 @@ pub fn dispatch_with(
     }
 
     let cache_dir = cache_directory(env);
-    let registry = load_registry(&reg_path, &cache_dir)?;
+    let registry = match load_registry(&reg_path, &cache_dir) {
+        Ok(registry) => registry,
+        Err(error) => {
+            let memory_dir = cache_dir.join("repeat");
+            let repeated = registry_error_already_reported(
+                &memory_dir,
+                &cache_dir,
+                harness,
+                &payload,
+                &error.to_string(),
+            );
+            return if repeated {
+                Ok(Response {
+                    code: 0,
+                    stdout: String::new(),
+                    stderr: String::new(),
+                })
+            } else {
+                Err(error)
+            };
+        }
+    };
 
     let cwd = string_field(&payload, "cwd")
         .map(str::to_owned)
