@@ -156,6 +156,21 @@ pub fn resolve_canonical_session_id(
         .cloned()
 }
 
+/// The key of the whole session, shared by its subagents: canonical `session.id` when bound or declared, else the native id.
+#[must_use]
+pub fn root_session_key(state_root: &Path, harness: Harness, payload: &Payload) -> Option<String> {
+    let native = string_field(payload, "session_id")
+        .or_else(|| string_field(payload, "conversationId"))
+        .filter(|s| !s.is_empty())?;
+    Some(
+        string_field(payload, "agent_session_id")
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .or_else(|| resolve_canonical_session_id(state_root, harness, native))
+            .unwrap_or_else(|| native.to_owned()),
+    )
+}
+
 /// Returns a unified state key rooted at canonical `agent-session` `session.id` when bound
 /// (or declared via `agent_session_id`), falling back to native `session_key`.
 #[must_use]
@@ -164,14 +179,7 @@ pub fn canonical_session_key(
     harness: Harness,
     payload: &Payload,
 ) -> Option<String> {
-    let native = string_field(payload, "session_id")
-        .or_else(|| string_field(payload, "conversationId"))
-        .filter(|s| !s.is_empty())?;
-    let root = string_field(payload, "agent_session_id")
-        .filter(|s| !s.is_empty())
-        .map(str::to_owned)
-        .or_else(|| resolve_canonical_session_id(state_root, harness, native))
-        .unwrap_or_else(|| native.to_owned());
+    let root = root_session_key(state_root, harness, payload)?;
     let agent = string_field(payload, "agent_id").filter(|s| !s.is_empty());
     Some(match agent {
         Some(a) => format!("{root}/{a}"),

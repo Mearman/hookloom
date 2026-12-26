@@ -119,6 +119,7 @@ Update your `hookloom` binary (`npm install -g hookloom@latest`) and run `hooklo
 ## How it differs from native hooks
 
 - All handlers of an event answer as one hook, so their output shares Claude Code's 10,000 character limit. Longer output is saved to a file by Claude Code rather than lost.
+- A failing handler's stderr, and a registry hookloom cannot load, are reported as their first and last 2 KiB, since the harness keeps each report in the session transcript. A registry error is reported once per session for as long as it stays the same. A handler's own exit 2 reason is passed on whole.
 - Where handlers disagree, the strictest decision wins, and a handler that merely fails never discards another's decision.
 - Handlers under Codex run in your shell, as native hooks do. On Windows that is PowerShell, which reports any failure as status 1: end a command that must block with `; exit $LASTEXITCODE`.
 - The plugin runs the dispatcher on every event it registers, including events with no handlers.

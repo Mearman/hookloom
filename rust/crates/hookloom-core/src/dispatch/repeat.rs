@@ -5,7 +5,8 @@ use crate::dispatch::payload::{Payload, string_field};
 use crate::dispatch::prompt_text::without_harness_messages;
 use crate::dispatch::result::{BLOCKING_CODE, HookResult};
 use crate::dispatch::state::{
-    canonical_session_key, digest, now_millis, read_record, remove_older_than, write_record,
+    canonical_session_key, digest, now_millis, read_record, remove_older_than, root_session_key,
+    write_record,
 };
 use crate::dispatch::transcript::latest_tool_call_id;
 use crate::events::Harness;
@@ -124,6 +125,38 @@ pub fn suppress_repeat_at(
     rec.insert("at".to_owned(), json!(now_ms));
     save(context.directory, &path, &rec);
     result
+}
+
+/// Records `error` as the registry error last reported to the payload's session and answers whether it already was. A payload naming no session is never remembered.
+#[must_use]
+pub fn registry_error_already_reported(
+    directory: &Path,
+    state_root: &Path,
+    harness: Harness,
+    payload: &Payload,
+    error: &str,
+) -> bool {
+    let Some(session) = root_session_key(state_root, harness, payload) else {
+        return false;
+    };
+    let path = directory.join(format!(
+        "{}.json",
+        digest(&json!(["registry-error", session]))
+    ));
+    let hash = digest(&Value::String(error.to_owned()));
+    let previous = read_record(&path);
+    if previous
+        .as_ref()
+        .and_then(|record| record.get("digest"))
+        .and_then(Value::as_str)
+        == Some(hash.as_str())
+    {
+        return true;
+    }
+    let mut record = Map::new();
+    record.insert("digest".to_owned(), Value::String(hash));
+    save(directory, &path, &record);
+    false
 }
 
 fn stop_path(directory: &Path, session: &str) -> std::path::PathBuf {
