@@ -861,3 +861,36 @@ fn setup_keeps_a_local_marketplace_path_out_of_the_synced_claude_settings() -> T
     }
     Ok(())
 }
+
+#[test]
+fn dispatch_bounds_an_oversized_registry_error() -> Result<(), Box<dyn std::error::Error>> {
+    let directory = std::env::temp_dir().join(format!(
+        "hookloom-cli-registry-error-{}",
+        std::process::id()
+    ));
+    std::fs::create_dir_all(&directory)?;
+    let registry = directory.join("registry.json");
+    let key = "x".repeat(20_000);
+    std::fs::write(&registry, format!(r#"{{"hooks": {{}}, "{key}": 1}}"#))?;
+    let mut io = hookloom_cli::commands::Io::stdio();
+    io.env.insert(
+        "HOOKLOOM_REGISTRY".to_owned(),
+        registry.to_string_lossy().into_owned(),
+    );
+    io.env.insert(
+        "HOOKLOOM_CACHE_DIR".to_owned(),
+        directory.join("cache").to_string_lossy().into_owned(),
+    );
+    let args = ["dispatch".to_owned(), "claude".to_owned()];
+    let (code, stdout, stderr) = hookloom_cli::run_cli(
+        &args,
+        &mut io,
+        r#"{"hook_event_name": "PreToolUse", "tool_name": "Bash"}"#,
+    )?;
+    std::fs::remove_dir_all(&directory)?;
+    assert_eq!((code, stdout.as_str()), (1, ""));
+    assert!(stderr.len() < 5_000, "{} bytes", stderr.len());
+    assert!(stderr.starts_with("hookloom: "), "{stderr}");
+    assert!(stderr.contains("omitted"), "{stderr}");
+    Ok(())
+}
