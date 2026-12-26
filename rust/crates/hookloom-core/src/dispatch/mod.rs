@@ -1,5 +1,6 @@
 //! Hook payload dispatch, selection, combination, repeat suppression, caching, and sync core.
 
+pub mod bounded;
 #[cfg(feature = "native")]
 pub mod cache;
 pub mod combine;
